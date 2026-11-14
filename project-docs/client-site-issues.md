@@ -496,6 +496,45 @@ report rather than correct.
 
 ### 0. TWENTY-ONE posts promise an absence of injury risk, two of them on classes sold to five-year-olds, two on weapons training with no minimum age and one that teaches elbow strikes to the temple and offers home practice — CONTENT (accuracy), LIABILITY — **URGENT**
 
+
+#### 2026-11-14 — `/muay-thai-glove-size-guide/`: two sentences, both the
+#### same construction, on an equipment page
+
+**Omitted (1 of 2)**, closing the section headed "Checking Your Gym’s Glove
+Rules":
+
+> "**As a result, following the gym policy keeps sessions fair and safe for
+> every student on the mat.**"
+
+**Omitted (2 of 2)**, in the Conclusion:
+
+> "**As your training grows, a second pair keeps every session comfortable and
+> safe.**"
+
+**Both are flat guarantees**: a policy and a spare pair of gloves are said to
+*keep* sessions safe, without qualification, for *every* student. Same ruling
+as "ensure … stays safe" on `/muay-thai-for-teens-…/` and "ensuring seniors
+train safely" on `/jiu-jitsu-for-seniors-…/`. **The fix at source is one word
+in each: "helps keep sessions fair and safe", "helps keep every session
+comfortable and safe".**
+
+**What was checked and KEPT on the same page, because the hedged forms are
+exactly what this rule is meant to leave alone:**
+
+| Exact wording | Why it was kept |
+|---|---|
+| "Extra padding softens every strike, which **lowers the risk** of cuts and bruises for everyone on the mat" | hedged — "lowers the risk", not removes it |
+| "rules protect everyone, since mismatched glove weights in a partner round **create uneven risk**" | names a risk rather than denying one |
+| "the wrong pick can make training uncomfortable or **even unsafe**" | the opposite of a safety guarantee; it is a warning |
+| "Never sacrifice your partner’s safety to save a few dollars" | an instruction to the reader, not a claim about outcomes |
+| "**Worn out gloves protect less**, no matter what the ounce label says" | a limitation, correctly stated |
+
+**This page is unusually good on risk language** — five hedged or cautionary
+statements against two guarantees. The two cut sentences read like closing
+flourishes rather than claims the writer meant to make.
+
+**Measured running total across `dist/`: 69 omitted sentences on 24 pages**,
+including the two here, plus 6 held clinical sentences on 2 pages.
 #### The twenty-first page, and it is about three-year-olds
 
 `/preschool-jiu-jitsu-builds-confidence-and-discipline-in-young-kids/`
@@ -12484,6 +12523,53 @@ newer pages are editorially distinct and fail instead on unconfirmed
 offerings, missing operational detail and claims without sources.** Those are
 cheaper to fix, and they are the client's to fix rather than the writer's.
 
+#### The seven-page glove and gear cluster: the headings barely overlap, the NUMBERS do
+
+`/muay-thai-glove-size-guide/` (29 September 2026) is the **seventh** page
+about buying gloves or gear. **The measured duplication is low — lower than
+any cluster in this section — so the usual "consolidate" recommendation does
+not fit. The problem is a different one, and it is logged at issue 119:
+these seven pages publish ounce figures that disagree with each other.**
+
+**Measured overlap, 22 headings and 147 sentences on this page:**
+
+| Sibling | Exact headings | Heading-word overlap | Sentences ≥55% |
+|---|---|---|---|
+| `/muay-thai-gloves/` | 2 of 22 (9.1%), both boilerplate | **30.2%** | **0 of 147 (0.0%)** |
+| `/kickboxing-gloves/` | 4 of 22 (18.2%), all boilerplate | **44.4%** | **0 of 147 (0.0%)** |
+| `/kick-boxing-gloves/` | 2 of 22 (9.1%), both boilerplate | **27.0%** | **0 of 147 (0.0%)** |
+| `/mixed-martial-arts-training-gloves/` | 2 of 22 (9.1%), both boilerplate | **28.6%** | **1 of 147 (0.7%)** |
+| `/muay-thai-gear/` | 2 of 22 (9.1%), both boilerplate | **47.6%** | **1 of 147 (0.7%)** |
+| `/muay-thai-gear-for-safety/` | 4 of 22 (18.2%), all boilerplate | **38.1%** | **0 of 147 (0.0%)** |
+
+**The only exact heading matches anywhere are "Conclusion", "Contact Us",
+"Follow Us on Social Media" and "FAQ’s"** — the template furniture that every
+post carries. **Zero editorial headings match any sibling.**
+
+**The two sentence hits, in full, so the client can judge them:**
+
+| | |
+|---|---|
+| **85%** vs `/mixed-martial-arts-training-gloves/` | THIS: "Hand wraps protect the small bones in your hands and support your wrists."<br>THAT: "Hand wraps protect the small bones in your hands and add wrist support." |
+| **57%** vs `/muay-thai-gear/` | THIS: "For most beginners, 12oz or 14oz covers bag work and pad rounds, while 16oz becomes the standard once sparring begins."<br>THAT: "Beginners usually start with 14oz or 16oz gloves for training and sparring, while lighter 10oz–12oz gloves are used for pad or bag work." |
+
+**The second of those is not a duplication finding at all — it is a
+contradiction that happens to be phrased similarly.** One page says beginners
+want 12–14oz, the other says 14–16oz. **See issue 119.**
+
+**Near-duplicate headings worth noting**, none of them an exact match:
+"Common Sizing Mistakes to Avoid" ↔ "Common Gear Mistakes to Avoid" (80%),
+"Choosing Gloves for Competition" ↔ "Competition Gloves" (50%, on three
+siblings), "Glove Care and Lifespan" ↔ "Maintenance and Care" (50%).
+
+**What to do.** The consolidation case for this cluster was already made at
+issue 7 and in the kick-boxing spelling entry above: **seven pages about
+buying gloves for a business with no shop is six too many.** This page is the
+best-written of the seven and the only one organised around a reader question
+rather than a product list. **If one page survives, it should be this one —
+but only after the figures in issue 119 are settled, because merging pages
+that contradict each other just buries the contradiction.**
+
 #### The open mat page: the most distinct angle in the BJJ cluster
 
 `/bjj-open-mat-what-it-is-and-why-you-should-join/` (14 September 2026) is the
@@ -19325,6 +19411,78 @@ price and no booking route.
 
 ### 74. Posts that sell equipment the site has no shop for — CONTENT (accuracy), TRUST — **CRITICAL, the client must confirm**
 
+#### 2026-11-14 — the seventh gear page, and the FIRST one that sends the reader to an outside retailer
+
+**`/muay-thai-glove-size-guide/` (29 September 2026) breaks the pattern in both
+directions, and the client should see both halves.**
+
+**(f) No brand is named. Not one.** Fairtex, Twins, Hayabusa, Venum, Yokkao,
+RDX, Everlast, Top King — **all zero occurrences.** That makes it the only page
+in the gear cluster with no brand endorsement in it:
+
+| Page | Brands named in the body |
+|---|---|
+| `/muay-thai-gloves/` | Fairtex ×4, Twins ×5, Hayabusa ×4, Everlast ×1 |
+| `/kickboxing-gloves/` | Venum ×11, Everlast ×8, Hayabusa ×6, Fairtex ×1 |
+| `/kick-boxing-gloves/` | Hayabusa ×5, Yokkao ×3, Everlast ×1 |
+| `/mixed-martial-arts-training-gloves/` | Hayabusa ×4, Venum ×4, RDX ×4 |
+| `/muay-thai-gear/` | Fairtex, Twins, Yokkao, Top King ×1 each |
+| `/muay-thai-gear-for-safety/` | Fairtex ×7, Yokkao ×5, Top King ×1 |
+| **`/muay-thai-glove-size-guide/`** | **none** |
+
+The page says "the brand’s chart", "another brand", "brand names or flashy
+colors" — the category, never a company. **It also tells the reader not to
+choose on brand** ("Comfort matters more than brand names or flashy colors").
+
+**(g) It does NOT claim the gym sells gloves**, and it is explicit about where
+you buy them instead — which is the correct position for a business with no
+shop:
+
+> "**Buying Online or In Store** … In a store, you can test the fit, feel the
+> padding, and compare brands side by side. Online, however, you often find
+> wider selection and better prices."
+
+> "Moreover, some gyms keep **loaner gloves** around for new students, which
+> lets you feel different weights first."
+
+**"Some gyms", not "we".** The section headed "Try Before You Buy at Sixth
+Sense" turns out to be about the **free trial class**, not about trying gloves
+the gym stocks: "offers a free trial class, so you can train, ask questions,
+and see what feels right before buying". **Compare `/kickboxing-gloves/`, which
+says "at our shop", "we stock" and "try gloves … in person at our Coppell TX
+gym before buying".** The newer page is the honest version of the same pitch.
+
+**(h) No price appears anywhere — zero `$` characters, as on all six siblings.**
+"Before you spend a dollar" and "save a few dollars" are idiom, not figures.
+
+#### The new problem: an outbound link to an equipment retailer
+
+> "Third, measure your **[hand
+> circumference](https://www.muaythailand.co.uk/en-us/blogs/muay-thai-tips/muay-thai-gloves-size-guide)**
+> and check the brand’s size chart."
+
+**muaythailand.co.uk sells Muay Thai equipment, including gloves.** The link
+target is their own glove sizing guide, which sits on their shop's blog.
+
+| | |
+|---|---|
+| Resolves | **yes, HTTP 200** |
+| Affiliate parameters | **none** — no `ref=`, no `tag=`, no tracking query string |
+| Attributes | `target="_blank" rel="noopener"`, reproduced as published |
+| Anchor honesty | **good** — "hand circumference" lands on a page about measuring hand circumference, unlike the "IBJJF rules" and "crowded class" links at issues 116 and 118 |
+
+**So it is not deceptive and it is not monetised. It is still a link from the
+client's own buying guide to a competitor's shop**, placed in the one paragraph
+that tells the reader how to buy. **Recommendation: cut the link.** The
+sentence works without it, and if a measuring reference is wanted the gym can
+state the method in a line of its own copy.
+
+**This is the third outbound link to another commercial martial arts business
+found in this batch** — after superflybjj.com, midamericamartialarts.com and
+lineagebjj-blog.com. **The standing recommendation stands: no outbound link to
+another martial arts school or gear shop, on any page.**
+
+
 #### The clearest statement yet: "our shop", three named brands, and try-before-you-buy
 
 `/kickboxing-gloves/` (26 December 2025) does not imply retail. It states it, six
@@ -25914,6 +26072,197 @@ BUILDS FREEDOM", the second "BETTER DISCIPLINE STRONGER YOU", and the third a
 mug reading "Good Days Stronger You" — **none of which is a Sixth Sense
 slogan used in the site's own copy**, while the roundel itself renders
 correctly on the coach's polo. Same open question as issues 98 and 115.
+
+### 119. Seven pages give glove weights and they do not agree — a beginner reading two of them gets two different answers — CONTENT (accuracy), TRUST — **High**
+
+`/muay-thai-glove-size-guide/` (29 September 2026) publishes **25 sentences
+containing ounce figures** — more than any other page on the site. Reproduced
+exactly as written, as instructed. **Three of its four core recommendations
+contradict at least one sibling.** Nothing here was corrected in the rebuild.
+
+#### Where the pages disagree
+
+**1. Competition gloves — this page says 8–10oz; `/muay-thai-gloves/` says 10–12oz**
+
+| Page | Verbatim |
+|---|---|
+| **this page** | "Competition gloves usually weigh **8oz to 10oz**, and stadium rules often fix the weight based on the fighter’s weight class." |
+| `/muay-thai-gloves/` | "Specs for Competition Gloves: **Usually, the gloves are from 10 oz to 12 oz**." · "**10 oz gloves are used for competition**." |
+| `/kick-boxing-gloves/` | "These gloves are lighter, **usually between 8 oz and 10 oz**" · "Fighters competing in kickboxing matches typically use **8 oz or 10 oz** gloves." |
+| `/muay-thai-gear/` | "Fight gear gloves, **which range from 8oz to 10oz**, are lighter and designed for speed and agility during competition." |
+
+**Three pages say 8–10oz and one says 10–12oz.** `/muay-thai-gloves/` is the
+outlier and it is also the oldest of the four (20 March 2025). **It should be
+the one corrected.**
+
+**2. Beginners — this page says 12–14oz; two siblings say 14–16oz**
+
+| Page | Verbatim |
+|---|---|
+| **this page** | "**Most beginners do best with 12oz or 14oz gloves.**" · FAQ 1 repeats it |
+| `/kickboxing-gloves/` | "Kickboxing gloves for beginners **often start at 14oz or 16oz for safety**." |
+| `/muay-thai-gear/` | "**Beginners usually start with 14oz or 16oz gloves** for training and sparring, while lighter 10oz–12oz gloves are used for pad or bag work." |
+| `/muay-thai-gloves/` | "**12 oz gloves would be the right choice for lightweights or beginners**." |
+
+**This is the one that matters most**, because a beginner is exactly who reads
+a sizing guide. **The ranges do not even overlap on the bottom end**: one page
+sends a new student to 12oz, another says 14oz is the floor **"for safety"**.
+**Two of the three pages are about kickboxing rather than Muay Thai**, which
+may be the explanation — but nothing on any of them tells the reader that.
+
+**3. Bag and pad work — this page says 10–14oz; two siblings say 12–16oz**
+
+| Page | Verbatim |
+|---|---|
+| **this page** | "Most people choose **10oz to 14oz** for these sessions" · "Meanwhile, **8oz to 10oz** gloves suit speed drills and technique focus" |
+| `/muay-thai-gloves/` | "Features of Training Gloves: Most often come at weights that **range from 12 oz to 16 oz**." |
+| `/muay-thai-gear/` | "For training gear, gloves typically come in sizes **ranging from 12oz to 16oz**" — and, four sentences later, "lighter **10oz–12oz** gloves are used for pad or bag work" |
+| `/kick-boxing-gloves/` | "These gloves typically weigh **between 12 oz and 16 oz**" — but its own table lists "**10 oz** General training & heavy bag workouts" and the FAQ says "**10 oz and 12 oz** gloves are commonly used for bag work and pad drills" |
+
+**`/kick-boxing-gloves/` and `/muay-thai-gear/` each contradict themselves
+within the same page**, which is worth separating from the cross-page problem:
+the body text gives one range and the table or FAQ gives another.
+
+#### Where they agree, which is the useful half
+
+**Sparring is consistent on all seven pages.** This page: "Most gyms recommend
+**14oz to 16oz** sparring gloves, and 16oz is the standard in many places."
+`/muay-thai-gloves/`: "Weight typically around **14 oz to 16 oz**."
+`/kick-boxing-gloves/`: "Most sparring gloves weigh **14 oz or more**."
+`/kickboxing-gloves/`: "Most adults use **16oz** … for general training and
+spar." `/muay-thai-gear/`: "**14–16oz** gloves." **No contradiction anywhere,
+and it is the figure with the clearest safety consequence.**
+
+#### Figures that appear on this page and nowhere else
+
+**This is the only page on the site that sizes gloves by body weight**, and the
+only one that gives a competition weight cutoff. Reproduced exactly:
+
+> "For example, fighters **under 150 pounds** often prefer 14oz for sparring,
+> while heavier fighters usually step up to 16oz."
+
+> "Smaller athletes **under roughly 130 pounds** may drop to 10oz or 12oz for
+> bag work."
+
+> "Fighters **under 150 pounds** can often spar comfortably in 14oz, whereas
+> heavier athletes should choose 16oz."
+
+> "For example, many events use lighter gloves **below the 67.5 kilogram
+> cutoff** and slightly heavier ones above it."
+
+**The page hedges all four itself** — "treat these numbers as a rough guide
+rather than a strict rule", "always verify with the promotion before you buy"
+— which is the right handling. **The 67.5 kg figure is the only metric unit on
+the page and it is given no source**; it is a real weight class boundary in
+several promotions, but "many events" cannot be checked. **Either name a
+sanctioning body or cut the example.**
+
+#### The gender claim, which is the strongest writing on the page
+
+> "Sizing depends on **body weight and hand circumference, not gender**, so a
+> man and a woman of the same build land in the same glove."
+
+**No sibling contradicts this.** `/kickboxing-gloves/` comes closest with
+"Women in our classes prefer 16oz or lighter oz for speed in pad work and
+spar", which is a preference claim, not a sizing rule. **Worth keeping, and
+worth copying onto the other six pages.**
+
+#### What the client should do
+
+1. **Decide one set of numbers** for beginners, bag work and competition, and
+   **say whether they differ between Muay Thai and kickboxing**. If they do,
+   each page must say so.
+2. **Fix the two self-contradicting pages first** — `/kick-boxing-gloves/` and
+   `/muay-thai-gear/` disagree with themselves, which is the cheapest fix and
+   the most obviously wrong.
+3. **Then consolidate**, per the cannibalisation entry above. **Not before** —
+   merging seven pages that disagree only hides the disagreement.
+
+**Nothing on the new page was altered.** Every figure above is reproduced as
+published, including the ones that conflict.
+
+**2026-11-14 addition — `/muay-thai-glove-size-guide/`: clean markup, correct
+FAQ punctuation for the fourth time in six, and a sizing guide with no sizing
+chart.**
+
+#### No table, and no chart image either
+
+**The page carries 25 sentences of ounce figures and presents none of them as
+a table.** Three of its six siblings do tabulate theirs — `/kick-boxing-gloves/`
+(4 tables, two of them glove-weight charts), `/muay-thai-gear/` (3) and
+`/muay-thai-gloves/` (3, including a brand table). **The page with the most
+figures is the one with no table.**
+
+**And the question of whether the chart was published as an image instead:
+no.** Both inline images were downloaded and inspected:
+
+| File | Dimensions | What it shows |
+|---|---|---|
+| `muay-thai-glove-size-1024x536.webp` (hero) | 1024×536 | gloves and training imagery, caption "Muay Thai Glove Size Guide How to Pick the Right Fit for Your Training" |
+| `muay-thai-glove-size-1.webp` | **1734×907** | **a bare foot on a bathroom scale** beside two black and red gloves and a kit bag, in a locker room |
+| `muay-thai-glove-size-2.webp` | **1734×907** | **a man wrapping his hands**, gloves on the floor beside him; the Sixth Sense roundel renders correctly top-left |
+
+**Neither is a sizing chart.** The second illustrates "Choosing Gloves by Body
+Weight" literally — a scale — and the third illustrates hand wraps. **So the
+sizing data exists only as prose, scattered across nineteen sections.** For
+the one page on the site whose entire purpose is to answer "which ounce", **a
+single table would be worth more than both images**, and the table CSS fixed
+on 2026-11-13 would now render it correctly.
+
+**Both inline images are 1734×907**, the full WordPress original rather than a
+resized variant — the same oversized-asset pattern recorded on the belt
+ranking pages. **No identifiable children in any image.**
+
+#### FAQ punctuation and typography
+
+**All six FAQ questions end in a correctly placed question mark**, with no
+leading space. **Four of the last six pages are now correct**, which continues
+to place the defect per-post rather than systemic.
+
+**This page is also the cleanest prose in the recent batch.** Unlike the
+previous nine builds it uses **serial commas and commas after conjunctive
+adverbs throughout** — "Moreover, the good news…", "Furthermore, ounces and
+hand size…", "Consequently, use your weight…". **No missing list separators
+anywhere.** The only typographic note is the brand-name casing: **"muay thai"
+lower-cased 10 times in the body, "Muay Thai" 3 times, "Muay thai" once** —
+three spellings of the discipline on one page, reproduced as published.
+
+**No trailing space in the title or H1. No leaked chat markup, no editorial
+markers** ("H2:", "H3:", "(Use bullets)", "(Use table format)", "Call to
+Action:"), **no empty ChatGPT citation anchors, no `/landing-page/` link.
+Casino spam present in the source at `left:-35255px` with all eight domains
+and excluded.**
+
+#### Branding and local signals
+
+**No gym name other than Sixth Sense. No competitor named.** **Coppell ×3, TX
+×3**, plus **Valley Ranch, Irving, Carrollton, Grapevine and Lewisville** named
+once each — the surrounding-cities list that appears on roughly a third of the
+site. **The H1 does not name the city.** The full street address appears once:
+"817 S MacArthur Blvd in Coppell TX" — **correct, but without the suite number
+the footer carries (#100)**, the same partial-address pattern logged
+previously.
+
+**"Head coach Matheus brings over 15 years of experience"** — the standard
+sentence, unchanged. **Zero tags, the fourteenth post in a row with none.**
+
+**Programme claims:** the "teen program" link is the only one, and **it points
+at `/muay-thai-gear/` — a gear article, not a programme page.** The anchor says
+"teen program" and the destination sells gear. **Reproduced as published,
+remapped to the local `muay-thai-gear.html`; the client should repoint it at
+`/teen-muay-thai-classes/`.**
+
+**And the age claim it carries cannot be checked against the programme page.**
+This post says "our teen program serves **ages 13 to 17**". **
+`teen-muay-thai-classes.html` and `teen-bjj-classes.html` publish no age range
+at all** — not a minimum, not a maximum, nothing. The only pages stating
+13–17 are four blog posts: `/kickboxing-belt-rankings/`,
+`/martial-arts-coppell-the-best-gym-for-kids/`,
+`/martial-arts-coppell-your-guide-…/` and
+`/muay-thai-for-teens-how-it-builds-confidence/`. **The blog agrees with itself
+and the programme pages say nothing**, which is the wrong way round: the
+programme page should be the source of truth. **Add the age range to both teen
+programme pages** (see issue 39).
 
 ## How these were checked
 

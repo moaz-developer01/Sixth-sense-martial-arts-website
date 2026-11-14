@@ -535,6 +535,59 @@ flourishes rather than claims the writer meant to make.
 
 **Measured running total across `dist/`: 69 omitted sentences on 24 pages**,
 including the two here, plus 6 held clinical sentences on 2 pages.
+
+#### 2026-11-14 — `/bjj-recovery-tips-that-actually-help-you/`: three
+#### sentences, one of them inside FAQPage structured data
+
+**Omitted (1 of 3)**, closing "Avoiding Overtraining and Burnout":
+
+> "In addition, more experienced practitioners often train just as hard as
+> beginners but manage their rest far more intentionally, **which is a major
+> reason they stay injury free for years.**"
+
+**"Injury free for years" is an absolute denial of injury**, the same
+construction already cut from `/bjj-training-tips/`. It is also empirically
+backwards: experienced grapplers accumulate injuries, they do not avoid them.
+
+**Omitted (2 of 3)**, in "Building a Weekly Routine":
+
+> "**Pairing a few rest days with lighter technical sessions throughout your
+> week prevents the kind of accumulated fatigue that leads to burnout or
+> injury.**"
+
+**Omitted (3 of 3)**, FAQ 5, "How many rest days should I take each week?":
+
+> "**This prevents the fatigue buildup that leads to burnout or injury.**"
+
+**Two and three are the same claim written twice**, and the second one sits in
+**FAQPage JSON-LD**, where a search engine can surface it as an answer
+attributed to Sixth Sense Martial Arts. **Both say a scheduling habit
+*prevents* injury, flatly.** Same ruling as "Good gear prevents bruises cuts
+and long term damage" on `/kickboxing-training-tips/`. **The fix at source is
+one word in each: "helps prevent".**
+
+**What was checked and KEPT, because this page is better at risk language than
+almost anything else in the audit:**
+
+| Exact wording | Why it was kept |
+|---|---|
+| "As a result, a proper warm up **reduces the risk** of tweaks and strains that turn into weeks of downtime" | hedged — "reduces the risk", the exact form this rule is meant to leave alone |
+| "Overtraining without adequate rest days **raises your risk** of both injury and burnout" | **states a risk rather than denying one.** The opposite of the problem |
+| "Moreover, planned rest days **help prevent** that creeping sense of exhaustion" | "help prevent", hedged, and the object is exhaustion rather than injury |
+| "Moreover, cold muscles are **more prone to injury**" | a risk statement |
+| "Listening to these signals rather than pushing through blindly **protects your long term progress**" | progress, not the body |
+| "Consequently, treating warm up time as part of your recovery plan **protects your body over the long run**" | **borderline, kept.** "Protects your body" is close to a guarantee, but "over the long run" is about horizon rather than certainty, and the same paragraph already hedges with "reduces the risk". **Flagged for the client to hedge at source** |
+| "Washing your gi, rash guard, and hand wraps after every session **prevents skin infections** that can sideline you for weeks" | **borderline, kept.** A flat "prevents", but the object is an infection rather than an injury, and the advice itself is standard mat hygiene. **Should read "helps prevent"** |
+| "In addition, showering soon after class and keeping any small cuts or mat burns clean **prevents minor issues from becoming bigger problems**" | **borderline, kept** — names no injury and no illness |
+| "As a result, this kind of planning **prevents the boom and bust cycle** where great weeks are followed by injury or exhaustion" | **borderline, kept** — the object is the cycle, not the injury |
+
+**Four borderlines on one page, which is the most in the project.** They are
+all the same defect in miniature: an unhedged "prevents" where "helps prevent"
+was meant. **One editing pass over the word "prevents" would fix the page and
+would have avoided all three omissions.**
+
+**Measured running total across `dist/`: 72 omitted sentences on 25 pages**,
+including the three here, plus 6 held clinical sentences on 2 pages.
 #### The twenty-first page, and it is about three-year-olds
 
 `/preschool-jiu-jitsu-builds-confidence-and-discipline-in-young-kids/`
@@ -12570,6 +12623,43 @@ rather than a product list. **If one page survives, it should be this one —
 but only after the figures in issue 119 are settled, because merging pages
 that contradict each other just buries the contradiction.**
 
+#### The recovery page: ZERO editorial overlap with the BJJ cluster
+
+`/bjj-recovery-tips-that-actually-help-you/` (8 October 2026) was checked
+against the four nearest BJJ siblings. **It is the cleanest result measured in
+this document.**
+
+| Sibling | Exact headings | Heading-word overlap | Sentences ≥55% |
+|---|---|---|---|
+| `/bjj-training-tips/` | 4 of 20 (20.0%), all boilerplate | **26.2%** | **0 of 108 (0.0%)** |
+| `/benefits-of-bjj/` | 4 of 20 (20.0%), all boilerplate | **21.5%** | **0 of 108 (0.0%)** |
+| `/bjj-open-mat-…/` | 4 of 20 (20.0%), all boilerplate | **26.2%** | 5 of 108 (4.6%), **all five the Contact Us and Follow Us boilerplate** |
+| `/bjj-no-gi-vs-gi-…/` | 4 of 20 (20.0%), all boilerplate | **26.2%** | 5 of 108 (4.6%), **the same five boilerplate sentences** |
+
+**The four exact matches on every sibling are "Conclusion", "Contact Us",
+"Follow Us on Social Media" and "FAQ’s"** — template furniture. **Zero
+editorial headings match anything**, and no editorial sentence is shared with
+any sibling. **Not one near-duplicate heading at the 45% threshold either**,
+which no other page in this section manages.
+
+**The brief anticipated "moderate" overlap because recovery and training tips
+are adjacent topics. The measurement says otherwise:** `/bjj-training-tips/`
+is about how to train, this page is about what happens between sessions, and
+they do not restate each other anywhere. **These two are not template
+siblings** like the four benefits pages.
+
+**So there is no consolidation case here.** The only thing worth doing is
+linking: **`/bjj-training-tips/` should link to this page from its recovery
+advice, and this page should link back** — neither currently does, and the
+two links this page carries go to a no-gi article and a gi-versus-no-gi
+article instead (see issue 120).
+
+**Running observation, now with twelve builds behind it:** every page built
+since September measures as editorially distinct. **The duplication problems
+in this document belong entirely to the older content.** The newer pages fail
+on unconfirmed offerings, missing disclaimers and claims without sources —
+which is a different and cheaper class of problem.
+
 #### The open mat page: the most distinct angle in the BJJ cluster
 
 `/bjj-open-mat-what-it-is-and-why-you-should-join/` (14 September 2026) is the
@@ -21881,6 +21971,53 @@ disclaimer group at issue 31 — and unlike the Muay Thai entry, not at the low 
 
 ### 93. The first training-advice page that gets the hard part right, and the three things it still gets wrong — CONTENT (accuracy), LIABILITY — **Medium**
 
+#### ★ 2026-11-14 — THE LIABILITY GROUP IS NOW EIGHT PAGES. STOP FIXING THEM ONE AT A TIME.
+
+**`/bjj-recovery-tips-that-actually-help-you/` (8 October 2026) joins this
+group, and it changes the recommendation.** It is the **best** page in the
+group on every behavioural measure — it tells readers when to stop, when to
+rest and when to see a doctor — and it **still** carries three named
+supplements, a sleep prescription and no disclaimer. **The problem is
+therefore structural, not editorial. Good writing did not prevent it.**
+
+**The group, and what each page needs:**
+
+| Page | Tells the reader to stop or rest? | Points to a professional? | Disclaimer? |
+|---|---|---|---|
+| `/neck-bridges/` | no | no | **no** |
+| `/do-neck-bridges-build-muscle/` | no | no | **no** |
+| `/neck-bridges-benefits/` | partly — a real risk section | no | **no** |
+| `/kidney-punch/` | no | no | **no** |
+| `/sambo-techniques-for-beginners/` | no | no | **no** |
+| `/bjj-training-tips/` | partly | no | **no** |
+| `/kickboxing-training-tips/` | **yes, six times** | no | **no** |
+| **`/bjj-recovery-tips-…/`** | **yes, five times** | **YES — a whole section and an FAQ** | **no** |
+
+**Eight pages, eight missing disclaimers, and exactly one of them tells a
+reader to see a doctor.** Fixing these page by page has now produced eight
+separate partial solutions.
+
+#### The recommendation: one disclaimer component, applied to all eight
+
+**The site is static HTML with no templating** (see CLAUDE.md), so "component"
+here means one block of markup and one CSS rule in `styles.css`, pasted
+identically into all eight pages — the same discipline already used for the
+shared footer. **Suggested text, which the client's own content already
+supports:**
+
+> *This article is general information from a martial arts gym, not medical,
+> physiotherapy or nutrition advice. If you have pain, swelling or an injury
+> that is not improving, see a doctor or a physical therapist.*
+
+**Why it belongs on all eight rather than just the new one:** the three neck
+bridge pages load the cervical spine, `/kidney-punch/` describes a strike to
+an organ, `/sambo-techniques-for-beginners/` teaches submissions, and the two
+training-tips pages and this one give physical-preparation advice. **One
+paragraph closes the gap on all of them in an afternoon.**
+
+**Full findings for the new page are at issue 120.**
+
+
 `/kickboxing-training-tips/` (9 March 2026) was checked against the five
 training-advice categories that the neck-bridge and kidney-punch pages failed.
 **It passes the one that matters most.**
@@ -26263,6 +26400,275 @@ at all** — not a minimum, not a maximum, nothing. The only pages stating
 and the programme pages say nothing**, which is the wrong way round: the
 programme page should be the source of truth. **Add the age range to both teen
 programme pages** (see issue 39).
+
+### 120. A martial arts gym recommending creatine, magnesium and omega 3, prescribing 7 to 9 hours of sleep, and citing "sports researchers" with no source — CONTENT (accuracy), LIABILITY — **High**
+
+`/bjj-recovery-tips-that-actually-help-you/` (8 October 2026, 2,288 words in
+the rebuild). **This page is a genuine problem and a genuine model at the same
+time, and the client needs to see both halves or they will fix the wrong
+thing.** Everything below is reproduced exactly as published.
+
+#### (b) Supplements — THE FINDING. An H3 headed "Supplements Worth Considering"
+
+**Three supplements are named and recommended in the gym's own voice, under a
+heading that tells the reader they are worth considering.**
+
+| Supplement | Verbatim claim | Hedged? |
+|---|---|---|
+| **Creatine** | "Creatine is one of the most studied options and **may help** with muscular endurance and faster recovery between hard sessions." | yes — "may help" |
+| **Magnesium** | "**Magnesium supports muscle relaxation and better sleep quality**, which circles back to that first and most important recovery tool." | **NO — a flat assertion** |
+| **Omega 3 fatty acids** | "Moreover, omega 3 fatty acids **may help lower inflammation** from repeated intense training." | yes — "may help" |
+| Protein shake | "a **protein shake** with fruit" (twice, body and FAQ 3) | presented as food, not a supplement |
+
+**FAQ 4 repeats two of them, and it is in FAQPage structured data:**
+
+> **"Do I need supplements for faster recovery?"** — "Not necessarily.
+> **Supplements like creatine and magnesium can offer a small edge**, but they
+> only help once your sleep, hydration, and nutrition are already solid. They
+> are not a replacement for good habits."
+
+**The brief's HIGH trigger was a named supplement with a dose. It did NOT
+fire.** No dose, no quantity, no milligrams, no "per day", no brand, no
+retailer link and no affiliate parameter appears anywhere on the page. **This
+entry is logged at High anyway**, for three reasons:
+
+1. **Three named compounds is not an aside, it is a section.** The heading
+   "Supplements Worth Considering" is an endorsement before a word is read.
+2. **The magnesium sentence is unhedged**, and it makes a claim about sleep
+   quality — a health outcome — on a page with no disclaimer.
+3. **"May help lower inflammation" is a physiological claim**, and it is the
+   same shape as the hormone claims logged at issue 114.
+
+**What the page gets right, and it should be said plainly:** it leads with
+"While nothing replaces sleep, nutrition, and hydration", closes with "they
+will not fix poor recovery habits on their own", and answers its own FAQ with
+"Not necessarily." **It is the most restrained supplement section a gym could
+write while still naming three products. The remaining fix is the disclaimer
+at issue 93, plus hedging the magnesium sentence.**
+
+#### (a) Nutrition — a timing window, no numbers
+
+**No macros, no protein targets in grams, no calorie figure and no hydration
+volume appears anywhere on the page.** What it gives instead:
+
+| Topic | Verbatim |
+|---|---|
+| **The one number** | "good post training nutrition like grilled chicken with rice, or a protein shake with fruit, gives your body what it needs **within that first hour**" · FAQ 3: "A meal with both protein and carbohydrates **within the first hour** works best" |
+| Mechanism | "Protein helps rebuild the muscle fibers that get stressed during live rolling, while carbohydrates refill the glycogen stores your body burned through." |
+| Hydration | "drink water **consistently before, during, and after class** rather than trying to catch up all at once" — **no volume given** |
+| Electrolytes | "sweat carries away electrolytes like **sodium and potassium**, so plain water alone will not always cut it" · "**A simple electrolyte drink or even a glass of milk** afterward can help your body hold onto that fluid" |
+| Negative advice | "skipping meals or relying on processed snacks slows the repair process down" |
+
+**"Within the first hour" is the anabolic-window claim**, which sports
+nutrition research has substantially walked back over the last decade. **It is
+stated twice, once in structured data, with no source.** It is not dangerous;
+it is simply out of date, and it is the kind of claim a reader will take as
+settled because it is on a gym's website.
+
+#### (c) Injury conditions named, none of them treated
+
+**The page names conditions but never tells the reader how to treat one.**
+Named: "tweaks and strains", "joint instability", "swelling that does not
+improve", "inflammation", "chronic problems", "shoulder or knee discomfort",
+"cramping", "joint strain", "skin infections", "small cuts or mat burns".
+**Every one of them is handed to a professional rather than self-managed** —
+see (g).
+
+#### (d) Ice, heat and medication — one sentence, and NO medication at all
+
+> "Furthermore, **ice or heat therapy can ease localized soreness depending on
+> what feels better for your body**."
+
+> "In addition, **foam rolling sore spots** before and after training helps
+> reduce tightness and keeps blood moving through the tissue."
+
+**"NSAID", "ibuprofen", "painkiller", "anti-inflammatory" and "medication"
+occur zero times.** The ice-or-heat sentence explicitly refuses to pick one
+and defers to the reader's own body. **This is the correct handling of the
+category the brief was most worried about, and it should be the template for
+the rest of the liability group.**
+
+#### (e) Sleep — a duration prescription, stated twice
+
+> "**Most coaches and sports researchers recommend 7 to 9 hours a night**, and
+> that number matters even more during a heavy training week."
+
+> FAQ 1: "**Most coaches and sports researchers recommend 7 to 9 hours per
+> night.** This is when your body releases growth hormone and repairs the
+> muscle tissue broken down during hard rolling sessions."
+
+**7 to 9 hours is the standard adult range and is not controversial.** Two
+notes: it is **in FAQPage JSON-LD**, so it may be surfaced as an answer
+attributed to the gym; and **"during deep sleep your body releases growth
+hormone" is a physiological mechanism claim** stated as fact, twice, with no
+source.
+
+#### (f) Statistics and sources — ZERO statistics, TWO appeals to research, NO citation
+
+**There is no number on this page other than "7 to 9 hours", "two or three
+hard training days", "ten minutes" and "five to ten minutes".** No percentage,
+no sample size, no study, no journal, no year. **After the invented figures at
+issues 102, 107 and 113, that is a real improvement and the client should know
+it.**
+
+**But twice the page appeals to research without naming any:**
+
+> "Most coaches and **sports researchers** recommend 7 to 9 hours a night"
+
+> "a few supplements have **decent research behind them** for supporting BJJ
+> recovery"
+
+**"Decent research behind them" is doing a lot of work in a sentence that goes
+on to name three products.** Either cite something or drop the appeal.
+
+#### (g) Seeing a professional — THE GAP IS CLOSED, and this is the first page to close it
+
+**The brief expected this to be missing. It is the opposite of missing: it has
+its own H3 and its own FAQ.**
+
+> **"When to See a Professional"** — "Most soreness resolves on its own with
+> good basic habits, but **certain signs mean it is time to see a doctor or
+> physical therapist**. Sharp pain, swelling that does not improve, or joint
+> instability are signals that go beyond normal training soreness. Moreover,
+> **ignoring these warning signs and training through them often turns a minor
+> issue into a much longer injury**. Therefore, **do not hesitate to take a
+> break and get checked out** if something feels genuinely wrong rather than
+> just tired."
+
+> **FAQ 6: "When should I see a doctor instead of just resting?"** — "**If you
+> experience sharp pain, ongoing swelling, or joint instability, it is time to
+> get checked out.** These signs go beyond normal training soreness and should
+> not be ignored."
+
+**It also links the phrase "physical therapist" to
+`https://www.sportspt.org/sptdefinition`** — the Academy of Orthopaedic
+Physical Therapy's own definition page. **Resolves HTTP 200. Not a retailer,
+not a supplement seller, not a commercial health company, no affiliate
+parameter.** After the NIMH mismatch at issue 118 and the IBJJF books page at
+issue 116, **this is the first outbound link in the project where the anchor,
+the destination and the purpose all line up.** Keep it.
+
+#### (h) Disclaimer — NONE
+
+**"Disclaimer", "not medical advice", "consult" and "informational purposes"
+occur zero times.** The page recommends three supplements, prescribes a sleep
+duration, gives post-training nutrition timing and discusses ice and heat
+therapy — **and carries nothing telling the reader this is not medical
+advice.** **See the component recommendation at issue 93.**
+
+#### Training through injury — the page argues AGAINST it, five times
+
+| Where | Verbatim |
+|---|---|
+| Managing Soreness | "there is **a difference between normal muscle soreness and pain that signals a real problem**" |
+| Managing Soreness | "Light drilling or a slow flow roll is usually fine even when you feel stiff, but **if soreness limits your range of motion or makes basic movement painful, another rest day is the smarter call**" |
+| Managing Soreness | "**Listening to these signals rather than pushing through blindly** protects your long term progress" |
+| When to See a Professional | "**ignoring these warning signs and training through them often turns a minor issue into a much longer injury**" |
+| FAQ 2 | "**Usually yes.** Light drilling or a slower roll is fine with normal stiffness. **However, if soreness limits your movement or causes sharp pain, taking an extra rest day is the smarter choice.**" |
+
+**This is the clearest normal-stiffness-versus-injury distinction in the
+project**, and it is exactly what `/neck-bridges/`, `/kidney-punch/` and
+`/sambo-techniques-for-beginners/` lack. **Nothing here needs fixing. It needs
+copying onto the other seven pages.**
+
+#### Weight, body composition and dieting — NONE
+
+**"Weight loss", "lose weight", "body fat", "body composition", "diet",
+"calorie", "lean", "cutting" and "physique" occur zero times.** A recovery
+page that discusses food at length and never once mentions weight is a
+deliberate-looking omission and the right one. **No overlap with the problems
+logged on `/muay-thai-for-weight-loss-coppell/` or the teen post.**
+
+#### Staff qualifications — NONE CLAIMED, which is the correct answer
+
+**"Certified", "certification", "qualified", "licensed", "accredited",
+"nutritionist", "dietitian", "sports science" and "degree" occur zero times.**
+**The gym claims no nutrition, physiotherapy or sports-science credential
+anywhere on a page that gives nutrition, physiotherapy and sports-science
+advice.** The only staff reference is:
+
+> "**head coach Matheus and the team** encourage students to train smart, not
+> just hard"
+
+**Note what is absent:** the standard "over 15 years of experience" sentence
+**does not appear on this page** — the first build in months without it. **So
+nothing needs confirming, and nothing is overclaimed. The exposure is the
+missing disclaimer, not a false credential.**
+
+#### Programme accuracy, branding, pricing and local signals
+
+| Check | Result |
+|---|---|
+| Disciplines named | **BJJ only.** Muay Thai, MMA, kickboxing, boxing, judo, karate and wrestling all **zero**. "Yoga" and "swim" appear once each as active-recovery examples, not as programmes |
+| Programme pages | **no gap** — BJJ is taught and has four programme pages |
+| Other gym names | **none.** Gracie, Georges, Academy, Superfly, Sitan all zero |
+| Phone / email / address in body | **none at all**, so nothing can differ from the client's Coppell details |
+| `tel:` links | one, `tel:+14699727800`, correct. **No other number appears anywhere** |
+| Pricing | **none.** Zero `$` characters, no fee, no membership figure. "Free trial class" twice, no price attached |
+| Coppell / TX | **×3 each.** No DFW, no Dallas, **no surrounding-cities list** — unusual for this site |
+| H1 names the city | **no** |
+| Tags | **zero, the fifteenth post in a row with none** — so none naming a supplement, a medical term, an untaught discipline or the city |
+
+#### Markup hygiene
+
+**All six FAQ questions end in a correctly placed question mark.** **No
+trailing space in the title or H1. No tables and no lists anywhere** —
+nineteen headings and twenty-one paragraphs, nothing else. **No leaked
+editorial markers** ("H2:",
+"H3:", "(Use bullets)", "(Use table format)", "Call to Action:"). **No leaked
+chat markup. No `/landing-page/` link.**
+
+**ZERO empty ChatGPT citation anchors.** The brief flagged this as likely,
+given the four found on the neck bridge pages including one to a commercial
+health company. **There are none on this page** — every anchor has visible
+text. **Casino spam present in the source at `left:-35255px` with all eight
+domains, and excluded from the rebuild.**
+
+**The one typographic note:** the body uses **comma splices throughout** —
+"recovery is not the opposite of training, it is the part where your body
+actually adapts", "BJJ recovery is not a side detail, it is the part of
+training that…", "Recovery is not only about what happens after class, your
+gear plays a role too". **Five instances, reproduced verbatim.**
+Otherwise the punctuation is the cleanest in the recent batch: serial commas
+throughout and no missing list separators anywhere.
+
+#### Images: both match their sections, and both are the oversized original
+
+| File | Dimensions | What it shows |
+|---|---|---|
+| `bjj-recovery-1024x536.webp` (hero) | 1024×536 | caption "BJJ Recovery Tips That Actually Help You Bounce Back Faster" |
+| `bjj-recovery-1.webp` | **1734×907** | **a woman asleep in bed at dusk**, a glass of water and a phone on the nightstand, **a black belt coiled beside them**. Placed in the sleep section |
+| `bjj-recovery-2.webp` | **1734×907** | **a white gi, a black belt, a rash guard, shorts and socks drying on a balcony airer**, laundry basket in frame. Placed in the gear-and-hygiene section |
+
+**Both inline images are genuinely illustrative rather than generic gym
+stock** — the first is the only photograph of someone sleeping anywhere in
+this audit and the second the only one of kit being washed. **Alt text is "bjj
+recovery" on all three, which is the keyword rather than a description** — the
+recurring alt-text problem, unchanged.
+
+**Both are 1734×907**, the full WordPress original rather than a resized
+variant, the same oversized-asset pattern recorded on the glove and belt
+pages. **No identifiable children in any image.** **The Sixth Sense roundel
+renders correctly on both, and no competitor branding appears** — unlike the
+shorts at issue 115.
+
+#### Links: three carried across, and one of them points somewhere odd
+
+| Anchor | Live destination | Rebuilt as | Assessment |
+|---|---|---|---|
+| "mental fatigue" | `/nogi-brazilian-jiu-jitsu/` | `nogi-brazilian-jiu-jitsu.html` | **mismatched.** The anchor is about psychological fatigue; the destination is an article about training without a gi. **Nothing on that page concerns mental fatigue** |
+| "physical therapist" | `sportspt.org/sptdefinition` | unchanged, `target="_blank" rel="noopener"` | **correct and useful** — see (g) |
+| "rash guard" | `/bjj-no-gi-vs-gi-which-style-is-right-for-you/` | `bjj-no-gi-vs-gi-which-style-is-right-for-you.html` | **reasonable** — that article does discuss rash guards |
+
+**The "mental fatigue" link is the fourth anchor-destination mismatch in this
+batch**, after "IBJJF rules" → a books page (issue 116), "crowded class" → the
+NIMH anxiety-disorder page (issue 118) and "teen program" → a gear article
+(issue 119). **This one is harmless rather than misleading, but it is the same
+defect and the pattern is now worth naming: the link targets on this site are
+being chosen by keyword proximity rather than by what the destination says.**
+
+**No link was created.** Every anchor on the rebuild is an anchor on the live
+page, and no plain-text mention of a programme was wrapped in a new one.
 
 ## How these were checked
 

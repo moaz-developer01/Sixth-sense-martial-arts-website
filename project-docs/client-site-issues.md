@@ -164,6 +164,49 @@ implies the children pictured have ADHD. **Logged in full below.**
 
 ### 0b. The second page naming other gyms — three real DFW businesses, in the body, one of them inside a testimonial — CONTENT (accuracy), LEGAL, BRANDING — **CRITICAL**
 
+#### ⚠ 2026-11-14 addition — a THIRD page names another gym, and this time it cites it as an authority
+
+**`/bjj-finger-tape-guide-how-to-wrap-your-fingers/` (22 October 2026) names
+one business other than Sixth Sense Martial Arts**, in the middle of its
+mistakes section:
+
+> "Third, others tape every finger every day and never give their hands a
+> break. **Apollo MMA makes a fair point here**, since rotating in untaped
+> days helps your fingers build natural resilience."
+
+**This is a different shape from the two pages already logged here, and in one
+way it is more awkward:**
+
+| | `/mma-gym-valley-ranch-tx/` and `/choosing-a-martial-arts-gym-in-dfw/` | **this page** |
+|---|---|---|
+| How the other gym appears | as a local competitor the reader might choose | **as a source the client is deferring to** |
+| Linked? | yes, on one | **no — named in plain text, no link** |
+| What it implies | that the client is comparing itself | **that another gym knows this better than the client does** |
+
+**"Apollo MMA makes a fair point here" is an uncredited citation of a
+competitor's content**, on a page where the client's own expertise is the
+selling point. **It reads as an editing artefact from a draft that was
+assembled from other sites** — and the opening paragraph says so outright:
+
+> "Moreover, **I reviewed several of the top guides online** and added what we
+> see on our own mats."
+
+**Reproduced verbatim, as instructed.** **Recommendation: cut the three words
+"Apollo MMA makes" and keep the point**, which stands on its own: "Rotating
+in untaped days helps your fingers build natural resilience." **No business
+should be named, and certainly not one the client is competing with.**
+
+**It is also worth asking the writer which guides were reviewed.** A page that
+announces it was compiled from other sites, then names one of them, is a
+sourcing question as well as a branding one.
+
+**Everything else on the page is clean:** Gracie, Georges, Academy, Superfly,
+Sitan and Hyperfly all zero. **No phone number, email or street-level detail
+differs from the client's** — the one address given, "817 S MacArthur Blvd in
+Coppell TX", is correct though it omits the suite number (#100) the footer
+carries.
+
+
 `/choosing-a-martial-arts-gym-in-dfw/` (27 April 2026, 3,097 words) was checked
 for the problem found on `/mma-gym-valley-ranch-tx/` above. **The answer is
 different, and in one respect worse.**
@@ -588,6 +631,56 @@ would have avoided all three omissions.**
 
 **Measured running total across `dist/`: 72 omitted sentences on 25 pages**,
 including the three here, plus 6 held clinical sentences on 2 pages.
+
+#### 2026-11-14 — `/bjj-finger-tape-guide-how-to-wrap-your-fingers/`: two
+#### sentences, on the page that otherwise handles risk BEST in the project
+
+**Omitted (1 of 2)**, closing "The X Wrap Method":
+
+> "This simple wrap suits most beginners and everyday training because **it
+> protects the joint** while leaving the hand free to work."
+
+**Omitted (2 of 2)**, closing "Taping for Competition":
+
+> "Consequently, a calm, familiar routine **keeps your hands protected** and
+> your mind focused on the match instead of your gear or your nerves."
+
+**Both are unhedged protection claims**: one says the wrap protects the joint,
+the other says a routine keeps the hands protected. **Tape reduces load on a
+joint; it does not protect it**, and a pre-match routine certainly does not.
+**The fix at source is one word in each: "helps protect", "helps keep your
+hands protected"** — and the page already uses that exact hedged form in its
+own conclusion, which is what makes these two look like slips rather than
+claims.
+
+**Note where they sit.** The first is inside a **technique section**. Only the
+closing summary sentence was cut; **every step of the X wrap is intact** —
+anchor ring, diagonal pass, return pass, second anchor, trim, "Keep the wrap
+snug, not tight", and the bend-and-grip check. **No instruction was removed
+and none was completed, clarified or added.**
+
+**What was checked and KEPT, and this page is the reason the rule needs to
+distinguish hedged from flat:**
+
+| Exact wording | Why it was kept |
+|---|---|
+| "Consequently, the goal is protection and comfort, **not invincibility**" | **the page denies the very claim this rule exists to catch.** The strongest sentence of its kind in the audit |
+| "Tape is a helper, **not a cure**" · "Moreover, **it will not heal a serious injury**" | explicit limitations |
+| "Taping before problems appear **can protect** fingers during heavy weeks" | hedged — "can protect" |
+| "BJJ finger tape is a simple tool that **helps you protect** your finger joints" | hedged — "helps you protect" |
+| "remember that **tape supports healthy joints but does not fix damaged ones**" | a limitation, correctly stated |
+| "Consequently, treat tape as support for healthy training, **not a way to push through an injury**" | the opposite of a safety guarantee |
+| "**Never use tape to hide a problem that needs real attention**" | an instruction against misuse |
+| "getting a problem checked quickly **protects your long term training**" | training, not the body |
+
+**Only two omissions on a 2,395-word instructional page about an injury-prone
+body part**, and both are closing flourishes rather than claims the article
+relies on. **For comparison `/neck-bridges-benefits/` needed three in a
+shorter space, and it is a page about loading the cervical spine.** **This is
+what the rest of the liability group should read like.**
+
+**Measured running total across `dist/`: 74 omitted sentences on 26 pages**,
+including the two here, plus 6 held clinical sentences on 2 pages.
 #### The twenty-first page, and it is about three-year-olds
 
 `/preschool-jiu-jitsu-builds-confidence-and-discipline-in-young-kids/`
@@ -12623,6 +12716,46 @@ rather than a product list. **If one page survives, it should be this one —
 but only after the figures in issue 119 are settled, because merging pages
 that contradict each other just buries the contradiction.**
 
+#### The finger tape page: one genuine shared heading in the whole BJJ cluster
+
+`/bjj-finger-tape-guide-how-to-wrap-your-fingers/` (22 October 2026), 22
+headings and 138 sentences, checked against its nearest siblings.
+
+| Sibling | Exact headings | Heading-word overlap | Sentences ≥55% |
+|---|---|---|---|
+| `/bjj-training-tips/` | 4 of 22 (18.2%), **all boilerplate** | **32.1%** | **0 of 138 (0.0%)** |
+| `/bjj-recovery-tips-…/` | 5 of 22 (22.7%), **four boilerplate plus one real** | **39.6%** | 5 of 138 (3.6%), **all five the Contact Us and Follow Us boilerplate** |
+| `/brazilian-jiu-jitsu-gi/` | 2 of 22 (9.1%), both boilerplate | **30.2%** | **0 of 138 (0.0%)** |
+| `/muay-thai-gear-for-safety/` | 4 of 22 (18.2%), all boilerplate | **32.1%** | **0 of 138 (0.0%)** |
+
+**The brief predicted low overlap and predicted grip and hand care as the
+likely collision. Neither page has a grip section**, and the measurement
+confirms the prediction: **zero editorial sentences shared with anything.**
+
+#### The one real duplicate heading, and it is a good thing
+
+**"When to See a Professional" appears on both this page and
+`/bjj-recovery-tips-…/`, word for word.** It is the only non-boilerplate
+heading shared by any two pages in the recent batch. **The sections underneath
+it are different** — recovery lists sharp pain, persistent swelling and joint
+instability; this one adds bruising, a visibly crooked finger, lingering
+numbness, pain that wakes you at night and a finger that will not straighten
+— and **0% of their sentences overlap.**
+
+**So this is not cannibalisation, it is a house style emerging**, and it is
+the right one. **Recommendation: make it deliberate.** The disclaimer
+component at issue 93 should sit inside a "When to See a Professional"
+section on all nine liability-group pages, with the symptom list adapted to
+the body part each page concerns.
+
+**One near-duplicate heading at 60%:** "Taping Tips at Sixth Sense" against
+"Train Smart at Sixth Sense". **Both are the closing local-SEO section every
+post carries under a different name**, not duplicated content.
+
+**No consolidation case.** The two pages should cross-link instead — a
+recovery article that never mentions finger tape and a finger tape article
+that never mentions recovery are both missing the obvious internal link.
+
 #### The recovery page: ZERO editorial overlap with the BJJ cluster
 
 `/bjj-recovery-tips-that-actually-help-you/` (8 October 2026) was checked
@@ -19501,6 +19634,55 @@ price and no booking route.
 
 ### 74. Posts that sell equipment the site has no shop for — CONTENT (accuracy), TRUST — **CRITICAL, the client must confirm**
 
+#### 2026-11-14 — the eighth gear page: the TEXT claims nothing, and then the PHOTOGRAPH does
+
+**`/bjj-finger-tape-guide-how-to-wrap-your-fingers/` (22 October 2026) is the
+cleanest gear page in the project on every textual measure, and it still
+leaves the reader with a retail impression — through an image.**
+
+**The text claims nothing. Measured, not assumed:**
+
+| Check | Result |
+|---|---|
+| "we sell", "we stock", "our shop" | **zero** |
+| "buy", "shop", "store", "purchase" | **zero occurrences of any of them** — the only gear page in the cluster where that is true |
+| Tape brands (Mueller, Leukotape, RockTape, KT Tape, Monkey Tape, Hampton Adams) | **zero** |
+| Retailer links | **none.** The one outbound link goes to the CDC |
+| Affiliate parameters | **none** — no `ref=`, `tag=` or tracking query string on any link |
+| Prices | **none.** Zero `$` characters, no "cost", no "price", no "dollar" |
+
+**What it specifies instead is generic**: "rigid athletic tape", "the zinc
+oxide type", "a thin narrow roll made for fingers", "Half inch width suits
+most hands", "hypoallergenic tape". **Material and dimension, never a
+manufacturer.** It even tells the reader to test before committing: "test any
+new tape at home first". **This is exactly the position a gym with no shop
+should take, and it should be the model for the other seven pages.**
+
+#### The image is the problem
+
+**The inline image in "Choosing the Right Athletic Tape" shows a man in a
+martial arts retail shop**, holding up two rolls of tape and comparing them.
+**Behind him are racks of boxing gloves, shin guards and kit bags; beside him
+are shelves stacked with more tape.** The Sixth Sense roundel is overlaid top
+left, as on every image in this project.
+
+**Nothing in the text says the gym sells tape. The picture, carrying the
+client's logo, shows a shop full of stock.** On a site where seven other pages
+already imply retail (this issue), a reader who skims the images and not the
+paragraphs comes away with the same impression the text was careful to avoid.
+
+**This is the first instance in the audit where an image makes a commercial
+claim the copy does not**, and it is worth recording as its own failure mode:
+**the retail question is not only a copy problem, it is an art-direction
+problem.**
+
+**Recommendation: replace that image.** A photograph of a hand being taped, or
+of a roll of tape on a mat, illustrates the section better and carries no
+retail implication. **If the client does sell tape at the gym, the page should
+say so in words rather than leave it to a stock photograph** — which is the
+same unresolved question logged here since `/kickboxing-gloves/`.
+
+
 #### 2026-11-14 — the seventh gear page, and the FIRST one that sends the reader to an outside retailer
 
 **`/muay-thai-glove-size-guide/` (29 September 2026) breaks the pattern in both
@@ -21970,6 +22152,51 @@ than it was on the Muay Thai page, which named no condition at all. It joins the
 disclaimer group at issue 31 — and unlike the Muay Thai entry, not at the low end.
 
 ### 93. The first training-advice page that gets the hard part right, and the three things it still gets wrong — CONTENT (accuracy), LIABILITY — **Medium**
+
+#### ★★ 2026-11-14 — THE DISCLAIMER EXISTS. IT IS ON ONE PAGE OUT OF NINE. COPY IT.
+
+**`/bjj-finger-tape-guide-how-to-wrap-your-fingers/` (22 October 2026) carries
+the first medical disclaimer found anywhere in this audit**, in the body of
+the "When to See a Professional" section:
+
+> "**This article is for general information and is not medical advice.**"
+
+**Yesterday's recommendation was to write one disclaimer component and paste
+it into eight pages. It is now simpler than that: the client's own writer has
+already written the sentence. It needs copying onto the other eight.**
+
+**The group, updated. Nine pages of physical instruction, one disclaimer:**
+
+| Page | Tells the reader to stop or rest? | Points to a professional? | Disclaimer? |
+|---|---|---|---|
+| `/neck-bridges/` | no | no | **no** |
+| `/do-neck-bridges-build-muscle/` | no | no | **no** |
+| `/neck-bridges-benefits/` | partly — a real risk section | no | **no** |
+| `/kidney-punch/` | no | no | **no** |
+| `/sambo-techniques-for-beginners/` | no | no | **no** |
+| `/bjj-training-tips/` | partly | no | **no** |
+| `/kickboxing-training-tips/` | yes, six times | no | **no** |
+| `/bjj-recovery-tips-…/` | yes, five times | **yes** | **no** |
+| **`/bjj-finger-tape-guide-…/`** | **yes, seven times** | **yes, a section and two FAQs** | **YES** |
+
+**The two newest pages are the two good ones.** Whoever wrote the October
+posts understands the problem; the January-to-March content does not. **That
+makes this a back-catalogue fix, not a process change.**
+
+#### What to paste, and where
+
+**The site is static HTML with no templating** (see CLAUDE.md), so this means
+one block of markup and one `styles.css` rule, pasted identically into nine
+pages — the same discipline already used for the shared footer. **Suggested
+text, extending the client's own sentence so it also names the action:**
+
+> *This article is for general information and is not medical advice. If you
+> have pain, swelling or an injury that is not improving, see a doctor or a
+> physical therapist.*
+
+**Place it at the end of the article body, before the CTA**, on all nine.
+**Full findings for the new page are at issue 121.**
+
 
 #### ★ 2026-11-14 — THE LIABILITY GROUP IS NOW EIGHT PAGES. STOP FIXING THEM ONE AT A TIME.
 
@@ -26669,6 +26896,215 @@ being chosen by keyword proximity rather than by what the destination says.**
 
 **No link was created.** Every anchor on the rebuild is an anchor on the live
 page, and no plain-text mention of a programme was wrapped in a new one.
+
+### 121. Four finger taping methods published as step-by-step instruction — and the safety handling is the best in the audit — CONTENT (accuracy), LIABILITY — **Low**
+
+`/bjj-finger-tape-guide-how-to-wrap-your-fingers/` (22 October 2026, 2,395
+words). **This entry is logged at Low, which no page in the liability group
+has earned before.** The brief expected this page to be the one that belonged
+in that group at High. **The measurement says the opposite, and the reasoning
+is set out below so the client can check it rather than take it on trust.**
+Everything quoted is reproduced exactly as published.
+
+#### What is actually being taught
+
+**Four methods, each with its own H3 and full step sequence**: the X wrap, buddy
+taping, the figure 8 wrap, and an H tape for pulley strain, plus a thumb wrap.
+**All of it is text. None of the steps is shown as an image**, so the
+instructions are available to screen readers — worth stating because a taping
+guide delivered as photographs would be unreadable to anyone using one.
+
+#### (a) Taping too tightly — a dedicated section, and it is specific
+
+**The brief expected this to be present because the meta description promises
+"safety checks". It is present, it has its own H3, and it gives a testable
+threshold:**
+
+> **"Safety Checks After You Wrap"** — "A wrap only helps if it is safe.
+> **First, press your fingernail and release it, then watch the color return.
+> It should come back in under two seconds, and if it takes longer, the tape
+> is too tight.** Second, make a fist and open your hand a few times to
+> confirm you can move normally. **Third, watch for numbness, tingling, or a
+> purple tint, and remove the tape right away if you notice any of them.**
+> Moreover, **run these checks every time**, even when you feel experienced.
+> In short, snug support is good, but **cutting off blood flow is never worth
+> a better grip**."
+
+> **FAQ 2, "How tight should BJJ finger tape be?"** — "**Snug, never tight.**
+> Press your fingernail and release it, and the color should return in under
+> two seconds. **If your finger tingles, turns purple, or goes numb, remove
+> the tape immediately.**"
+
+**That is capillary refill, active range of motion, and the three warning
+signs, with a two-second number and an instruction to remove the tape.** It
+is reinforced four more times: "Keep the wrap snug, not tight" (X wrap),
+"leaving the joints free enough to make a fist" (buddy taping), "avoid
+wrapping so tightly that your thumb loses feeling" (thumb), and "many students
+wrap far too tight and cut off circulation" (mistakes). **Nothing is missing
+here.**
+
+#### (b) Taping an injured finger — THE POINT THE BRIEF ASKED TO BE FLAGGED HARDEST
+
+**The concern was buddy taping a fracture or dislocation and training on. The
+page does not describe that, and the distinction matters:**
+
+| | |
+|---|---|
+| "fracture", "fractured", "dislocation", "dislocated", "jammed", "sprain" | **zero occurrences anywhere on the page** |
+| What buddy taping is scoped to | **"a sore finger"** and **"mild soreness"**, never a suspected break |
+| What the H tape is scoped to | **"an irritated finger pulley"**, with "pulley pain can signal a real injury, and tape does not treat it" attached |
+
+**The buddy taping section ends with the stop condition:**
+
+> "As a result, you can keep training lightly while the sore finger settles
+> down. **However, if pain stays sharp or swelling grows, stop and see a
+> professional instead of taping through it.**"
+
+**And FAQ 5 answers the exact question the brief was worried about:**
+
+> **"Can I train with a hurt finger if I tape it?"** — "Light training can
+> work with mild soreness, and buddy taping may help. **However, tape does not
+> heal an injury. If you feel sharp pain, swelling, or instability, stop
+> training and see a professional.**"
+
+**The one thing it does NOT say, and the only change worth making:** it never
+tells the reader to **get a finger assessed BEFORE taping it**. Every referral
+is conditional and comes afterwards — *if* pain stays sharp, *if* swelling
+grows, *if* the pain lasts, *when* pain does not improve.
+
+**How much that matters depends on a reader who cannot tell a sore finger from
+a broken one.** The page gives them the symptom list to make that call
+("sharp pain, swelling that does not settle, bruising, a finger that looks
+crooked"), but it gives it **two sections later**, under "When to See a
+Professional", rather than before the buddy taping steps.
+
+**Recommendation, one sentence:** add to the start of "Buddy Taping for Sore
+Fingers" — *If the finger is swollen, bruised or looks out of line, do not
+tape it. Get it looked at first.* **That closes the only real gap on the
+page.** No other change is needed.
+
+#### (c) Preventive versus injury taping — distinguished, in its own section
+
+> **"Taping Before or After an Injury"** — "Should you tape early or only
+> after something hurts? **Both approaches have a place.** Taping before
+> problems appear can protect fingers during heavy weeks, hard gi sessions,
+> and tournament prep. On the other hand, taping after a minor tweak can ease
+> discomfort while you keep training lightly… In addition, remember that
+> **tape supports healthy joints but does not fix damaged ones.** When pain
+> does not improve, rest and get checked by a professional."
+
+**The distinction is explicit and the limitation is stated.** This is the
+answer the brief asked for and the page volunteers it.
+
+#### (d) When to stop and see a doctor — a section, two FAQs and seven separate instructions
+
+> **"When to See a Professional"** — "Tape cannot solve every hand problem.
+> **See a doctor or sports physical therapist if you notice sharp pain,
+> swelling that does not settle, bruising, a finger that looks crooked, or
+> numbness that sticks around.** Moreover, **pain that wakes you at night or a
+> finger that will not fully straighten deserves a prompt check. Do not keep
+> rolling and hope it fades.**"
+
+**Plus:** "when to skip it and see a professional" (intro) · "book a visit
+with a **sports medicine professional** if the pain lasts" (H tape) · "**Never
+use tape to hide a problem that needs real attention**" · "rest and get
+checked by a professional" · "**If pain lingers, see a professional**"
+(conclusion) · FAQ 5. **Seven referrals on one page.** The rest of the
+liability group has one between all eight of them.
+
+#### (e) Medical disclaimer — PRESENT, and it is the first in the project
+
+> "**This article is for general information and is not medical advice.**"
+
+**See issue 93.** The sentence is buried mid-paragraph rather than set apart,
+which is the only criticism: **a disclaimer a reader has to find inside a
+block of prose is doing half its job.** It should be styled as its own
+element. **But it exists, which eight other pages cannot say.**
+
+#### (f) Tape products, brands and retailers — none named
+
+**Zero brands, zero retailers, zero prices, zero affiliate parameters.** Full
+detail at issue 74, including the image that undercuts this — **the
+photograph in the tape-choosing section shows a martial arts shop full of
+stock, with the client's logo on it.**
+
+#### Children — no guidance, and no contradiction
+
+**"Kid", "kids", "child", "children", "teen", "teenager", "young" and
+"parent" occur zero times.** The only "minor" on the page is the adjective in
+"a minor tweak". **So there is no taping guidance for children, no age range
+to contradict `kids-bjj-classes.html` (4–12, Little Champions 4–7), and the
+separate flag the brief asked for does not fire.**
+
+**It is worth noting as a gap rather than a fault.** The gym teaches from age
+four. **A page telling adults how much pressure to apply to a finger joint
+says nothing about whether any of it applies to a child's hand**, and the
+honest answer — that it does not, and that a parent should ask a coach — is
+one sentence the page does not contain. **Lower priority than (b), but the
+same shape of omission.**
+
+#### Programme accuracy, qualifications and pricing
+
+| Check | Result |
+|---|---|
+| Disciplines named | **BJJ only** (×13), plus "gi" and "no gi" as formats. Muay Thai, kickboxing, boxing, judo, wrestling, karate all **zero**. "MMA" appears once and only inside the competitor's name |
+| Programme gaps | **none** — BJJ is taught and has four programme pages |
+| Certified instructors | **"certified", "certification", "qualified", "licensed", "accredited" all zero** |
+| Sports medicine / physiotherapy credential | **none claimed.** The page names those professions **only to refer the reader out to them** — "a sports medicine professional", "a doctor or sports physical therapist" — never as staff |
+| Staff claim | "head coach Matheus **has over 15 years of experience**" — the standard sentence, unchanged, and the only credential on the page |
+| Pricing | **none.** Zero `$`, no fee, no membership figure. "Free trial class" twice, no price attached |
+
+**So a page giving hands-on physical instruction claims no clinical
+qualification and repeatedly defers to people who have one.** That is the
+correct posture, and it is why this entry is Low rather than High.
+
+#### Local signals and markup hygiene
+
+**Coppell ×3, TX ×3, plus Valley Ranch, Irving, Carrollton, Grapevine and
+Lewisville once each.** **The H1 does not name the city. Zero tags, the
+sixteenth post in a row with none** — so none naming a medical term, a tape
+brand, an untaught discipline or the city.
+
+**All six FAQ questions end in a correctly placed question mark. No trailing
+space in the title or H1. No tables and no lists** — 21 headings and 23
+paragraphs. **No leaked editorial markers** ("H2:", "H3:", "(Use bullets)",
+"(Use table format)", "Call to Action:"). **No leaked chat markup. No
+`/landing-page/` link. Zero empty ChatGPT citation anchors.** **Casino spam
+present in the source at `left:-35255px` with all eight domains, and excluded
+from the rebuild.**
+
+#### The one outbound link, and a caveat on it
+
+> "Healthy skin keeps you on the mat, and a **[skin
+> infection](https://www.cdc.gov/mrsa/prevention/athletes.html)** can sideline
+> you far longer than a sore finger ever will."
+
+**The CDC's MRSA-in-athletes page. Not a retailer, not a health product, no
+affiliate parameter, and the anchor honestly describes the destination** —
+the second link in the project to manage all three, after the sports
+physical therapy link at issue 120.
+
+**Caveat, stated because it was measured rather than assumed: the URL returned
+HTTP 403 to an automated request.** The CDC blocks non-browser traffic, so
+**this is probably a bot block rather than a dead link** — but the CDC also
+reorganised its MRSA pages in 2024, and several `/mrsa/` paths now redirect.
+**The client should open the link in a browser and confirm it still lands on
+the athletes page.** Reproduced exactly as published either way.
+
+#### Images
+
+| File | Dimensions | What it shows |
+|---|---|---|
+| `BJJ-Finger-Tape-1024x536.webp` (hero) | 1024×536 | caption "BJJ Finger Tape Guide How to Wrap Your Fingers and Protect Your Grip" |
+| `BJJ-Finger-Tape-1.webp` | **1734×907** | **a man in a martial arts retail shop comparing two rolls of tape**, racks of gloves and shin guards behind him. **See issue 74** |
+| `BJJ-Finger-Tape-2.webp` | **1734×907** | **a grappler in a white gi washing his hands at a sink**, used tape discarded on the counter. Placed in the skin-care section and a good match for it |
+
+**Neither inline image shows a taping step**, so nothing instructional is
+locked inside an image. **Both are 1734×907**, the full WordPress original
+rather than a resized variant — the same oversized-asset pattern recorded on
+the recovery, glove and belt pages. **No identifiable children in any image.**
+**Alt text is "bjj finger tape" on all three**, the keyword rather than a
+description — the recurring alt-text problem, unchanged.
 
 ## How these were checked
 

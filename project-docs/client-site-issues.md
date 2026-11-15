@@ -681,6 +681,52 @@ what the rest of the liability group should read like.**
 
 **Measured running total across `dist/`: 74 omitted sentences on 26 pages**,
 including the two here, plus 6 held clinical sentences on 2 pages.
+
+#### 2026-11-15 — `/how-bjj-sweeps-work-balance-angles-and-timing/`: two
+#### sentences, both bracketing the section headed "Drilling Safely"
+
+**Omitted (1 of 2)**, the opening sentence of that section:
+
+> "**Good drilling makes sweeps reliable and keeps everyone safe.**"
+
+**Omitted (2 of 2)**, the closing sentence of the same section:
+
+> "Consequently, **careful drilling builds confidence while protecting your
+> body**."
+
+**"Keeps everyone safe" is the flattest safety guarantee cut in this batch**,
+and it is on a page teaching beginners how to put a training partner on the
+ground. **"Protecting your body" is the same construction cut from
+`/bjj-finger-tape-guide-…/` yesterday ("keeps your hands protected").** **The
+fix at source is one word in each: "helps keep everyone safe", "helps protect
+your body".**
+
+**What survives in that section is the part that matters**, and the client
+should see that nothing instructional was touched:
+
+> "Start with slow repetitions against a cooperative partner so you can feel
+> the mechanics. Next, add light resistance, then move to positional sparring
+> where the partner defends. Finally, try the sweep during normal rolling.
+> Moreover, **communicate with your partner, because a sweep sends someone to
+> the mat and both people need to stay in control. Never rip a sweep on
+> someone who is not ready, and tap early if you feel any joint strain.** In
+> addition, **keep your head up and your hands ready to protect yourself on
+> landing.**"
+
+**Both omissions are outcome guarantees wrapped around genuinely good
+advice.** Cutting them removes two claims and no instruction.
+
+**What was checked and KEPT:**
+
+| Exact wording | Why it was kept |
+|---|---|
+| "Moreover, closed guard gives you **a safe place to practice**, since the opponent has limited space to pass" | **borderline, kept** — same ruling as "a controlled safe space" and "safe mat space". It describes a position, not a bodily outcome |
+| "In this guide I will explain how they work, which ones to learn first, and **how to practice them safely**" | a statement of intent |
+| "keep your head up and your hands ready to **protect yourself on landing**" | an instruction to the reader, and the only landing advice on the page |
+| "Moreover, drill slowly, **stay safe**, and ask your coach for feedback often" | an instruction, not a promise |
+
+**Measured running total across `dist/`: 76 omitted sentences on 27 pages**,
+including the two here, plus 6 held clinical sentences on 2 pages.
 #### The twenty-first page, and it is about three-year-olds
 
 `/preschool-jiu-jitsu-builds-confidence-and-discipline-in-young-kids/`
@@ -12716,6 +12762,63 @@ rather than a product list. **If one page survives, it should be this one —
 but only after the figures in issue 119 are settled, because merging pages
 that contradict each other just buries the contradiction.**
 
+#### Sweeps against guard position: 49% vocabulary overlap, 0% content overlap
+
+`/how-bjj-sweeps-work-balance-angles-and-timing/` (1 November 2026), 21
+headings and 140 sentences. **This is the pair the brief expected to collide,
+because most sweeps originate from guard and `/jiu-jitsu-guard-position/`
+runs to 64 headings. The prediction was half right.**
+
+| Sibling | Exact headings | Heading-word overlap | Sentences ≥55% |
+|---|---|---|---|
+| `/jiu-jitsu-guard-position/` | **1 of 21 (4.8%)** — just "Conclusion" | **49.0%, the highest measured in this batch** | **0 of 140 (0.0%)** |
+| `/bjj-training-tips/` | 4 of 21 (19.0%), all boilerplate | **40.8%** | **0 of 140 (0.0%)** |
+| `/bjj-recovery-tips-…/` | 4 of 21 (19.0%), all boilerplate | **30.6%** | 5 of 140 (3.6%), all boilerplate |
+| `/bjj-no-gi-vs-gi-…/` | 4 of 21 (19.0%), all boilerplate | **26.5%** | 5 of 140 (3.6%), all boilerplate |
+
+**Read those two columns together.** The 49% is vocabulary — both pages say
+guard, posture, angle, timing, balance, grips, sweep — and **it is the
+highest in the batch precisely because the guard page is four times longer
+and covers more ground.** But **only one heading matches, and it is
+"Conclusion". Not one sentence is shared.**
+
+#### How the two pages divide the topic, which is cleaner than expected
+
+| | `/jiu-jitsu-guard-position/` | `/how-bjj-sweeps-work-…/` |
+|---|---|---|
+| Organised by | **guard type** — closed, open, half, butterfly, spider, De La Riva | **principle** — balance, angles, timing, posture |
+| Sweeps covered | named in passing across 50 sentences, inside guard sections | **four, each with its own section and step sequence** |
+| Depth on any one sweep | one sentence | a paragraph |
+| Beginner plan | none | **a 90-day week-by-week plan** |
+
+**So the guard page lists sweeps and the sweeps page teaches them.** That is
+a defensible split and it is **the first genuinely complementary pair in the
+BJJ cluster.**
+
+#### No factual contradiction between them — checked claim by claim
+
+| Claim | `/jiu-jitsu-guard-position/` | `/how-bjj-sweeps-work-…/` | Verdict |
+|---|---|---|---|
+| Which guard beginners start from | "**Closed guard is good for beginners learning control**, while open guard adds more mobility" | "**Beginners usually learn BJJ sweeps from closed guard**" | **agree** |
+| Scissor sweep mechanics | "**Your legs are used to push and pull** during the scissor sweep" | "place your legs so **one pushes while the other pulls**" | **agree** |
+| Hip bump trigger | "**When your opponent bends forward**, the hip bump sweep works really well" | "a broken posture puts their weight forward, which is exactly the direction many beginner sweeps need" | **agree** |
+| Flower sweep mechanics | "The flower sweep works by **pulling their arm and tipping their balance to the side**" | "you **lift and rotate their weight over their base** using your legs and grips" | **compatible** — different emphasis, same action. Not a contradiction |
+| Strength versus technique | "These submissions are effective **even against bigger opponents** when done with proper timing" | FAQ: "**Do BJJ sweeps depend on strength — No.** Sweeps rely on leverage, angles, and timing" | **agree** |
+| Scoring | silent | "Under **IBJJF rules**, a sweep scores **two points** … hold it for **three seconds**" | **no conflict** — only one page makes the claim |
+
+**Zero contradictions. This is the first cluster check in the document to
+come back completely clean**, and it is worth recording as the counter-example
+to the belt cluster and the glove cluster (issue 119), where the same check
+found the pages disagreeing with each other.
+
+#### What to do
+
+**Nothing to consolidate. Link them.** `/jiu-jitsu-guard-position/` names
+four sweeps and explains none of them; **it should link each to this page**.
+This page already links "closed guard" back to the guard article, so the
+relationship exists in one direction only. **One reciprocal link set turns two
+overlapping pages into a hub and a spoke.**
+
 #### The finger tape page: one genuine shared heading in the whole BJJ cluster
 
 `/bjj-finger-tape-guide-how-to-wrap-your-fingers/` (22 October 2026), 22
@@ -22153,6 +22256,51 @@ disclaimer group at issue 31 — and unlike the Muay Thai entry, not at the low 
 
 ### 93. The first training-advice page that gets the hard part right, and the three things it still gets wrong — CONTENT (accuracy), LIABILITY — **Medium**
 
+#### ★★★ 2026-11-15 — TEN PAGES. ONE DISCLAIMER. THE SENTENCE IS ALREADY WRITTEN; IT JUST IS NOT ON THE OTHER NINE.
+
+**`/how-bjj-sweeps-work-balance-angles-and-timing/` (1 November 2026) is the
+tenth page of physical instruction in this group, and it has no disclaimer —
+nine days after the same writer put one on the finger tape page.**
+
+**That is the finding. It is not that the client does not know; it is that
+nothing makes it happen twice.**
+
+| Page | Tells the reader to stop or rest? | Points to a professional? | Disclaimer? |
+|---|---|---|---|
+| `/neck-bridges/` | no | no | **no** |
+| `/do-neck-bridges-build-muscle/` | no | no | **no** |
+| `/neck-bridges-benefits/` | partly | no | **no** |
+| `/kidney-punch/` | no | no | **no** |
+| `/sambo-techniques-for-beginners/` | no | no | **no** |
+| `/bjj-training-tips/` | partly | no | **no** |
+| `/kickboxing-training-tips/` | yes, six times | no | **no** |
+| `/bjj-recovery-tips-…/` | yes, five times | yes | **no** |
+| `/bjj-finger-tape-guide-…/` | yes, seven times | yes | **YES** |
+| **`/how-bjj-sweeps-work-…/`** | **yes, and it has a "Drilling Safely" section** | **partly — "ask your coach", never a doctor** | **no** |
+
+**The new page is a half step back from the one before it.** It has a safety
+section, a progression from cooperative drilling to live rolling, and the
+only tapping instruction in the group other than `/bjj-training-tips/` — but
+**it never mentions a doctor, a physical therapist or an injury**, and it
+carries no disclaimer.
+
+#### The recommendation, unchanged and now ten pages wide
+
+**Copy the sentence the client's own writer produced on 22 October:**
+
+> *This article is for general information and is not medical advice. If you
+> have pain, swelling or an injury that is not improving, see a doctor or a
+> physical therapist.*
+
+**One block of markup, one `styles.css` rule, pasted into ten pages**, the
+same discipline already used for the shared footer. **Placed at the end of
+the article body, before the CTA.** **This is the third consecutive build
+where this recommendation has been made. It takes an afternoon and it is the
+cheapest open item in this document.**
+
+**Full findings for the new page are at issue 122.**
+
+
 #### ★★ 2026-11-14 — THE DISCLAIMER EXISTS. IT IS ON ONE PAGE OUT OF NINE. COPY IT.
 
 **`/bjj-finger-tape-guide-how-to-wrap-your-fingers/` (22 October 2026) carries
@@ -27105,6 +27253,232 @@ rather than a resized variant — the same oversized-asset pattern recorded on
 the recovery, glove and belt pages. **No identifiable children in any image.**
 **Alt text is "bjj finger tape" on all three**, the keyword rather than a
 description — the recurring alt-text problem, unchanged.
+
+### 122. A sweeps tutorial that never says "do not try this on your friend", and six FAQ questions with no question marks — CONTENT (accuracy), LIABILITY — **Medium**
+
+`/how-bjj-sweeps-work-balance-angles-and-timing/` (1 November 2026, 2,299
+words in the rebuild). **Four sweeps taught step by step to beginners.** The
+risk on this page is unusual for the liability group: **it sits mostly with
+the person being swept**, who is not the person reading. Everything quoted is
+reproduced exactly as published.
+
+#### (a) Control rather than force — the page is emphatic about it
+
+| Where | Verbatim |
+|---|---|
+| Intro | "a way to flip the position using balance and leverage **instead of muscle**" |
+| Balance | "Moreover, **you rarely need force**, because the opponent's own weight does most of the work" |
+| Pendulum | "However, **timing matters more than power, so avoid kicking as hard as you can**" |
+| Mistakes | "Second, they **muscle the technique instead of fixing the angle**" |
+| Scissor | "However, if your partner widens their stance to defend, **do not force it**" |
+| Drilling | "**Never rip a sweep on someone who is not ready**" |
+
+**Six separate instructions against using force.** Nothing here needs fixing.
+
+**On controlling the partner's landing, which is the narrower question: no.**
+The page tells you to "follow them over so you finish in a stable top
+position" and to "follow their movement" — **but that is about securing the
+position, not about lowering the partner safely.** The one landing sentence
+protects the reader, not the partner:
+
+> "In addition, **keep your head up and your hands ready to protect yourself
+> on landing**."
+
+**On a page whose whole subject is putting someone else on the floor, every
+piece of landing advice is addressed to the person doing the sweeping.**
+That is the gap worth naming alongside (d).
+
+#### (b) Mats, breakfalls and the partner's safety
+
+**"Breakfall", "break fall" and "break-fall" occur zero times.** Mats are
+mentioned eight times, **always as scenery** — "tips them over toward the
+mat", "a sweep sends someone to the mat", "step back on the mat" — **never as
+a safety requirement.** Nothing says to train on mats, and nothing says what
+to do if you are not on them.
+
+**The partner's safety is addressed, but in one sentence:**
+
+> "Moreover, **communicate with your partner, because a sweep sends someone to
+> the mat and both people need to stay in control.**"
+
+**That is the only sentence on the page about the person being swept.** It is
+a good sentence. It is also the whole of it.
+
+#### (c) Coaching, supervision and drilling before live attempts — strong
+
+> "**Start with slow repetitions against a cooperative partner** so you can
+> feel the mechanics. **Next, add light resistance, then move to positional
+> sparring** where the partner defends. **Finally, try the sweep during normal
+> rolling.**"
+
+**A four-stage progression, which is the clearest one in the project.** Also:
+"Practice the movement slowly with a cooperative partner before adding
+resistance" (hip bump) · "ask your coach to watch one sweep per week and give
+feedback" · "ask your coach for feedback often" · FAQ 4 "Ask your coach to
+watch one attempt". **"Coach" appears eight times. "Supervision" appears
+zero times**, but the substance is there.
+
+#### (d) Attempting sweeps on an untrained partner, or outside a gym — NOTHING. THE PREDICTED GAP IS REAL.
+
+**Measured, not inferred. The following occur ZERO times on the page:**
+
+> "at home" · "home" · "untrained" · "outside" · "street" · "living room" ·
+> "carpet" · "hard floor" · "self defense"
+
+**The single word "friend" on the page is in "the friendliest sweeps for new
+students".**
+
+**The closest the page comes is a sentence about readiness in the moment, not
+about who or where:**
+
+> "**Never rip a sweep on someone who is not ready**, and tap early if you
+> feel any joint strain."
+
+**Why this matters more here than on most pages in the group.** The article
+is explicitly written for people in their first months, it includes a 90-day
+plan, and **its entire promise is that these techniques work without
+strength** — "good mechanics let smaller students move bigger partners".
+**That is precisely the framing that makes a beginner want to try one on
+someone at home.** The page then tells them the hip bump "is one of the
+friendliest sweeps for new students" and that it "tips them over toward the
+mat", with no sentence anywhere saying the mat is not optional.
+
+**Recommendation, one sentence, in "Drilling Safely":** *Only practise sweeps
+in class, on mats, with a partner who trains. Do not try them on someone who
+does not know how to fall.* **That closes the gap and costs nothing.**
+
+#### (e) Disclaimer — NONE
+
+**"Not medical advice", "general information", "disclaimer" and "consult" all
+occur zero times**, nine days after the finger tape page published exactly
+that sentence. **See issue 93.**
+
+#### (f) Tapping — one mention, and it is the right one
+
+> "Never rip a sweep on someone who is not ready, and **tap early if you feel
+> any joint strain**."
+
+**"Tap early" is better than "tap"**, and this is only the second page in the
+group to mention tapping at all, after `/bjj-training-tips/`. **It is still
+one clause in a 2,299-word article, and it is about the reader tapping rather
+than about respecting a partner's tap.** `/sambo-techniques-for-beginners/`
+and `/bjj-open-mat-…/` were flagged for the same shape of omission at issue
+96.
+
+#### Sourcing: a named coach, cited twice, with nothing to check
+
+> "**Coaches like Kit Dale** teach this concept first approach, and the
+> principle holds for every technique in this guide."
+
+> "**Kit Dale describes sweeping as minimizing distance and maximizing
+> timing**, so beginners should stay close to their partner."
+
+**Kit Dale is a real Australian BJJ competitor and coach known for a
+concept-first teaching approach, so the attribution is plausible.** But:
+**there is no link, no book, no video and no date**, and the second quotation
+is presented as his words without quotation marks. **He is not a competitor
+gym and this is not the `/mma-gym-valley-ranch-tx/` problem** — it is the
+sourcing problem recorded on the finger tape page ("Apollo MMA makes a fair
+point here"), appearing for the second build running. **Either cite the
+source or drop the name.**
+
+**The IBJJF is also cited twice, for the scoring rule, and correctly hedged
+both times:** "though you should always check the current rulebook before
+competing" and "Always check the current rulebook before you compete."
+
+#### Markup: all six FAQ questions are unpunctuated
+
+**This is the first page in the audit where NOT ONE FAQ question ends in a
+question mark.** Reproduced verbatim, in the markup and in the FAQPage
+JSON-LD:
+
+| # | As published |
+|---|---|
+| 1 | "What is the easiest BJJ sweep for a complete beginner" |
+| 2 | "How many sweeps should I learn first" |
+| 3 | "Do BJJ sweeps depend on strength" |
+| 4 | "Why do my sweeps keep failing" |
+| 5 | "How many points is a sweep worth in competition" |
+| 6 | "Can I use the same sweeps in no gi" |
+
+**Every one is a direct question and every one is missing its mark.** The
+previous four builds were clean, which continues to place this defect
+per-post rather than systemic — **but six out of six is a new worst**, and
+these strings go into structured data where a search engine may render them
+as written.
+
+**Otherwise clean:** no trailing space in the title or H1, **no tables and no
+lists anywhere** (20 headings and 22 paragraphs in the article body, nothing
+else), **no leaked editorial markers** ("H2:",
+"H3:", "(Use bullets)", "(Use table format)", "Call to Action:"), **no leaked
+chat markup, no `/landing-page/` link, zero empty ChatGPT citation anchors.**
+**Casino spam present in the source at `left:-35255px` with all eight domains,
+and excluded from the rebuild.** **One comma splice**, twice: "BJJ sweeps are
+not magic tricks, they are simple ideas" and "BJJ sweeps are the answer,
+because…".
+
+#### Technique names: all English, no diacritics to preserve
+
+**The brief asked for Portuguese and Japanese names to be reproduced exactly.
+There are none.** Named on the page: **hip bump, scissor, flower, pendulum,
+closed guard, open guard, hook guards.** **Zero occurrences** of de la Riva,
+tripod, butterfly, X guard, spider, lasso, berimbolo, kuzushi, raspadinha,
+tesoura or balânço. **Nothing needed standardising because nothing was
+non-English.** Capitalisation is consistent throughout.
+
+#### Programme accuracy, branding, pricing and local signals
+
+| Check | Result |
+|---|---|
+| Disciplines named | **BJJ only** (×13), plus gi and no gi as formats. Muay Thai, MMA, kickboxing, boxing, judo, wrestling, karate, Sambo all **zero** |
+| Programme gaps | **none** — BJJ is taught and has four programme pages |
+| Certified instructors | **"certified", "certification", "qualified", "licensed", "accredited" all zero.** No certification is named because none is claimed |
+| Staff claim | "head coach Matheus **brings over 15 years of experience**" — the standard sentence, unchanged |
+| Belt rank claimed | **none** — "black belt" and "brown belt" occur zero times, which is notable on a technique page |
+| Other gym names | **none.** Gracie, Barra, Academy, Georges, Superfly, Alliance, Atos all zero. The only person named is Kit Dale (above) |
+| Phone / email in body | **none**, so nothing can differ from the client's details. The one address, "817 S MacArthur Blvd in Coppell TX", is correct but omits the suite number (#100) the footer carries |
+| `tel:` links | one, `tel:+14699727800`. **No other number appears anywhere** |
+| Age range | **no age is given at all.** "Kid", "kids", "child", "children", "teen" and "adult" occur zero times, so **nothing contradicts `kids-bjj-classes.html` (4–12, Little Champions 4–7)** |
+| Pricing | **none.** Zero `$`, no fee, no membership figure. "Free trial class" three times, no price attached. **The running count stands at twelve pages promising pricing and publishing none; this is not one of them, because it never promises any** |
+| Coppell / TX | **×3 each**, plus Valley Ranch, Irving, Carrollton, Grapevine and Lewisville once each. **The H1 does not name the city** |
+| Tags | **zero, the seventeenth post in a row with none** — so none targeting an untaught discipline, none naming a competitor as `/teens-bjj-near-me/` did with Gracie Barra, and none carrying the city |
+
+#### Images: the first real gym photographs in weeks, and they are good
+
+| File | Dimensions | What it shows |
+|---|---|---|
+| `bjj-sweeps-1024x536.webp` (hero) | 1024×536 | caption "How BJJ Sweeps Work Balance Angles and Timing for Beginners" |
+| `bjj-sweeps-1.webp` | **1734×907** | **a genuine Sixth Sense class photograph** — a woman playing guard from the bottom against a bearded black belt, **Sixth Sense patches on both gis**, other students rolling in the background, the gym's own blue mats and black wall padding |
+| `bjj-sweeps-2.webp` | **1734×907** | **the same gym in no gi** — two men, bottom player controlling a collar tie from guard, **Sixth Sense roundels on both rash guards**, water bottle and towel at the mat edge |
+
+**These are not stock images.** After the wall-art and branded-shorts
+questions at issues 98, 115 and 118, **this is the first recent post
+illustrated with what is plainly the client's own room, their own mats and
+their own members in their own kit.** It should be the standard.
+
+**Both match their sections** — the gi photo sits under "Angles Beat
+Strength" and shows exactly the bottom-position angle the text describes; the
+no gi photo sits under "Drilling Safely". **Neither shows a numbered step
+sequence, so no instruction is locked inside an image** and nothing is lost to
+a screen reader.
+
+**Both are 1734×907**, the full WordPress original rather than a resized
+variant — the oversized-asset pattern now recorded on five consecutive
+builds. **No identifiable children in any image. Alt text is "bjj sweeps" on
+all three**, the keyword rather than a description — unchanged.
+
+#### Links
+
+| Anchor | Live destination | Rebuilt as | Assessment |
+|---|---|---|---|
+| "closed guard" | `/jiu-jitsu-guard-position/` | `jiu-jitsu-guard-position.html` | **the best-matched internal link in the batch.** Anchor and destination are the same subject |
+| "smaller students" | `/best-martial-arts-for-self/` | `best-martial-arts-for-self.html` | **mismatched.** The anchor is about body size in grappling; the destination ranks martial arts for self-defence. **The fifth anchor-destination mismatch in five builds** |
+| "side control" | `en.wikipedia.org/wiki/Side_control` | unchanged, `target="_blank" rel="noopener"` | **Wikipedia, resolves, no affiliate parameter, anchor matches destination.** Not an instructional site, not a competitor academy, not a video platform |
+
+**No link was created.** Every anchor on the rebuild is an anchor on the live
+page, and no plain-text mention of a programme or a technique was wrapped in
+a new one. **Note what is missing: a technique page about sweeps from guard
+links to the guard article once, and to `adult-bjj-classes.html` not at all.**
 
 ## How these were checked
 

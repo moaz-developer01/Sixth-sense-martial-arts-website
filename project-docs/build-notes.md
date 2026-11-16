@@ -275,3 +275,59 @@ Two things to handle in that same pass:
   at two URLs. The canonical already names `/`, so this is tidiness rather than
   an SEO risk. Match on `THE_REQUEST` rather than the rewritten path, otherwise
   the redirect loops against `DirectoryIndex`.
+
+## Bump `?v=` on every page whenever dist/styles.css changes (standing rule)
+
+Every page links the stylesheet as `href="styles.css?v=NN"`. **Any change to
+`dist/styles.css` must be followed by incrementing that number on every page in
+the same commit.** Without it, a browser that has already loaded the site keeps
+serving the cached stylesheet and the change simply does not reach it — the
+edit looks like it did nothing.
+
+This is not hypothetical. It cost two rounds of debugging on 2026-11-16: a CSS
+fix was applied correctly, the version string stayed at `v=52`, and the change
+was reported as "did not work" when it had in fact landed.
+
+**Do all of them, not just the pages you touched.** The version is per page, so
+a partial bump leaves the rest cached.
+
+### The state found on 2026-11-16, before the bump to v=53
+
+Three different link forms were live at once, which is how the five programme
+pages ended up 29 versions behind the blog:
+
+| Form | Count | Which pages |
+|---|---|---|
+| `styles.css?v=52` | 158 | all blog posts, all listing pages, `blogs-template.html` |
+| `styles.css?v=23` | 5 | **the five programme pages** — `adult-bjj-classes`, `adult-muay-thai-classes`, `kids-bjj-classes`, `teen-bjj-classes`, `teen-muay-thai-classes` |
+| `styles.css` (no version at all) | 5 | `index.html`, `blog.html`, `coach.html`, `privacy-policy.html`, `terms-of-service.html` |
+
+The five with no query string had **no cache-busting mechanism at all** and
+would have served a stale stylesheet indefinitely. All 168 files were put on
+`?v=53` together, so one find-and-replace covers the whole site from now on.
+
+### Why this is a find-and-replace and not a build step
+
+`project-docs/build-blog.js` does **not** write the stylesheet link. It reads
+`dist/blogs-template.html` and substitutes content markers, so the link comes
+from the template verbatim. That means:
+
+- The 16 generated listing pages inherit whatever version
+  `dist/blogs-template.html` carries, so bumping the template and re-running the
+  build covers all of them in one edit.
+- Every other page — the 150 article and programme pages — holds its own copy
+  of the string and has to be rewritten directly.
+
+A one-line rewrite over `dist/*.html` handles all three forms at once:
+
+```
+href="styles.css(\?v=\d+)?"  ->  href="styles.css?v=NN"
+```
+
+Run it over every `.html` in `dist/`, then confirm with:
+
+```
+grep -ho 'href="[^"]*styles\.css[^"]*"' dist/*.html | sort | uniq -c
+```
+
+which should print exactly one line.

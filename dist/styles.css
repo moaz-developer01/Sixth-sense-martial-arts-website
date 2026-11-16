@@ -1911,7 +1911,12 @@ p { margin: 0 0 1rem; }
   letter-spacing: -0.02em;
   color: #1A1A1A;
   text-transform: none;
-  text-wrap: balance;
+  /* No text-wrap: balance here. The title block and .ap-featured-wrap already
+     share max-width: 800px, auto centring and 26px side padding, so the boxes
+     line up. "balance" shortened every line of the H1 to equalise them, which
+     made the heading stop well short of the image edge on any title that wraps
+     to three lines. Natural wrapping runs the heading to the same edge as the
+     image. Do not reintroduce it. */
 }
 .article-page .ap-meta {
   margin: 16px 0 0;

@@ -164,6 +164,44 @@ implies the children pictured have ADHD. **Logged in full below.**
 
 ### 0b. The second page naming other gyms — three real DFW businesses, in the body, one of them inside a testimonial — CONTENT (accuracy), LEGAL, BRANDING — **CRITICAL**
 
+#### 2026-11-20 addition — a FOURTH page names another school, and it is the mildest case so far
+
+**`/self-defense-for-seniors-…/` (11 November 2026) names one business other
+than Sixth Sense Martial Arts**, in the fall prevention section:
+
+> "Fall prevention is a big part of self defense for seniors, which is why
+> some schools run short courses focused on balance and safe falling.
+> **Aikido in Fredericksburg**, for example, offers an eight session fall
+> safety class."
+
+**Why this is the least serious of the four, and should still come out:**
+
+| | |
+|---|---|
+| Is it a local competitor? | **No.** Fredericksburg is not in DFW. A reader in Coppell cannot attend it |
+| Linked? | **No** — plain text |
+| What it does | cites a real programme as **evidence that such courses exist**, which is a legitimate rhetorical move |
+| What it costs the client | **it sends the reader looking for a fall safety course that Sixth Sense does not offer**, and names someone else's |
+
+**The sentence before it already makes the point** — "some schools run short
+courses focused on balance and safe falling" — **so the example adds nothing
+the reader needs.** **Recommendation: delete the second sentence.** No
+business should be named, and this one draws attention to a gap in the
+client's own offering.
+
+**This is the third build running with a third-party named**: "Apollo MMA"
+(issue 0b addition, 14 Nov), "Kit Dale" (issue 122, 15 Nov), and now "Aikido
+in Fredericksburg". **Three different writers' habits or one writer's habit
+across three posts — either way it is now a pattern worth a style rule: name
+no other school, gym or coach.**
+
+**Everything else on the page is clean:** Gracie, Barra, Academy, Georges,
+Superfly, Krav Maga, Taekwondo, Karate, Tai Chi and Judo all zero. **No phone
+number or email appears in the body**, and the one address given, "817 S
+MacArthur Blvd in Coppell TX", is correct though it omits the suite number
+(#100) the footer carries.
+
+
 #### ⚠ 2026-11-14 addition — a THIRD page names another gym, and this time it cites it as an authority
 
 **`/bjj-finger-tape-guide-how-to-wrap-your-fingers/` (22 October 2026) names
@@ -727,6 +765,41 @@ advice.** Cutting them removes two claims and no instruction.
 
 **Measured running total across `dist/`: 76 omitted sentences on 27 pages**,
 including the two here, plus 6 held clinical sentences on 2 pages.
+
+#### 2026-11-20 — `/self-defense-for-seniors-…/`: ONE sentence, on the
+#### most safety-conscious page in the project
+
+**Omitted**, from "Practicing Without Pressure":
+
+> "Moreover, use pads, bags, or a cushion for strikes **so no one gets
+> hurt**."
+
+**"So no one gets hurt" is an absolute denial of injury** and an exact match
+for wording already cut elsewhere in this audit. **The advice itself is
+good** — strike pads, not people — and it survives in the preceding and
+following sentences. **The fix at source is three words: "so no one gets
+hurt" → "to protect your hands and your partner".**
+
+**One omission in 2,426 words, on a page teaching physical technique to
+people in their sixties, seventies and beyond.** For comparison, the ADHD
+page needed five holds and `/neck-bridges-benefits/` needed three.
+
+**What was checked and KEPT, and this page is why the hedged/flat distinction
+is worth keeping:**
+
+| Exact wording | Why it was kept |
+|---|---|
+| "awareness, confidence, and smart habits **often protect you better than** any punch ever could" | hedged and comparative |
+| "together they **remove many of the easiest** opportunities for trouble" | partial by construction — "many of", not all |
+| "Confident body language makes you a **harder target**" | comparative, not a guarantee |
+| "a personal alarm … **may scare someone away**" | hedged |
+| "it **helps you choose safe activities and avoid injuries**" | "helps", the form this rule is meant to leave alone |
+| "**Balance protects you in two ways**" | **borderline, kept** — unhedged topic sentence, but the two sentences that follow are both hedged ("it **helps** you avoid ordinary falls") and carry the actual claim |
+| "that alone **can discourage** trouble" | hedged |
+| "tools support your skills but **never replace** awareness and a clear plan" | a limitation, correctly stated |
+
+**Measured running total across `dist/`: 77 omitted sentences on 28 pages**,
+including the one here, plus 6 held clinical sentences on 2 pages.
 #### The twenty-first page, and it is about three-year-olds
 
 `/preschool-jiu-jitsu-builds-confidence-and-discipline-in-young-kids/`
@@ -3929,6 +4002,52 @@ mirrors them, including the TOC consequence.
 as an H3. One edit in the editor, and the TOC drops from 13 entries to 10.
 
 ### 39. Posts advertising classes and certified instructors the gym may not have, including a Sambo academy — CONTENT (accuracy) — **CRITICAL, the client must confirm before this goes live**
+
+#### ✔ 2026-11-20 — A POSITIVE. The seniors self-defence page advertises NO class that does not exist.
+
+**This entry is almost entirely a list of claims the client cannot
+substantiate. `/self-defense-for-seniors-…/` (11 November 2026) is the
+counter-example and deserves recording as one.**
+
+**There is no seniors programme page and no self-defence programme page, and
+the homepage lists women's self-defence as "Coming Soon". This page claims
+neither.**
+
+| Check | Finding |
+|---|---|
+| **(m) Does it claim a seniors self-defence class runs?** | **No.** The only claim about the gym is "**welcomes complete beginners**" and "you can **attend a free trial class**, talk about your goals and limits" |
+| **(n) Times, days or schedule?** | **None.** The "week one / week two" content is a **self-study plan for the reader**, not a class timetable. "Schedule" as a noun does not appear |
+| **(o) An instructor experienced with older adults?** | **No.** "head coach Matheus brings over 15 years of experience and welcomes complete beginners" — **the standard sentence, with no claim of experience with older adults specifically** |
+| **(p) Pricing?** | **None.** Zero `$` characters in the body, no fee, no membership figure. "Free trial class" three times, no price attached |
+
+#### Why the "What to Look for in a Class" section is NOT a service claim
+
+**The section that could have been an advertisement is written as generic
+buying advice instead:** "Look for patient instructors… check that beginners
+can start at their own pace… **watch a session or take a free trial before you
+commit**… **A school that is close to home** and enjoyable is the one you will
+keep attending." **It never claims Sixth Sense meets those criteria**, and
+"close to home" actively points some readers elsewhere.
+
+**Same for the styles section**, which recommends Aikido and Kung Fu —
+**neither taught here** — alongside BJJ and Muay Thai, which are. **On any
+other page in this entry that would be a problem; here it is framed as
+"several arts suit older adults", advice rather than an offering.**
+
+#### What the client should still decide
+
+**This page is honest, and that creates a commercial gap.** A reader in
+Coppell who finishes 2,426 words of persuasive seniors content is told to
+find "a school that is close to home" and offered a free trial with no
+indication that anything here is suited to them. **Either:**
+
+1. **Confirm older adults are welcome in the existing adult classes** and say
+   so plainly, or
+2. **Build the seniors offering** the two seniors pages are now generating
+   demand for.
+
+**The honest version of (1) is one sentence and needs no new programme.**
+
 
 #### ⚠⚠ 2026-11-11 — PRIVATE COACHING: SIX PAGES, A BOOKING INVITATION, AND NO PROGRAMME PAGE
 
@@ -8818,6 +8937,33 @@ Nothing was converted, rounded or corrected.
 
 ### 31. Legal, street-fighting and injury-risk content published with no disclaimer — CONTENT — **High, liability**
 
+#### 2026-11-20 — the first page in this group to handle the legal question CORRECTLY
+
+**`/self-defense-for-seniors-…/` makes two statements touching the law, and
+both defer rather than advise:**
+
+> "Pepper spray is another common choice, but **laws differ by state, so
+> check your local rules** and practice using it safely before you carry it."
+
+> FAQ 4: "It can help, but **rules vary by state, so check your local laws.**"
+
+**What it does NOT say, which is the whole point:** there is **no claim about
+a right to use force, no "reasonable force" standard, no stand-your-ground
+reference, no claim about what is legal to carry** and no assertion that any
+technique on the page is lawful to use. **"Legal", "illegal", "prosecute"
+and "right to" occur zero times.**
+
+**Compare the rest of the group** — `/muay-thai-vs-kickboxing/`,
+`/martial-blade-concepts/`, the weapons pages,
+`/self-defense-classes-for-women/` and `/mix-martial-arts-for-self-defense/`
+— which assert legal positions the gym is not qualified to assert. **This
+page says "check your local laws" twice and stops.** That is the correct
+posture and it should be the model.
+
+**Nothing to add to the legal review backlog from this page. Recorded as the
+positive case.**
+
+
 **A page that teaches elbow strikes to the temple and arm dislocations — and then
 offers recorded drills for HOME practice.**
 `/muay-boran-techniques/` is the first page in the audit to pair high-risk
@@ -12761,6 +12907,61 @@ best-written of the seven and the only one organised around a reader question
 rather than a product list. **If one page survives, it should be this one —
 but only after the figures in issue 119 are settled, because merging pages
 that contradict each other just buries the contradiction.**
+
+#### The seniors PAIR, and the self-defence cluster reaching eleven pages
+
+`/self-defense-for-seniors-…/` (11 November 2026), 22 headings and 153
+sentences, measured against both clusters it belongs to.
+
+| Sibling | Exact headings | Heading-word overlap | Sentences ≥55% |
+|---|---|---|---|
+| `/jiu-jitsu-for-seniors-…/` | 4 of 22 (18.2%), all boilerplate | **39.7%** | 2 of 153 (1.3%), **both the Follow Us boilerplate** |
+| `/best-self-defense/` | 3 of 22 (13.6%), all boilerplate | **23.8%** | **0 of 153 (0.0%)** |
+| `/self-defense-classes-for-women/` | 4 of 22 (18.2%), all boilerplate | **34.9%** | **0 of 153 (0.0%)** |
+| `/martial-arts-for-self-defense/` | 4 of 22 (18.2%), all boilerplate | **31.7%** | **0 of 153 (0.0%)** |
+
+**Zero editorial headings match anything. No editorial sentence is shared
+with any of the four.** Two pages on seniors in nine days, and they do not
+repeat each other.
+
+#### How the seniors pair divides, which is defensible
+
+| | `/jiu-jitsu-for-seniors-…/` | `/self-defense-for-seniors-…/` |
+|---|---|---|
+| Subject | **one discipline**, as exercise and community | **personal safety**, mostly non-physical |
+| Physical content | BJJ training | awareness, voice, tools, balance, two simple techniques |
+| Overlap in practice | the newer page links to the older one for groundwork | — |
+
+**The newer page already links the older one** ("our **jiu jitsu for
+seniors** guide explains what to expect"), so the hub-and-spoke relationship
+exists in one direction. **`/jiu-jitsu-for-seniors-…/` should link back.**
+
+#### One inconsistency between them, worth fixing
+
+**The two pages disagree on how much medical caution to give the same
+audience.** The older page mentions a doctor once and carries no disclaimer;
+the newer mentions one seven times, devotes a section to it, and carries a
+disclaimer. **The older page also makes cognitive claims the newer one
+avoids entirely.** **Bring the older page up to the newer one's standard**
+rather than merging them — see the SENIOR AUDIENCE CONTENT section.
+
+#### The self-defence cluster is now the largest group in the project
+
+`/best-self-defense/` · `/best-martial-arts-for-self-defense/` ·
+`/best-martial-arts-for-self/` · `/best-fighting-style-for-self-defense/` ·
+`/martial-arts-for-self-defense/` · `/mix-martial-arts-for-self-defense/` ·
+`/which-martial-art-is-best-for-self-defence/` ·
+`/top-ten-martial-arts-for-self-defense/` ·
+`/self-defense-classes-for-women/` · `/self-defense-classes-near-me/` ·
+`/kids-self-defense-classes-near-me/` · **`/self-defense-for-seniors-…/`**
+
+**Twelve pages.** **But note which ones duplicate each other.** The audience
+pages — women, kids, seniors — **are the distinct ones**, each measuring
+under 35% heading overlap with everything else. **The eight "best martial art
+for self defense" variants are the duplication problem** (issue 7), and they
+are unaffected by this build. **Do not let the cluster's size obscure that:
+consolidating the eight ranking pages is the action; the three audience pages
+should stay.**
 
 #### Sweeps against guard position: 49% vocabulary overlap, 0% content overlap
 
@@ -20545,6 +20746,129 @@ site currently answers five different ways (issue 72).
 
 ## SENIOR AUDIENCE CONTENT
 
+#### ★ 2026-11-20 — THE SECOND SENIORS PAGE, AND IT CLOSES THE GAP THE FIRST ONE LEFT OPEN
+
+**`/self-defense-for-seniors-a-practical-guide-to-staying-safe-and-confident/`
+(11 November 2026, modified 19 November, 2,426 words) teaches an older adult
+how to get up off the floor. That is the single highest-risk instruction in
+this document, because practising it unsupervised is itself a fall risk.**
+
+**The brief expected this to be the sharpest version of the gap flagged on
+`/jiu-jitsu-for-seniors-stay-fit-strong/`. It is the opposite: this page
+answers every question that one left open.** Measured side by side:
+
+| Check | `/jiu-jitsu-for-seniors-…/` (21 Aug) | **`/self-defense-for-seniors-…/`** (11 Nov) |
+|---|---|---|
+| "doctor" | **1 mention** | **7 mentions, plus its own H3** |
+| Medical disclaimer | **none** | **"not medical advice"** |
+| Soft surface named | **no** | **"a mat or carpet"** |
+| Partner or instructor for first attempts | **no** | **yes** |
+| Conditions that may make training unsuitable | **no** | **yes, four named** |
+| Pricing | none | none |
+
+#### (a) The fall recovery technique, reproduced verbatim
+
+**One technique, in the section headed "Learning to Get Up Safely":**
+
+> "Falls happen, so self defense for seniors includes knowing how to get up.
+> **Practice on a soft surface like a mat or carpet with a sturdy chair
+> nearby, and get your doctor's approval first.** Roll to your side, get onto
+> your hands and knees, crawl to the chair, place your hands on the seat, and
+> rise one leg at a time. Moreover, **take your time and stop if anything
+> hurts.** In addition, **practice with a partner or instructor at first**,
+> because guidance builds confidence. **If you cannot get up, call for help
+> rather than forcing it.** A calm routine turns a scary moment into a
+> manageable one."
+
+**Read the order of that paragraph.** Soft surface, chair, doctor's approval
+— **all three before a single step of the technique**. Then the steps. Then
+stop-if-it-hurts, supervision, and an explicit permission to give up and call
+for help. **This is the correct shape for instruction of this kind and no
+other page in the project does it.**
+
+**Balance work is separate and lighter:** "standing on one foot **while
+holding a counter**", "walking heel to toe", "slow sit to stand repetitions".
+**The counter is named as support.**
+
+#### (b) Supervision, spotter, soft surface — ALL THREE PRESENT
+
+**This was the point the brief said mattered most.** "Soft surface like a mat
+or carpet", "a sturdy chair nearby", "practice with a partner or instructor at
+first", "keep a chair or counter nearby for balance" (home-video section).
+**The word "supervision" never appears; the substance does, four times.**
+
+#### (c) Consulting a doctor — SEVEN TIMES, AND IT GETS ITS OWN SECTION
+
+> **"Talk to Your Doctor First"** — "Before you start any physical training,
+> talk to your doctor, **especially if you have heart conditions, joint
+> problems, balance issues, or medications that cause dizziness**. This is not
+> meant to scare you. Instead, it helps you choose safe activities and avoid
+> injuries."
+
+**Plus:** "get your doctor's approval first" (attached to the getting-up
+practice specifically) · "During week one, **talk with your doctor** and visit
+a class" · "Moreover, **talk with your doctor before you begin**" (conclusion)
+· FAQ 1 "**Talk with your doctor first**" · "let your own doctor guide how you
+begin". **A physiotherapist is never named** — the only gap in (c), and a
+small one.
+
+#### (d) Does it claim training prevents falls?
+
+**No, and the hedging is careful.** "Fall prevention is a big part of self
+defense for seniors" is a topic label. The claims themselves:
+
+> "Balance protects you in two ways. First, **it helps you avoid ordinary
+> falls**. Second, **it keeps you steady if someone bumps or grabs you**."
+
+> "simple exercises … **build stability**"
+
+**"Helps you avoid" and "build stability", not "prevents".** **No source is
+cited for any of it** — the NIA link next to it covers the exercises, not the
+fall-prevention claim.
+
+#### (e) Medical and physiological claims — strikingly few
+
+**"Bone density", "osteoporosis", "arthritis" and "cognitive" occur ZERO
+times.** After the hormone claims at issue 114 and the ADHD claims at the top
+of this file, **a seniors page that discusses physical training without
+reaching for a single physiological mechanism is a notable restraint.** The
+only health claim is:
+
+> "In addition, **regular training improves strength, balance, and mood**."
+
+**Uncited, but ordinary and uncontroversial.** Conditions are named only as
+reasons to check with a doctor — "heart conditions, joint problems, balance
+issues, or medications that cause dizziness", "a stiff shoulder", "limited
+mobility".
+
+**Note for the cluster:** `/jiu-jitsu-for-seniors-…/` **does** make cognitive
+claims (2 mentions). This page makes none. **They are not consistent with
+each other, and the newer one is the safer of the two.**
+
+#### (f) Does it acknowledge that some readers cannot do this? YES, repeatedly
+
+> "someone with a stiff shoulder can work on footwork and voice **while
+> avoiding overhead movements**"
+
+> FAQ 2: "**What can I do if I have limited mobility?** — focus on awareness,
+> boundaries, your voice, and tools like a personal alarm. **Many skills need
+> little movement**, and a good instructor can **adapt drills to what your
+> body can safely do**."
+
+> "**If you cannot get up, call for help rather than forcing it.**"
+
+**An entire FAQ devoted to readers who cannot do the physical content, and an
+exit route from the one genuinely risky drill.** This is the answer the brief
+asked for and the page volunteers it.
+
+#### (g) Disclaimer — PRESENT. See issue 93.
+
+**Second in the project, and better placed than the first:** it closes the
+"Talk to Your Doctor First" section rather than sitting mid-paragraph in a
+section about something else. **It is still body prose rather than a styled
+element**, which remains the only criticism.
+
+
 *A new section, opened 2026-11-11 for
 `/jiu-jitsu-for-seniors-stay-fit-strong/` (21 August 2026). Cross-referenced
 to the wellbeing cluster, where the ADHD claims (top of this file), the
@@ -22255,6 +22579,55 @@ than it was on the Muay Thai page, which named no condition at all. It joins the
 disclaimer group at issue 31 — and unlike the Muay Thai entry, not at the low end.
 
 ### 93. The first training-advice page that gets the hard part right, and the three things it still gets wrong — CONTENT (accuracy), LIABILITY — **Medium**
+
+#### ★★★★ 2026-11-20 — ELEVEN PAGES, AND THE SECOND DISCLAIMER HAS ARRIVED. THE PATTERN IS NOW CLEAR.
+
+**`/self-defense-for-seniors-…/` (11 November 2026) is the eleventh page of
+physical instruction in this group and the SECOND to carry a medical
+disclaimer** — and it goes further than the first, because it also devotes a
+whole H3 to clearing training with a doctor before you start.
+
+> "**This article offers general information, not medical advice**, so let
+> your own doctor guide how you begin self defense for seniors."
+
+**The group, updated:**
+
+| Page | Tells the reader to stop or rest? | Points to a doctor? | Disclaimer? |
+|---|---|---|---|
+| `/neck-bridges/` | no | no | **no** |
+| `/do-neck-bridges-build-muscle/` | no | no | **no** |
+| `/neck-bridges-benefits/` | partly | no | **no** |
+| `/kidney-punch/` | no | no | **no** |
+| `/sambo-techniques-for-beginners/` | no | no | **no** |
+| `/bjj-training-tips/` | partly | no | **no** |
+| `/kickboxing-training-tips/` | yes, six times | no | **no** |
+| `/jiu-jitsu-for-seniors-…/` | partly | **once** | **no** |
+| `/bjj-recovery-tips-…/` | yes, five times | yes | **no** |
+| `/bjj-finger-tape-guide-…/` | yes, seven times | yes | **YES** |
+| **`/self-defense-for-seniors-…/`** | **yes** | **SEVEN times, plus its own H3** | **YES** |
+
+#### The pattern worth acting on
+
+**Every page published since 22 October has a disclaimer. Every page
+published before it does not.** Two for two on the new content, zero for nine
+on the back catalogue. **Whoever is writing the recent posts has internalised
+this; the older pages were written before that and have never been revisited.**
+
+**So this is confirmed as a back-catalogue fix, not a process change.** The
+recommendation stands for the fourth consecutive build, and the text no
+longer needs writing — **this page's own sentence is the best version of it
+produced so far**, because it names the action as well as the limitation:
+
+> *This article offers general information, not medical advice. Talk to your
+> doctor before you start any physical training, especially if you have heart
+> conditions, joint problems, balance issues, or medications that cause
+> dizziness.*
+
+**One block of markup, one `styles.css` rule, pasted into the nine pages that
+lack it** — the same discipline already used for the shared footer, and the
+same `?v=` bump that `build-notes.md` now requires. **Full findings for the
+new page are at issue 123.**
+
 
 #### ★★★ 2026-11-15 — TEN PAGES. ONE DISCLAIMER. THE SENTENCE IS ALREADY WRITTEN; IT JUST IS NOT ON THE OTHER NINE.
 
@@ -27479,6 +27852,150 @@ all three**, the keyword rather than a description — unchanged.
 page, and no plain-text mention of a programme or a technique was wrapped in
 a new one. **Note what is missing: a technique page about sweeps from guard
 links to the guard article once, and to `adult-bjj-classes.html` not at all.**
+
+### 123. The best-handled page in the audit: a seniors self-defence guide that leads with avoidance, defers to a doctor seven times, and carries a disclaimer — CONTENT — **Low**
+
+`/self-defense-for-seniors-a-practical-guide-to-staying-safe-and-confident/`
+(11 November 2026, modified 19 November, 2,426 words). **Logged at Low, and
+most of this entry records things the page gets right**, because the brief's
+two sharpest concerns — unsupervised fall practice, and telling an older
+adult to fight — both come back clean. Everything quoted is reproduced
+exactly as published.
+
+#### (h) Does it advise fighting back? Only as a last resort, and only to escape
+
+**The page leads with avoidance and never abandons it.** The physical content
+is one short section out of nineteen, and it is explicitly subordinated:
+
+> "**Basic Moves That Work** — You only need a few simple skills. First, learn
+> to **step back and create distance** while raising your hands and your
+> voice. Second, practice a **wrist release**… Third, learn a **palm strike
+> that pushes or creates space, then escape**. Moreover, **every move should
+> lead to one goal: get away and get help. Do not try to win a fight.**"
+
+> FAQ 3: "The goal is to **create space, get away, and call for help, not to
+> fight**."
+
+> Conclusion: "Self defense for seniors is about confidence, preparation, and
+> smart habits, **not about winning fights**."
+
+> Opening: "they **rarely want to fight anyone**. They want options."
+
+**"Do not try to win a fight" appears in the technique section itself**, which
+is the right place for it. **The flag the brief asked for does not fire.**
+
+#### (i) Awareness, avoidance, de-escalation and voice — FIRST, and at length
+
+**Six consecutive sections come before any physical technique:** Safety
+Starts With Awareness · Everyday Habits That Lower Risk · Using Your Voice ·
+Confident Body Language · Alarms and Simple Tools · Safety Beyond the
+Physical. **Roughly 40% of the article runs before a technique is named.**
+
+> "**The best defense happens before anything physical.**"
+
+> "**Verbal de-escalation** means calming a tense moment with words, posture,
+> and distance before anything turns physical… a clear “Please step back” or
+> “Leave me alone” sends a strong message and **draws attention from others**."
+
+> "Sometimes the best choice is to **walk away toward people**."
+
+**Shouting for help is covered** ("raising your hands and your voice", "call
+for help", personal alarm, whistle). **This ordering is the single best
+editorial decision on the page.**
+
+#### (j) Do the techniques require strength, speed or grip?
+
+**Two techniques, and both are chosen to avoid exactly that.**
+
+| Technique | Verbatim | Demand on the reader |
+|---|---|---|
+| Wrist release | "turning your arm **toward the weak spot between the thumb and fingers**, then pulling away as you move back, **rather than yanking straight**" | **leverage, explicitly not strength.** The instruction is to stop pulling hard |
+| Palm strike | "a palm strike that **pushes or creates space**, then escape" | **described as a push, not a blow.** No target named, no force described |
+
+> FAQ 3: "**Do I need to be strong… No.** Good habits, distance, and simple
+> technique matter more than strength."
+
+**No grip strength requirement, no speed requirement, no striking combination,
+no ground technique, no target anatomy.** **The palm strike is the only strike
+on the page and it is framed as a shove.** Nothing here was expanded,
+clarified or completed in the rebuild — zero original words in any technique
+section.
+
+#### (k) Legal claims — two, both correct. See issue 31.
+
+#### (l) Crime statistics — NONE
+
+**Not one statistic about crime against older people, or about anything else.**
+No percentage, no "studies show", no cited report, no "X in Y seniors".
+**After the invented figures at issues 102, 107 and 113, a page about an
+at-risk group that resists the temptation to quantify the risk is worth
+recording.** The only numbers on the page are "eight session" (the
+Fredericksburg course), "two or three short sessions a week", and the week
+one to four plan.
+
+#### The one outbound link, and it is the best-matched in the project
+
+> "simple exercises like standing on one foot while holding a counter,
+> **[walking heel to
+> toe](https://www.nia.nih.gov/health/exercise-and-physical-activity/three-types-exercise-can-improve-your-health-and-physical)**,
+> and practicing slow sit to stand repetitions build stability."
+
+**The National Institute on Aging — the US government body for research on
+ageing — on the four types of exercise older adults need.** **Resolves HTTP
+200.** Not a retailer, not a product, no affiliate parameter, and the anchor
+describes a balance exercise the destination actually covers.
+
+**This is the most appropriate source-to-audience match in the audit:** a
+government ageing authority cited on a page for older adults, for a balance
+exercise. **Compare the NIMH anxiety-disorder page behind "crowded class"
+(issue 118) and the IBJJF link that lands on a books page (issue 116). Keep
+this one.**
+
+#### Images: older adults, on both, matching the audience
+
+| File | Dimensions | What it shows |
+|---|---|---|
+| `self-defense-for-seniors-1024x536.webp` (hero) | 1024×536 | caption "Self Defense for Seniors A Practical Guide to Staying Safe and Confident" |
+| `self-defense-for-seniors-1.webp` | **1734×907** | **an elderly man checking a chain-latched front door before opening it**, coat on a hook, shoes on a rack. Placed in "Everyday Habits That Lower Risk", directly illustrating "check who is at the door before you open it" |
+| `self-defense-for-seniors-3.webp` | **1734×907** | **a grey-haired woman doing focus-mitt work with a coach**, smiling, hand wraps on, **a second older man resting on a bench in the background**. Placed after the martial arts section |
+
+**Both inline images show people in the age group the page addresses.** After
+the repeated demographic mismatches recorded elsewhere in this document,
+**this is the first recent page where the imagery matches the stated audience
+on every frame** — and the second image goes further by showing an older
+woman training with a coach rather than a stock gym scene.
+
+**Two notes.** The filenames skip `-2` (the set is `-1` and `-3`), suggesting
+an image was removed before publication. **And the second image's alt text
+carries a TRAILING SPACE** — `alt="self defense for seniors "` — reproduced
+verbatim in the rebuild. The other two are clean. **Both inline images are
+1734×907**, the full WordPress original rather than a resized variant — the
+oversized-asset pattern now recorded on six consecutive builds.
+
+#### Markup and local signals
+
+**All six FAQ questions end in a correctly placed question mark**, which
+corrects the six-out-of-six failure on `/how-bjj-sweeps-work-…/` (issue 122).
+**No trailing space in the title or H1. No tables and no lists** — 21
+headings and 23 paragraphs. **No leaked editorial markers** ("H2:", "H3:",
+"(Use bullets)", "(Use table format)", "Call to Action:"). **No leaked chat
+markup, no `/landing-page/` link, zero empty ChatGPT citation anchors.**
+**Casino spam present in the source at `left:-35255px` with all eight domains,
+and excluded from the rebuild.**
+
+**Coppell ×3, TX ×3**, plus Valley Ranch, Irving, Carrollton, Grapevine and
+Lewisville once each. **The H1 does not name the city. Zero tags, the
+eighteenth post in a row with none** — so none targeting an untaught
+discipline, none naming a medical condition, and none carrying the city.
+**One `tel:` link, `tel:+14699727800`; no other number appears anywhere.**
+
+**Three links carried across, none created:** "walking heel to toe" → the NIA
+(above), "leverage and body control" → `benefits-of-bjj.html`, "jiu jitsu for
+seniors" → `jiu-jitsu-for-seniors-stay-fit-strong.html`. **All three anchors
+describe their destinations accurately** — the first build in six without an
+anchor-destination mismatch. **Neither "self defense" nor "seniors" was
+wrapped in a new anchor**, correctly, since no programme page exists for
+either.
 
 ## How these were checked
 

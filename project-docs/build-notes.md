@@ -331,3 +331,63 @@ grep -ho 'href="[^"]*styles\.css[^"]*"' dist/*.html | sort | uniq -c
 ```
 
 which should print exactly one line.
+
+## The site header is duplicated in every page and must be edited everywhere
+
+**Replaced 2026-11-21 with the two-bar design** (white announcement strip over a
+black nav bar with red clip-path wedges). The markup lives in **165 separate
+HTML files** and nothing generates it.
+
+**`project-docs/build-blog.js` does NOT write the header.** It reads
+`dist/blogs-template.html` and substitutes content markers, exactly as with the
+stylesheet link. So:
+
+- The **16 generated listing pages** inherit the header from
+  `dist/blogs-template.html`. Edit the template, re-run the build, done.
+- The **149 other pages** each hold their own copy and must be rewritten
+  directly.
+
+**This is the same shape of problem as the `?v=` version string, and the same
+answer: one scripted find-and-replace over `dist/*.html`, never a manual pass.**
+
+### What the header looked like before, and why there were three states
+
+| State | Count | Which pages |
+|---|---|---|
+| `<header class="bl-header">` | 159 | every blog post, every listing page, `blogs-template.html` |
+| `<header class="site-header">` | 6 | `index.html` and the five programme pages — **a different header entirely** |
+| no header at all | 4 | `blog.html`, `coach.html`, `privacy-policy.html`, `terms-of-service.html` |
+
+**The four with no header are 25-line stub pages with no footer either.** They
+were left alone; adding a full header to an empty placeholder would be worse
+than the gap. **If those pages are ever filled in, they need the header and the
+footer added.**
+
+### Invariants to preserve on any future header change
+
+1. **One shape, everywhere.** After the 2026-11-21 pass there is exactly **one**
+   distinct header string, 3,785 bytes, in all 165 files. The only per-page
+   difference is a single `aria-current="page"` attribute: on **Home** for
+   `index.html`, on **Programs** for the five programme pages, on **Blogs** for
+   the other 159. A verification script should assert "one distinct shape once
+   `aria-current` is stripped" — that is a stronger check than eyeballing a few
+   pages.
+2. **The header needs `main.js`.** The hamburger, the Programs dropdown and the
+   Escape handler live there. `main.js` was added to the five programme pages
+   in this pass for that reason; they previously loaded only their own
+   `<page>.js`. **Any page carrying the header must load `main.js`.**
+3. **Bump `?v=` in the same commit** (see the section above). This pass went
+   `v=53` to `v=54`.
+4. **The sticky header is 134px tall** (44 + 90). Anything positioned against
+   the top of the viewport has to clear it — `.article-page .ap-toc` was moved
+   from `top: 120px` to `top: 150px` for exactly this reason. Check for others
+   before changing the header's height.
+
+### Dead CSS left behind deliberately
+
+The old `.bl-header`, `.site-header`, `.site-nav`, `.nav-toggle` and
+`.header-cta` rules are **still in `dist/styles.css` and are now unused**. They
+were left in place rather than deleted in the same pass that rewrote 165 files,
+to keep the blast radius of one change small. **Deleting them is a safe,
+separate job** — grep for those class names across `dist/*.html` first and
+expect zero hits.

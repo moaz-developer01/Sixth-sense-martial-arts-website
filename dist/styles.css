@@ -1936,7 +1936,8 @@ p { margin: 0 0 1rem; }
 }
 .article-page .ap-toc {
   position: sticky;
-  top: 120px;
+  /* Clears the sticky two-bar header: 44px announcement + 90px nav + 16px gap. */
+  top: 150px;
   /* Long posts (japanese-martial-arts-sign has 19 H2s) would otherwise run past
      the bottom of the viewport with no way to reach the last entries. */
   max-height: 70vh;
@@ -2367,4 +2368,322 @@ p { margin: 0 0 1rem; }
 .blogs-page .bl-page-arrow:focus-visible {
   outline: 2px solid #EA0404;
   outline-offset: 2px;
+}
+
+/* ============================================================
+   Site header: two-bar design (announcement strip + main nav)
+   Added 2026-11-21, replaces .bl-header and .site-header markup
+   on all 165 pages that carry a header. The old .bl-header /
+   .site-header / .nav-toggle / .site-nav rules above are now
+   unused and can be deleted in a separate pass.
+   ============================================================ */
+.ss-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  font-family: "Poppins", -apple-system, "Segoe UI", sans-serif;
+}
+
+/* ---------- Bar 1: announcement strip ---------- */
+.ss-announce {
+  background: #FFFFFF;
+  border-bottom: 1px solid #ECE9E4;
+}
+.ss-announce-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 26px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* flex-wrap and min-width:0 are load-bearing. At narrow widths the strip
+     wraps to a second line rather than pushing the document wider, so there
+     is no horizontal scroll however long the announcement text gets. */
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+.ss-announce-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #1A1A1A;
+}
+.ss-tri { flex: 0 0 auto; color: #EA0404; }
+.ss-announce-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.ss-announce-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1A1A1A;
+  text-decoration: none;
+}
+.ss-announce-link:hover { text-decoration: underline; }
+.ss-ico { flex: 0 0 auto; color: #EA0404; }
+.ss-announce-div {
+  width: 1px;
+  height: 18px;
+  background: #D8D4CE;
+}
+
+/* ---------- Bar 2: main nav ---------- */
+.ss-bar {
+  position: relative;
+  background: #000000;
+  overflow: hidden;
+}
+/* Red angled wedges, left and right. clip-path on pseudo-elements, no images. */
+.ss-bar::before,
+.ss-bar::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 150px;
+  background: #EA0404;
+  z-index: 0;
+  pointer-events: none;
+}
+.ss-bar::before {
+  left: 0;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 46px) 100%, 0 100%);
+}
+.ss-bar::after {
+  right: 0;
+  clip-path: polygon(46px 0, 100% 0, 100% 100%, 0 100%);
+}
+.ss-bar-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 26px;
+  min-height: 90px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.ss-logo { flex: 0 0 auto; display: block; line-height: 0; }
+.ss-logo img { display: block; height: 62px; width: auto; }
+
+/* ---------- Nav ---------- */
+.ss-nav {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 34px;
+}
+.ss-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 0;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #FFFFFF;
+  text-decoration: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.ss-link:hover { color: #FF4B4B; }
+.ss-link:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 3px;
+}
+/* Current page marker: short red underline under the label */
+.ss-nav [aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 3px;
+  background: #EA0404;
+  border-radius: 2px;
+}
+.ss-chev { flex: 0 0 auto; transition: transform 0.15s ease; }
+.ss-drop[data-open="true"] .ss-chev { transform: rotate(180deg); }
+
+/* ---------- Programs dropdown ---------- */
+.ss-drop { position: relative; }
+.ss-drop-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 232px;
+  padding: 8px 0;
+  background: #141414;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+.ss-drop:hover .ss-drop-menu,
+.ss-drop:focus-within .ss-drop-menu,
+.ss-drop[data-open="true"] .ss-drop-menu { display: block; }
+.ss-drop-menu a {
+  display: block;
+  padding: 10px 20px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #FFFFFF;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.ss-drop-menu a:hover { color: #FF4B4B; background: rgba(234, 4, 4, 0.1); }
+.ss-drop-menu a:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: -2px;
+}
+
+/* ---------- Right-hand actions ---------- */
+.ss-actions {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.ss-actions-div {
+  width: 1px;
+  height: 34px;
+  background: rgba(255, 255, 255, 0.22);
+}
+.ss-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 34px;
+  background: #EA0404;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.ss-cta:hover { background: #C40303; }
+.ss-cta:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 3px; }
+.ss-arrow { flex: 0 0 auto; }
+
+/* ---------- Hamburger, hidden on desktop ---------- */
+.ss-burger {
+  display: none;
+  flex: 0 0 auto;
+  margin-left: auto;
+  width: 46px;
+  height: 40px;
+  padding: 9px 8px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.ss-burger span {
+  display: block;
+  height: 2px;
+  background: #FFFFFF;
+  border-radius: 2px;
+}
+.ss-burger span + span { margin-top: 6px; }
+.ss-burger:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+
+/* ---------- Below 900px: hamburger + full-width panel ---------- */
+@media (max-width: 900px) {
+  .ss-bar::before,
+  .ss-bar::after { width: 96px; }
+  .ss-bar-inner {
+    flex-wrap: wrap;
+    min-height: 74px;
+    gap: 12px;
+  }
+  .ss-logo img { height: 50px; }
+  .ss-burger { display: block; }
+  .ss-actions { display: none; }
+
+  .ss-nav {
+    display: none;
+    order: 3;
+    flex: 1 0 100%;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    padding: 6px 0 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .ss-nav.is-open { display: flex; }
+  .ss-link {
+    padding: 13px 2px;
+    font-size: 16px;
+  }
+  .ss-nav [aria-current="page"]::after {
+    right: auto;
+    width: 34px;
+    bottom: 6px;
+  }
+  /* Programs list sits open inline rather than as a floating panel */
+  .ss-drop { position: static; }
+  .ss-drop-toggle { display: none; }
+  .ss-drop-menu,
+  .ss-drop:hover .ss-drop-menu,
+  .ss-drop[data-open="true"] .ss-drop-menu {
+    display: block;
+    position: static;
+    transform: none;
+    min-width: 0;
+    padding: 0 0 6px 14px;
+    background: none;
+    border: 0;
+    border-left: 2px solid rgba(234, 4, 4, 0.55);
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .ss-drop-menu a { padding: 10px 8px; font-size: 15px; }
+  /* The CTA moves into the panel so it stays reachable */
+  .ss-nav .ss-cta-mobile {
+    display: inline-flex;
+    align-self: flex-start;
+    margin-top: 14px;
+  }
+}
+.ss-nav .ss-cta-mobile { display: none; }
+
+/* ---------- Below 600px: drop the email, keep the phone ---------- */
+@media (max-width: 600px) {
+  .ss-announce-inner { padding: 0 16px; gap: 10px; }
+  .ss-announce-left { font-size: 10px; letter-spacing: 0.01em; gap: 7px; }
+  .ss-announce-email { display: none; }
+  .ss-announce-div { display: none; }
+  .ss-announce-link { font-size: 12px; }
+  .ss-bar-inner { padding: 0 16px; }
+  .ss-bar::before,
+  .ss-bar::after { width: 64px; }
+  .ss-logo img { height: 42px; max-width: 100%; }
+}
+/* Nothing in the header may establish a min-width wider than the screen. */
+.ss-bar-inner,
+.ss-nav,
+.ss-actions { min-width: 0; }
+.ss-announce-left span { overflow-wrap: anywhere; }
+@media (max-width: 380px) {
+  .ss-announce-left { font-size: 9px; }
 }

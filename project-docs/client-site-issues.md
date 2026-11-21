@@ -23,6 +23,120 @@ a competing gym.
 
 ## Most urgent — act on this before anything else
 
+### ⚠⚠ 0₁. The new footer design advertises a KIDS MUAY THAI programme that does not exist — on EVERY page of the site — CONTENT (accuracy), LEGAL (service claim) — **High**
+
+**The footer design supplied on 2026-11-21 lists "Kids Muay Thai" as a
+programme link in its PROGRAMS column. There is no Kids Muay Thai programme.**
+
+The five programmes are Adult BJJ, Adult Muay Thai, Kids BJJ, Teen BJJ and
+Teen Muay Thai. There is no `kids-muay-thai-classes.html` in `dist/`, no
+Kids Muay Thai entry in the header's Programs dropdown, and no programme page
+anywhere that describes a Muay Thai class for children.
+
+**Why this is more serious than the three blog mentions already logged
+(issues at lines ~6240, ~6301, ~6346):** a blog post reaches the readers who
+find that post. **A footer link reaches every visitor on every one of the 165
+pages that carry a footer.** It is also structurally a navigation promise
+rather than prose — a parent clicking a footer programme link expects to land
+on a class they can enrol a child in, which is the point at which an invented
+programme stops being sloppy copy and starts being a service claim.
+
+**What was done:** the label is rendered exactly as the design asks, but
+**UNLINKED** — `<span class="ss-fnolink">Kids Muay Thai</span>`, styled in
+muted grey, not an anchor. Nothing in the footer points at a kids Muay Thai
+page, because there is nothing to point at. The verifier asserts this:
+`nothing links to a kids-muay-thai page`.
+
+**Recommend the client either (a) confirm the programme exists and supply a
+page for it, or (b) have the label removed from the design.** Rendering a
+dead grey label on every page is a holding position, not a fix.
+
+**Also note the design omits the two Teen programmes entirely.** The PROGRAMS
+column lists Kids BJJ, Kids Muay Thai (non-existent), Adult BJJ and Adult Muay
+Thai. **Teen BJJ and Teen Muay Thai — both real, both with live pages — do not
+appear.** So the one column on the site that names the programme range
+advertises one class that does not exist and omits two that do. The Quick
+Links column's "Our Programs" disclosure was built with the five REAL
+programme pages, Teen BJJ and Teen Muay Thai included, so the correct list is
+present in the footer; the PROGRAMS column still contradicts it.
+
+#### The street number in the footer design is wrong: 617, not 817
+
+**The footer design specifies "617 S MacArthur Blvd #100". Every other source
+says 817. The design is the outlier, and the brief had it the other way
+round.**
+
+The brief said the Contact Us block on
+`/preschool-jiu-jitsu-builds-confidence-and-discipline-in-young-kids/` shows
+817 rather than 617, and asked for 617 to be used with the conflict flagged.
+**Checked, and the evidence runs the opposite way:**
+
+| Source | Street number | Count |
+| --- | --- | --- |
+| Live site homepage, `https://sixthsensemma.com/` | **817** | 2 occurrences |
+| Live site `/preschool-jiu-jitsu-.../` | **817** | 4 occurrences |
+| Existing footer, every page in `dist/` | **817** | 165 files |
+| Body copy across `dist/` | **817** | 271 occurrences |
+| `memory/business_facts.md`, from the client's own 2026-08-21 content brief | **817** | ground truth |
+| Anywhere at all | **617** | **0 occurrences** |
+
+**617 appears nowhere** — not on the live site, not in any page in `dist/`,
+not in the project's recorded business facts.
+
+**What was done: the footer uses 817.** Writing 617 would have put a wrong
+street number into the footer of 165 pages, which is precisely the outcome the
+brief wanted avoided ("A wrong street number in the footer of every page is
+worth getting right"). The instruction to use 617 rested on a factual premise
+that does not hold, so it was not followed; the finding is reported instead.
+
+**Recommend the client confirm the street number.** If 617 is genuinely
+correct then the live site, all 165 footers and 271 body mentions are wrong
+and need a site-wide correction — a much larger job than the footer, and one
+worth doing deliberately. One command flips the footer either way.
+
+#### "All Programs" has no page to point at
+
+The design's PROGRAMS column ends with an "All Programs" link. **There is no
+programmes index page in `dist/`** — no `programs.html`, no
+`our-programs.html`, nothing that lists the five programmes in one place.
+The label is rendered **unlinked** for the same reason as Kids Muay Thai.
+
+**Recommend the client decide whether a programmes index page is wanted.** It
+is a reasonable page to have — five programme pages with no hub is a real gap
+— but it is a new page, and CLAUDE.md says not to create one unasked.
+
+#### Only two of the four social accounts in the design can be evidenced
+
+The design asks for Facebook, Instagram, YouTube and TikTok icons. **No URL
+was invented.** What the project and the live site actually contain:
+
+| Network | URL used | Evidence |
+| --- | --- | --- |
+| Facebook | `https://www.facebook.com/sixthsensemartialarts/` | `sameAs` in the live site's Organization JSON-LD, and 71 in-body links across `dist/` |
+| Instagram | `https://www.instagram.com/sixthsensemartialarts/` | `sameAs` in the live site's Organization JSON-LD |
+| YouTube | **none — icon rendered unlinked** | no URL anywhere on the live site or in `dist/` |
+| TikTok | **none — icon rendered unlinked** | no URL anywhere on the live site or in `dist/` |
+
+**Instagram has two conflicting handles in the client's own content.** The
+live site's structured data declares
+`instagram.com/sixthsensemartialarts/`, but seven blog posts carry body text
+reading "Follow Sixth Sense on Instagram:" linking
+`instagram.com/sixthsensemma` — a different handle. The footer uses the
+structured-data one, because `sameAs` is the site's own machine-readable
+declaration of its accounts and applies site-wide, whereas the body links were
+replicated verbatim from individual live pages.
+
+**Recommend the client confirm which Instagram handle is live**, and supply
+YouTube and TikTok URLs or have those two icons dropped from the design. The
+two unlinked icons currently render as muted grey rings with
+`role="img"` and an `aria-label` saying no account link is available —
+they are not clickable and not announced as links.
+
+Note also that `"sameAs": []` is **empty in 91 pages' JSON-LD in `dist/`**.
+The two confirmed social URLs should be populated there as a separate pass.
+
+---
+
 ### ⚠⚠ 0₂. A page that names a CLINICAL DIAGNOSIS in its title and URL and claims improvement in its symptoms — CONTENT (accuracy), LEGAL (health claims), SAFEGUARDING — **THE MOST SIGNIFICANT HEALTH CLAIM IN THE CONTENT LIBRARY**
 
 **`/how-martial-arts-for-adhd-improves-focus/` targets parents of children

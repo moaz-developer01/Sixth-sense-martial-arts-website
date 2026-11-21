@@ -391,3 +391,81 @@ were left in place rather than deleted in the same pass that rewrote 165 files,
 to keep the blast radius of one change small. **Deleting them is a safe,
 separate job** — grep for those class names across `dist/*.html` first and
 expect zero hits.
+
+## The site footer is duplicated in every page and must be edited everywhere
+
+Replaced 2026-11-21 with the five-column design (`.ss-footer`). Same situation
+as the header: **`project-docs/build-blog.js` does not inject the footer.** It
+reads `dist/blogs-template.html` and substitutes `<!-- POSTS -->`,
+`<!-- PAGINATION -->` and `<!-- HEAD-LINKS -->` only. The 16 listing pages
+therefore inherit the footer from the template — edit the template, then
+rebuild — and the other 149 pages each carry their own copy.
+
+Before the replacement:
+
+| Footer markup | Files |
+| --- | --- |
+| `<footer class="site-footer" id="contact">` | 165 |
+| no footer at all | 4 — `blog.html`, `coach.html`, `privacy-policy.html`, `terms-of-service.html` |
+
+Those four are 25-line stub pages with no header either. They were left alone.
+
+Invariants to preserve when the footer changes:
+
+1. **One canonical string, byte-identical in all 165 files.** Unlike the
+   header, the footer carries no `aria-current`, so there is no permitted
+   per-page variation at all. Verify with a hash of the
+   `<footer class="ss-footer" ...>...</footer>` block across `dist/*.html`;
+   the expected answer is one distinct shape.
+2. **All styling lives in `dist/styles.css`**, in the `.ss-footer`-scoped
+   block at the end of the file. The HTML carries zero inline styles.
+3. **Every footer selector must be prefixed with `.ss-footer`.** This is
+   load-bearing, not tidiness — see the next section.
+4. **Bump `?v=` on every page** in the same commit, per the rule above.
+5. No PHP include, no JS injection, no build step. Pure static HTML.
+
+### Why every footer rule carries a `.ss-footer` prefix
+
+`styles.css` is linked **before** each page's own stylesheet, so on an equal
+specificity tie **the page wins**. A page rule like `.redesign-page p`
+(0,1,1) therefore beats a plain `.ss-ftag` (0,1,0).
+
+The first cut of the footer block used single-class selectors and was visibly
+different on the five programme pages: the tagline rendered at 16px instead of
+14px, the column headings lost their 20px bottom margin, the copyright line
+turned white, and the page's FAQ `summary` styling padded the "Our Programs"
+disclosure row from 42px to 86px. Total footer height varied from 424px to
+469px across pages that should have been identical.
+
+The fix was to prefix every selector with `.ss-footer`, reaching (0,2,0) or
+better, plus a `.ss-footer .ss-footer-main *, .ss-footer .ss-footer-bottom *`
+reset that re-inherits the font properties page rules would otherwise reach
+directly. **Do not drop the prefix from any selector.** The same trap applies
+to any future shared component.
+
+### The copyright year is static
+
+The footer prints `© 2026` as literal text. There is no build step that
+writes the footer, so nothing can substitute the year automatically, and the
+project is deliberately JS-free for content. **Update it by hand each
+January**, in all 165 files, with the same scripted find-and-replace used to
+apply the footer. The previous footer had an empty
+`<span id="copyright-year">2026</span>` hook that nothing ever populated; it
+was not carried over.
+
+### Poppins weight coverage is incomplete
+
+The header and footer both specify Poppins. **159 pages load only
+`Poppins:wght@400;600`**, while the footer uses 700 (headings, CTA, button)
+and 800 (the "FOR FREE!" line), so those weights are **synthesised** by the
+browser on most of the site. The five programme pages load
+`Poppins:wght@300;400;500;600;700;800;900` and render them properly, which is
+why the CTA button measures 172px there and 171px everywhere else.
+
+`index.html` loaded no Poppins at all until 2026-11-21 and rendered the header
+and footer in the Segoe UI fallback; `&family=Poppins:wght@400;600` was added
+to its existing Google Fonts link so it matches the other 159.
+
+**Recommended follow-up:** standardise every page on
+`Poppins:wght@400;600;700;800`. Not done here because it changes the `<head>`
+of 164 files for a cosmetic gain.

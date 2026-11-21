@@ -2687,3 +2687,523 @@ p { margin: 0 0 1rem; }
 @media (max-width: 380px) {
   .ss-announce-left { font-size: 9px; }
 }
+
+/* ============================================================
+   Site footer: five columns on a black band
+   Added 2026-11-21, replaces the .site-footer markup on all 165
+   pages that carry a footer. The older .site-footer rules
+   earlier in this file are now unused; see build-notes.md.
+
+   Container matches the header exactly: max-width 1140px,
+   margin 0 auto, padding 0 26px.
+
+   SPECIFICITY, LOAD-BEARING. Read before editing.
+   styles.css is linked BEFORE each page's own stylesheet, so on a
+   tie the page wins. A page rule like `.redesign-page p` (0,1,1)
+   therefore beats a plain `.ss-ftag` (0,1,0), and the first cut of
+   this block was visibly different on the five programme pages:
+   the tagline came out at 16px, the column headings lost their
+   margin, the copyright line turned white, and the page's FAQ
+   `summary` styling padded the Our Programs row from 42px to 86px.
+   Every rule here is therefore prefixed with `.ss-footer` to reach
+   (0,2,0) or better, and the reset below re-inherits the font
+   properties that page rules would otherwise reach directly.
+   Do not drop the `.ss-footer` prefix from any selector.
+   ============================================================ */
+
+/* Doubled class so the root itself clears a page's `.wrapper footer`. */
+.ss-footer.ss-footer {
+  font-family: "Poppins", -apple-system, "Segoe UI", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.5;
+  letter-spacing: normal;
+  text-align: left;
+  text-transform: none;
+  background: #000000;
+  color: #FFFFFF;
+}
+
+/* Reset, (0,2,0) via the `*`, which adds no specificity of its own.
+   Placed before the component rules so those win on the tie. */
+.ss-footer .ss-footer-main *,
+.ss-footer .ss-footer-bottom * {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-style: normal;
+  letter-spacing: inherit;
+  text-align: inherit;
+  text-transform: none;
+  text-decoration: none;
+  text-shadow: none;
+  box-shadow: none;
+  border-radius: 0;
+  color: inherit;
+  list-style: none;
+  box-sizing: border-box;
+}
+
+.ss-footer .ss-footer-main {
+  position: relative;
+  overflow: hidden;            /* clips the wedge to the band */
+  background: #000000;
+}
+
+/* Red angled wedge, far right edge. clip-path on a pseudo-element,
+   no image.
+
+   The design asks for the wedge to sit behind the CTA panel AND for
+   "FOR FREE!" to be red. Those two cannot both hold: red text on the red
+   wedge is invisible. So the wedge stays at the far right EDGE, as a
+   decorative band, and the CTA column sits just inside it on black, where
+   white and red both read. Flagged for the client. */
+.ss-footer .ss-footer-main::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: max(70px, calc(50vw - 570px + 70px));
+  background: #EA0404;
+  clip-path: polygon(44px 0, 100% 0, 100% 100%, 0 100%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.ss-footer .ss-footer-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 52px 26px 46px;
+  display: grid;
+  grid-template-columns: 203px 1.34fr 1fr 1.59fr 275px;
+  align-items: start;
+}
+
+/* Thin vertical dividers between columns one to four. */
+.ss-footer .ss-fcol {
+  min-width: 0;
+  padding: 0 14px;
+}
+.ss-footer .ss-fcol-brand { padding-left: 0; }
+.ss-footer .ss-fcol-programs,
+.ss-footer .ss-fcol-quick,
+.ss-footer .ss-fcol-contact { border-left: 1px solid #2A2A2A; }
+
+/* ---------- Column 1: brand ---------- */
+.ss-footer .ss-flogo {
+  display: inline-block;
+  margin: 0 0 18px;
+}
+.ss-footer .ss-flogo img {
+  display: block;
+  width: auto;
+  height: 54px;
+  max-width: 100%;
+}
+.ss-footer .ss-ftag {
+  margin: 0 0 24px;
+  max-width: 300px;
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+  color: #FFFFFF;
+}
+.ss-footer .ss-ftag em {
+  color: #EA0404;
+  font-style: italic;
+  font-weight: 600;
+}
+
+.ss-footer .ss-fsocial {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ss-footer .ss-fsocial a,
+.ss-footer .ss-fsocial .ss-fsocial-off {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #FFFFFF;
+  border-radius: 50%;
+  color: #FFFFFF;
+  background: transparent;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+.ss-footer .ss-fsocial a:hover,
+.ss-footer .ss-fsocial a:focus-visible {
+  background: #EA0404;
+  border-color: #EA0404;
+  color: #FFFFFF;
+}
+.ss-footer .ss-fsocial a:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 2px;
+}
+/* Icons with no confirmed account URL render as a non-interactive ring. */
+.ss-footer .ss-fsocial .ss-fsocial-off {
+  border-color: #4A4A4A;
+  color: #6E6E6E;
+  cursor: default;
+}
+.ss-footer .ss-fsocial svg { display: block; }
+
+/* ---------- Columns 2 to 4: headings ---------- */
+.ss-footer .ss-fhead {
+  display: block;
+  position: relative;
+  margin: 0 0 20px;
+  padding: 0 0 10px;
+  font-family: "Poppins", -apple-system, "Segoe UI", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+}
+.ss-footer .ss-fhead::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 34px;
+  height: 3px;
+  background: #EA0404;
+}
+
+/* ---------- Link lists ---------- */
+.ss-footer .ss-flist {
+  display: block;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ss-footer .ss-flist li {
+  display: list-item;
+  margin: 0 0 11px;
+  padding: 0;
+}
+.ss-footer .ss-flist li:last-child { margin-bottom: 0; }
+.ss-footer .ss-flist a,
+.ss-footer .ss-flist .ss-fnolink {
+  display: inline;
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  color: #D6D6D6;
+  text-decoration: none;
+}
+.ss-footer .ss-flist a:hover,
+.ss-footer .ss-flist a:focus-visible { color: #EA0404; text-decoration: underline; }
+.ss-footer .ss-flist a:focus-visible { outline: 2px solid #EA0404; outline-offset: 2px; }
+/* A label the design asks for that has no page to point at. */
+.ss-footer .ss-flist .ss-fnolink { color: #8A8A8A; cursor: default; }
+
+/* ---------- Column 3: the Our Programs disclosure ---------- */
+/* <details>/<summary> so it opens with no JavaScript and is keyboard
+   accessible natively. Several pages style `summary` for their FAQ
+   accordion, so every property that matters is set explicitly here. */
+.ss-footer .ss-fdrop { display: block; margin: 0 0 11px; }
+.ss-footer .ss-fdrop > summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  list-style: none;
+  font-family: "Poppins", -apple-system, "Segoe UI", sans-serif;
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  color: #D6D6D6;
+}
+.ss-footer .ss-fdrop > summary::marker { content: ""; }
+.ss-footer .ss-fdrop > summary::-webkit-details-marker { display: none; }
+.ss-footer .ss-fdrop > summary::after { content: none; display: none; }
+.ss-footer .ss-fdrop > summary:hover { color: #EA0404; }
+.ss-footer .ss-fdrop > summary:focus-visible { outline: 2px solid #EA0404; outline-offset: 2px; }
+.ss-footer .ss-fdrop .ss-fchev {
+  flex: 0 0 auto;
+  transition: transform 0.18s ease;
+}
+.ss-footer .ss-fdrop[open] .ss-fchev { transform: rotate(180deg); }
+.ss-footer .ss-fsub {
+  display: block;
+  margin: 10px 0 0;
+  padding: 0 0 0 14px;
+  list-style: none;
+  border-left: 1px solid #2A2A2A;
+}
+.ss-footer .ss-fsub li { display: list-item; margin: 0 0 9px; padding: 0; }
+.ss-footer .ss-fsub li:last-child { margin-bottom: 0; }
+.ss-footer .ss-fsub a {
+  display: inline;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  color: #B4B4B4;
+  text-decoration: none;
+}
+.ss-footer .ss-fsub a:hover,
+.ss-footer .ss-fsub a:focus-visible { color: #EA0404; text-decoration: underline; }
+.ss-footer .ss-fsub a:focus-visible { outline: 2px solid #EA0404; outline-offset: 2px; }
+
+/* ---------- Column 4: contact rows ---------- */
+.ss-footer .ss-fcontact {
+  display: block;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ss-footer .ss-fcontact li {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin: 0 0 16px;
+  padding: 0;
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  color: #D6D6D6;
+}
+.ss-footer .ss-fcontact li:last-child { margin-bottom: 0; }
+.ss-footer .ss-fcontact .ss-fico {
+  flex: 0 0 auto;
+  margin-top: 3px;
+  color: #EA0404;
+}
+.ss-footer .ss-fcontact a {
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 400;
+  color: #D6D6D6;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.ss-footer .ss-fcontact a:hover,
+.ss-footer .ss-fcontact a:focus-visible { color: #EA0404; text-decoration: underline; }
+.ss-footer .ss-fcontact a:focus-visible { outline: 2px solid #EA0404; outline-offset: 2px; }
+
+/* ---------- Column 5: the CTA panel, just inside the wedge ---------- */
+/* padding-right keeps every glyph clear of the wedge's left edge, which
+   sits 44px inside the content box at any viewport. */
+.ss-footer .ss-fcol-cta {
+  padding: 4px 58px 0 20px;
+  border-left: 0;
+}
+.ss-footer .ss-fcta-copy { display: block; margin: 0; padding: 0; }
+.ss-footer .ss-fcta-k {
+  display: block;
+  margin: 0;
+  font-family: "Poppins", -apple-system, "Segoe UI", sans-serif;
+  font-size: 24px;
+  line-height: 1.1;
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+}
+.ss-footer .ss-fcta-free {
+  display: block;
+  margin: 2px 0 20px;
+  font-family: "Poppins", -apple-system, "Segoe UI", sans-serif;
+  font-size: 30px;
+  line-height: 1.05;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: #EA0404;
+}
+.ss-footer .ss-fcta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: #000000;
+  font-family: "Poppins", -apple-system, "Segoe UI", sans-serif;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+.ss-footer .ss-fcta-btn:hover,
+.ss-footer .ss-fcta-btn:focus-visible { background: #000000; color: #FFFFFF; }
+.ss-footer .ss-fcta-btn:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 3px; }
+.ss-footer .ss-fcta-btn .ss-farrow { flex: 0 0 auto; }
+
+/* ---------- Bottom bar ---------- */
+.ss-footer .ss-footer-rule {
+  height: 3px;
+  background: #EA0404;
+}
+.ss-footer .ss-footer-bottom { background: #000000; }
+.ss-footer .ss-footer-bottom-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 17px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+.ss-footer .ss-fcopy {
+  display: block;
+  margin: 0;
+  padding: 0;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  color: #BDBDBD;
+}
+.ss-footer .ss-fbottom-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 14px;
+}
+.ss-footer .ss-fbottom-links a {
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  color: #BDBDBD;
+  text-decoration: none;
+}
+.ss-footer .ss-fbottom-links a:hover,
+.ss-footer .ss-fbottom-links a:focus-visible { color: #FFFFFF; text-decoration: underline; }
+.ss-footer .ss-fbottom-links a:focus-visible { outline: 2px solid #EA0404; outline-offset: 2px; }
+.ss-footer .ss-fpipe {
+  display: block;
+  width: 1px;
+  height: 12px;
+  background: #3C3C3C;
+}
+
+/* ---------- Below 1000px: two columns, CTA panel full width beneath ---------- */
+@media (max-width: 1000px) {
+  .ss-footer .ss-footer-main::after { display: none; }
+  .ss-footer .ss-footer-inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 0;
+    padding: 44px 26px 40px;
+  }
+  .ss-footer .ss-fcol { padding: 0 14px; }
+  .ss-footer .ss-fcol-brand,
+  .ss-footer .ss-fcol-quick { padding-left: 0; }
+  /* With two columns the vertical rules only make sense between a pair. */
+  .ss-footer .ss-fcol-programs,
+  .ss-footer .ss-fcol-contact { border-left: 1px solid #2A2A2A; }
+  .ss-footer .ss-fcol-quick { border-left: 0; }
+
+  /* Full-width panel. Kept dark with a red frame rather than filled red,
+     for the same reason the wedge does not sit under the text: the red
+     "FOR FREE!" has to stay legible. */
+  .ss-footer .ss-fcol-cta {
+    grid-column: 1 / -1;
+    padding: 26px 24px;
+    background: #0C0C0C;
+    border: 1px solid #EA0404;
+    border-left: 4px solid #EA0404;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px 26px;
+  }
+  .ss-footer .ss-fcta-free { margin: 2px 0 0; }
+  .ss-footer .ss-fcta-btn { margin-left: auto; }
+}
+
+/* ---------- Below 640px: single column, icons centred, bottom bar stacked ---------- */
+@media (max-width: 640px) {
+  .ss-footer .ss-footer-inner {
+    grid-template-columns: 1fr;
+    gap: 34px 0;
+    padding: 38px 16px 34px;
+  }
+  .ss-footer .ss-fcol {
+    padding: 0;
+    border-left: 0;
+  }
+  .ss-footer .ss-fcol-programs,
+  .ss-footer .ss-fcol-quick,
+  .ss-footer .ss-fcol-contact {
+    border-left: 0;
+    border-top: 1px solid #2A2A2A;
+    padding-top: 30px;
+  }
+  .ss-footer .ss-fcol-brand { text-align: center; }
+  .ss-footer .ss-ftag {
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .ss-footer .ss-fsocial { justify-content: center; }
+
+  .ss-footer .ss-fcol-cta {
+    padding: 26px 20px;
+    text-align: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+  .ss-footer .ss-fcta-free { font-size: 34px; }
+  .ss-footer .ss-fcta-btn { margin-left: 0; }
+
+  .ss-footer .ss-footer-bottom-inner {
+    padding: 16px;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+  }
+  .ss-footer .ss-fbottom-links { justify-content: center; }
+}
+
+/* Nothing in the footer may establish a min-width wider than the screen. */
+.ss-footer .ss-footer-inner,
+.ss-footer .ss-fcol,
+.ss-footer .ss-footer-bottom-inner { min-width: 0; }
+.ss-footer .ss-fcopy,
+.ss-footer .ss-ftag { overflow-wrap: anywhere; }
+@media (max-width: 380px) {
+  .ss-footer .ss-fcta-k { font-size: 22px; }
+  .ss-footer .ss-fcta-free { font-size: 28px; }
+}

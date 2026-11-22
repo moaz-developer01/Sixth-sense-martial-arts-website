@@ -3214,13 +3214,23 @@ p { margin: 0 0 1rem; }
   .ss-footer .ss-fcta-k { font-size: 22px; }
   .ss-footer .ss-fcta-free { font-size: 28px; }
 }
-
 /* ============================================================
-   Contact page (dist/contact.html), added 2026-11-23.
+   Contact page (dist/contact.html). Redesigned 2026-11-23.
+
    The body carries `article-page`, so Poppins, --red, --paper,
-   --ink, --rule and the shared .ap-faq / .bl-faq accordion
-   styling all come from the article rules above. Only the
-   layout the contact page adds is defined here.
+   --ink, --rule and the shared .ap-faq / .bl-faq accordion all
+   come from the article rules above. Everything here is scoped
+   to .contact-page so none of it reaches an article or a
+   programme page.
+
+   SPECIFICITY: `h1, h2, h3 { font-family: var(--font-display) }`
+   is a global ELEMENT rule, and an element selector beats
+   inheritance from .article-page. Every heading rule below
+   therefore sets `font-family: inherit` explicitly. Dropping it
+   silently reverts that heading to Bebas Neue. See build-notes.md.
+
+   Palette: #121212 black bands, #EA0404 red, #FAF9F7 alternating
+   band, #C9C9C9 body text on black (11.3:1 against #121212).
    ============================================================ */
 .contact-page .ct-wrap {
   max-width: 1140px;
@@ -3228,37 +3238,76 @@ p { margin: 0 0 1rem; }
   padding: 0 26px;
   min-width: 0;
 }
-.contact-page .ct-wrap-narrow { max-width: 820px; }
+.contact-page .ct-wrap-faq { max-width: 852px; }   /* 800 + 2x26 padding */
 
-.contact-page .ct-section { padding: 56px 0; }
-.contact-page .ct-section-wash { background: var(--wash-soft); }
+.contact-page .ct-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Vertical rhythm: ~80px between sections on desktop. */
+.contact-page .ct-section { padding: 80px 0; }
+.contact-page .ct-band { background: #FAF9F7; }
 .contact-page .ct-section h2 {
-  margin: 0 0 10px;
+  margin: 0 0 12px;
   font-family: inherit;
-  letter-spacing: normal;
-  font-size: 30px;
+  font-size: 32px;
   line-height: 1.2;
   font-weight: 600;
+  letter-spacing: normal;
   color: var(--ink);
 }
 .contact-page .ct-section-intro {
-  margin: 0 0 26px;
-  max-width: 60ch;
+  margin: 0 0 32px;
+  max-width: 62ch;
   font-size: 16px;
   line-height: 1.65;
   color: var(--ink-soft);
 }
-.contact-page .ct-section h2 + .ct-contact-grid,
-.contact-page .ct-section h2 + .ct-steps,
-.contact-page .ct-section h2 + .bl-faq { margin-top: 26px; }
 
-/* ---------- Hero ---------- */
-.contact-page .ct-hero {
-  background: var(--wash);
-  border-bottom: 1px solid var(--rule);
-  padding: 40px 0 46px;
+/* ---------- Shared black band with the red wedge ---------- */
+/* Same treatment as the header and footer: a clip-path pseudo-element
+   pinned to the right edge, no image. */
+.contact-page .ct-hero,
+.contact-page .ct-cta {
+  position: relative;
+  overflow: hidden;
+  background: #121212;
+  color: #FFFFFF;
 }
-.contact-page .ct-crumb { margin: 0 0 16px; }
+.contact-page .ct-hero::after,
+.contact-page .ct-cta::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: max(110px, calc(50vw - 570px + 110px));
+  background: #EA0404;
+  clip-path: polygon(52px 0, 100% 0, 100% 100%, 0 100%);
+  z-index: 0;
+  pointer-events: none;
+}
+.contact-page .ct-hero > .ct-wrap,
+.contact-page .ct-cta > .ct-wrap {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- 1. Hero ---------- */
+.contact-page .ct-hero {
+  padding: 46px 0 96px;          /* extra bottom so the cards can overlap */
+  min-height: 240px;
+}
+.contact-page .ct-crumb { margin: 0 0 18px; }
 .contact-page .ct-crumb ol {
   display: flex;
   flex-wrap: wrap;
@@ -3267,97 +3316,270 @@ p { margin: 0 0 1rem; }
   padding: 0;
   list-style: none;
   font-size: 13px;
-  color: var(--ink-soft);
+  color: #C9C9C9;
 }
 .contact-page .ct-crumb li + li::before {
   content: "/";
   margin-right: 8px;
-  color: var(--rule);
+  color: #6B6B6B;
 }
-.contact-page .ct-crumb a { color: var(--ink-soft); text-decoration: none; }
-.contact-page .ct-crumb a:hover { color: var(--red); text-decoration: underline; }
+.contact-page .ct-crumb a { color: #C9C9C9; text-decoration: none; }
+.contact-page .ct-crumb a:hover { color: #FFFFFF; text-decoration: underline; }
+.contact-page .ct-crumb a:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+
 .contact-page .ct-hero h1 {
-  margin: 0 0 18px;
-  max-width: 22ch;
+  margin: 0 0 16px;
+  max-width: 20ch;
   font-family: inherit;
-  font-size: 42px;
-  line-height: 1.12;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: var(--ink);
+  font-size: 46px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #FFFFFF;
 }
 .contact-page .ct-lead {
-  margin: 0;
-  max-width: 68ch;
-  font-size: 17px;
+  margin: 0 0 28px;
+  max-width: 64ch;
+  font-size: 16px;
   line-height: 1.7;
-  color: var(--ink-soft);
+  color: #C9C9C9;          /* 11.3:1 on #121212 */
 }
-.contact-page .ct-lead a { color: var(--red); font-weight: 600; }
+/* Red on #121212 is only 4.03:1, under the 4.5 threshold, so inline links
+   in the hero are white and underlined rather than red. */
+.contact-page .ct-lead a {
+  color: #FFFFFF;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.contact-page .ct-lead a:hover { text-decoration-thickness: 2px; }
+.contact-page .ct-lead a:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
 
-/* ---------- Get in Touch cards ---------- */
-.contact-page .ct-contact-grid {
+/* ---------- Buttons ---------- */
+.contact-page .ct-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 0;
+}
+.contact-page .ct-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 26px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+.contact-page .ct-btn svg { flex: 0 0 auto; }
+.contact-page .ct-btn-red {
+  background: #EA0404;
+  color: #FFFFFF;          /* 4.65:1 */
+  border: 2px solid #EA0404;
+}
+.contact-page .ct-btn-red:hover { background: #C40303; border-color: #C40303; }
+.contact-page .ct-btn-ghost {
+  background: transparent;
+  color: #FFFFFF;
+  border: 2px solid #FFFFFF;
+}
+.contact-page .ct-btn-ghost:hover { background: #FFFFFF; color: #121212; }
+.contact-page .ct-btn:focus-visible {
+  outline: 3px solid #FFFFFF;
+  outline-offset: 3px;
+}
+.contact-page .ct-btn-red:focus-visible { outline-color: #FFFFFF; }
+
+/* ---------- 2. Contact cards, overlapping the hero ---------- */
+.contact-page .ct-cards-band {
+  position: relative;
+  z-index: 2;
+  margin-top: -56px;        /* sits across the hero boundary */
+  padding-bottom: 0;
+}
+.contact-page .ct-cards {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
-  margin: 26px 0 0;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin: 0;
   padding: 0;
   list-style: none;
+  align-items: stretch;
 }
-.contact-page .ct-contact-card {
+.contact-page .ct-card {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
-  padding: 24px 22px;
+  padding: 30px 28px;
   background: #FFFFFF;
   border: 1px solid var(--rule);
-  border-radius: 6px;
+  border-top: 3px solid transparent;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  transition: border-top-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
 }
-.contact-page .ct-contact-ico {
+.contact-page .ct-card:hover,
+.contact-page .ct-card:focus-within {
+  border-top-color: #EA0404;
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.12);
+  transform: translateY(-3px);
+}
+.contact-page .ct-card-ico {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
-  margin-bottom: 14px;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 16px;
   border-radius: 50%;
   background: rgba(234, 4, 4, 0.08);
-  color: var(--red);
+  color: #EA0404;
 }
-.contact-page .ct-contact-card h3 {
-  margin: 0 0 6px;
+.contact-page .ct-card h3 {
+  margin: 0 0 8px;
   font-family: inherit;
   font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-soft);
 }
-.contact-page .ct-contact-card p {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.55;
+.contact-page .ct-card-main {
+  margin: 0 0 8px;
+  font-size: 17px;
+  line-height: 1.5;
+  font-weight: 600;
   color: var(--ink);
   overflow-wrap: anywhere;
 }
-.contact-page .ct-contact-card a { color: var(--ink); text-decoration: none; }
-.contact-page .ct-contact-card a:hover { color: var(--red); text-decoration: underline; }
+.contact-page .ct-card-main a { color: var(--ink); text-decoration: none; }
+.contact-page .ct-card-main a:hover { color: #EA0404; text-decoration: underline; }
+.contact-page .ct-card-sub {
+  margin: auto 0 0;
+  padding-top: 6px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.contact-page .ct-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+  color: #EA0404;          /* 4.9:1 on white */
+  text-decoration: none;
+}
+.contact-page .ct-card-link:hover { text-decoration: underline; }
+.contact-page .ct-card a:focus-visible,
+.contact-page .ct-card-link:focus-visible {
+  outline: 2px solid #EA0404;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
 
-/* ---------- Visit Us ---------- */
+/* ---------- 3. Form and map, 55/45 ---------- */
+.contact-page .ct-formmap { padding-top: 80px; }
+.contact-page .ct-split {
+  display: grid;
+  grid-template-columns: 55fr 45fr;
+  gap: 26px;
+  align-items: stretch;
+}
+.contact-page .ct-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 34px 32px;
+  background: #FFFFFF;
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+.contact-page .ct-panel h2 { margin-bottom: 10px; font-size: 28px; }
+.contact-page .ct-panel .ct-section-intro { margin-bottom: 26px; }
+
+.contact-page .ct-form { margin: 0; }
+.contact-page .ct-field { margin: 0 0 20px; }
+.contact-page .ct-field label {
+  display: block;
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.contact-page .ct-req { color: #EA0404; }
+.contact-page .ct-field input,
+.contact-page .ct-field select,
+.contact-page .ct-field textarea {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  padding: 14px 16px;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: #FFFFFF;
+  border: 1px solid #E4E0DA;
+  border-radius: 8px;
+  box-sizing: border-box;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.contact-page .ct-field textarea { resize: vertical; min-height: 132px; }
+.contact-page .ct-field input:focus-visible,
+.contact-page .ct-field select:focus-visible,
+.contact-page .ct-field textarea:focus-visible {
+  outline: none;
+  border-color: #EA0404;
+  box-shadow: 0 0 0 3px rgba(234, 4, 4, 0.22);
+}
+.contact-page .ct-hint {
+  margin: 7px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.contact-page .ct-submit {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 16px 28px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: #EA0404;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+.contact-page .ct-submit:hover { background: #C40303; }
+.contact-page .ct-submit:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
 .contact-page .ct-address-line {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  margin: 0 0 22px;
-  font-size: 16px;
+  margin: 0 0 20px;
+  font-size: 15px;
   line-height: 1.6;
   color: var(--ink);
 }
-.contact-page .ct-inline-ico { flex: 0 0 auto; margin-top: 3px; color: var(--red); }
-.contact-page .ct-map {
+.contact-page .ct-inline-ico { flex: 0 0 auto; margin-top: 3px; color: #EA0404; }
+/* The map fills whatever height is left in its column, so the two panels
+   finish level on desktop. */
+.contact-page .ct-map-panel .ct-map {
+  flex: 1 1 auto;
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 7;
-  border: 1px solid var(--rule);
-  border-radius: 6px;
+  min-height: 320px;
+  border-radius: 12px;
   overflow: hidden;
   background: var(--wash);
 }
@@ -3370,38 +3592,41 @@ p { margin: 0 0 1rem; }
   display: block;
 }
 
-/* ---------- Programme cards ---------- */
+/* ---------- 4. Programs strip ---------- */
 .contact-page .ct-prog-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(5, 1fr);
   gap: 18px;
   margin: 0;
   padding: 0;
   list-style: none;
+  align-items: stretch;
 }
 .contact-page .ct-prog-card {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
-  padding: 22px;
+  padding: 24px 20px;
   background: #FFFFFF;
   border: 1px solid var(--rule);
-  border-left: 3px solid var(--red);
-  border-radius: 6px;
-  transition: box-shadow 0.18s ease, transform 0.18s ease;
+  border-radius: 14px;
+  transition: box-shadow 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
 }
-.contact-page .ct-prog-card:hover {
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
-  transform: translateY(-2px);
+.contact-page .ct-prog-card:hover,
+.contact-page .ct-prog-card:focus-within {
+  border-color: #EA0404;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.09);
+  transform: translateY(-3px);
 }
 .contact-page .ct-prog-card h3 {
-  margin: 0 0 7px;
+  margin: 0 0 8px;
   font-family: inherit;
-  letter-spacing: normal;
-  font-size: 18px;
+  font-size: 17px;
   line-height: 1.3;
   font-weight: 600;
+  letter-spacing: normal;
+  color: var(--ink);
 }
-.contact-page .ct-prog-card h3 a { color: var(--ink); text-decoration: none; }
-.contact-page .ct-prog-card h3 a:hover { color: var(--red); text-decoration: underline; }
 .contact-page .ct-prog-meta {
   margin: 0;
   font-size: 13px;
@@ -3412,106 +3637,57 @@ p { margin: 0 0 1rem; }
   margin: 8px 0 0;
   font-size: 13px;
   line-height: 1.5;
-  color: var(--red);
+  color: #EA0404;
 }
-
-/* ---------- Enquiry form ---------- */
-.contact-page .ct-form { margin: 0; }
-.contact-page .ct-field { margin: 0 0 18px; }
-.contact-page .ct-field label {
-  display: block;
-  margin: 0 0 7px;
+.contact-page .ct-prog-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding-top: 2px;
   font-size: 14px;
   font-weight: 600;
-  color: var(--ink);
+  color: #EA0404;
+  text-decoration: none;
 }
-.contact-page .ct-req { color: var(--red); }
-.contact-page .ct-field input,
-.contact-page .ct-field select,
-.contact-page .ct-field textarea {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  padding: 12px 14px;
-  font-family: inherit;
-  font-size: 15px;
-  line-height: 1.5;
-  color: var(--ink);
-  background: #FFFFFF;
-  border: 1px solid var(--rule);
-  border-radius: 5px;
-  box-sizing: border-box;
+.contact-page .ct-prog-link svg { flex: 0 0 auto; transition: transform 0.18s ease; }
+.contact-page .ct-prog-card:hover .ct-prog-link svg { transform: translateX(4px); }
+.contact-page .ct-prog-link:hover { text-decoration: underline; }
+.contact-page .ct-prog-link:focus-visible {
+  outline: 2px solid #EA0404;
+  outline-offset: 3px;
+  border-radius: 2px;
 }
-.contact-page .ct-field textarea { resize: vertical; min-height: 120px; }
-.contact-page .ct-field input:focus-visible,
-.contact-page .ct-field select:focus-visible,
-.contact-page .ct-field textarea:focus-visible {
-  outline: 2px solid var(--red);
-  outline-offset: 1px;
-  border-color: var(--red);
-}
-.contact-page .ct-hint {
-  margin: 6px 0 0;
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--ink-soft);
-}
-.contact-page .ct-submit {
-  display: inline-block;
-  margin-top: 4px;
-  padding: 15px 38px;
-  font-family: inherit;
-  font-size: 16px;
-  font-weight: 600;
-  color: #FFFFFF;
-  background: var(--red);
-  border: 0;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: background-color 0.18s ease;
-}
-.contact-page .ct-submit:hover { background: #C40303; }
-.contact-page .ct-submit:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+/* Push the link to the bottom so the five cards' links line up. */
+.contact-page .ct-prog-card .ct-prog-link { margin-top: auto; }
 
-/* ---------- What to Expect ---------- */
+/* ---------- 5. What to Expect ---------- */
 .contact-page .ct-steps {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 22px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
   margin: 0;
   padding: 0;
   list-style: none;
-  counter-reset: ct-step;
 }
-.contact-page .ct-steps li {
-  min-width: 0;
-  padding-top: 46px;
-  position: relative;
-  counter-increment: ct-step;
-}
-.contact-page .ct-steps li::before {
-  content: counter(ct-step);
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 34px;
-  height: 34px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background: var(--red);
-  color: #FFFFFF;
-  font-size: 15px;
-  font-weight: 700;
+.contact-page .ct-steps li { min-width: 0; }
+.contact-page .ct-step-n {
+  display: block;
+  margin: 0 0 8px;
+  font-family: inherit;
+  font-size: 54px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #EA0404;
 }
 .contact-page .ct-steps h3 {
-  margin: 0 0 7px;
+  margin: 0 0 8px;
   font-family: inherit;
-  letter-spacing: normal;
   font-size: 17px;
   line-height: 1.3;
   font-weight: 600;
+  letter-spacing: normal;
   color: var(--ink);
 }
 .contact-page .ct-steps p {
@@ -3521,34 +3697,89 @@ p { margin: 0 0 1rem; }
   color: var(--ink-soft);
 }
 
-/* ---------- FAQ: reuse the blog accordion, which is scoped to .ap-faq ---------- */
+/* ---------- 6. FAQ ---------- */
+/* The accordion itself is the shared .ap-faq / .bl-faq styling, unchanged. */
 .contact-page .ap-faq .bl-faq { margin-top: 26px; }
 
-/* ---------- Single column below 900px ---------- */
-@media (max-width: 900px) {
-  .contact-page .ct-section { padding: 42px 0; }
-  .contact-page .ct-hero { padding: 32px 0 36px; }
-  .contact-page .ct-hero h1 { font-size: 32px; max-width: 100%; }
-  .contact-page .ct-lead { font-size: 16px; }
-  .contact-page .ct-section h2 { font-size: 25px; }
-  .contact-page .ct-contact-grid { grid-template-columns: 1fr; }
-  .contact-page .ct-prog-grid { grid-template-columns: 1fr; }
-  .contact-page .ct-steps { grid-template-columns: 1fr; gap: 18px; }
-  .contact-page .ct-map { aspect-ratio: 4 / 3; }
+/* ---------- 7. Closing CTA band ---------- */
+.contact-page .ct-cta { padding: 64px 0; }
+.contact-page .ct-cta h2 {
+  margin: 0 0 10px;
+  font-family: inherit;
+  font-size: 32px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #FFFFFF;
+}
+.contact-page .ct-cta-copy {
+  margin: 0 0 26px;
+  max-width: 60ch;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #C9C9C9;          /* 11.3:1 on #121212 */
 }
 
-@media (max-width: 600px) {
+/* ---------- 1024px ---------- */
+@media (max-width: 1024px) {
+  .contact-page .ct-hero h1 { font-size: 40px; }
+  /* Five cards over two rows, 3 + 2. */
+  .contact-page .ct-prog-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ---------- Below 900px: cards stack, nothing overlaps ---------- */
+@media (max-width: 900px) {
+  /* Drop the negative margin so the stacked cards cannot collide with the
+     hero or clip at the band boundary. */
+  .contact-page .ct-cards-band { margin-top: 0; padding-top: 48px; }
+  .contact-page .ct-hero { padding-bottom: 56px; }
+  .contact-page .ct-cards { grid-template-columns: repeat(2, 1fr); }
+  .contact-page .ct-split { grid-template-columns: 1fr; }
+  .contact-page .ct-steps { grid-template-columns: repeat(2, 1fr); }
+  .contact-page .ct-map-panel .ct-map { min-height: 360px; }
+  .contact-page .ct-formmap { padding-top: 56px; }
+}
+
+/* ---------- Below 640px: single column ---------- */
+@media (max-width: 640px) {
+  .contact-page .ct-section { padding: 48px 0; }
+  .contact-page .ct-hero { padding: 32px 0 40px; min-height: 0; }
+  .contact-page .ct-cards-band { padding-top: 40px; }
+  .contact-page .ct-formmap { padding-top: 48px; }
+  .contact-page .ct-cta { padding: 48px 0; }
+
   .contact-page .ct-wrap { padding: 0 16px; }
-  .contact-page .ct-hero h1 { font-size: 27px; }
-  .contact-page .ct-section h2 { font-size: 22px; }
-  .contact-page .ct-submit { width: 100%; }
+  .contact-page .ct-hero h1 { font-size: 30px; max-width: 100%; }
+  .contact-page .ct-lead { font-size: 15px; }
+  .contact-page .ct-section h2,
+  .contact-page .ct-cta h2 { font-size: 24px; }
+  .contact-page .ct-panel h2 { font-size: 23px; }
+
+  .contact-page .ct-cards { grid-template-columns: 1fr; gap: 16px; }
+  .contact-page .ct-prog-grid { grid-template-columns: 1fr; gap: 14px; }
+  .contact-page .ct-steps { grid-template-columns: 1fr; gap: 24px; }
+  .contact-page .ct-step-n { font-size: 44px; }
+
+  .contact-page .ct-panel { padding: 26px 20px; }
+  .contact-page .ct-card { padding: 24px 20px; }
+  .contact-page .ct-map-panel .ct-map { min-height: 280px; }
+
+  .contact-page .ct-hero-actions { gap: 12px; }
+  .contact-page .ct-btn { width: 100%; justify-content: center; }
+
+  /* The wedge is decorative; at phone width it would crowd the text. */
+  .contact-page .ct-hero::after,
+  .contact-page .ct-cta::after { width: 54px; clip-path: polygon(26px 0, 100% 0, 100% 100%, 0 100%); }
 }
 
 /* Nothing on the contact page may force the document wider than the screen. */
 .contact-page .ct-section,
-.contact-page .ct-contact-grid,
+.contact-page .ct-cards,
+.contact-page .ct-split,
+.contact-page .ct-panel,
 .contact-page .ct-prog-grid,
 .contact-page .ct-steps,
 .contact-page .ct-form { min-width: 0; }
 .contact-page .ct-lead,
+.contact-page .ct-card-main,
 .contact-page .ct-address-line span { overflow-wrap: anywhere; }

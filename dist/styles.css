@@ -2197,8 +2197,15 @@ p { margin: 0 0 1rem; }
 .article-page .ap-faq .bl-faq { margin-top: 18px; }
 .article-page .ap-faq .bl-faq-item { border-bottom: 1px solid var(--rule); }
 .article-page .ap-faq .bl-faq-item:last-child { border-bottom: 0; }
-.article-page .ap-faq h4.bl-faq-q {
+/* Blog posts put the FAQ question in an h4 (their FAQ sits under an h2 with
+   h3s already in the body). contact.html has no h3s before its FAQ, so it
+   uses h3 to avoid skipping a level. Both get the same treatment. */
+.article-page .ap-faq h4.bl-faq-q,
+.article-page .ap-faq h3.bl-faq-q {
   margin: 0;
+  font-family: inherit;
+  font-weight: inherit;
+  line-height: inherit;
   font-size: inherit;
   text-transform: none;
   letter-spacing: normal;
@@ -3207,3 +3214,341 @@ p { margin: 0 0 1rem; }
   .ss-footer .ss-fcta-k { font-size: 22px; }
   .ss-footer .ss-fcta-free { font-size: 28px; }
 }
+
+/* ============================================================
+   Contact page (dist/contact.html), added 2026-11-23.
+   The body carries `article-page`, so Poppins, --red, --paper,
+   --ink, --rule and the shared .ap-faq / .bl-faq accordion
+   styling all come from the article rules above. Only the
+   layout the contact page adds is defined here.
+   ============================================================ */
+.contact-page .ct-wrap {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 26px;
+  min-width: 0;
+}
+.contact-page .ct-wrap-narrow { max-width: 820px; }
+
+.contact-page .ct-section { padding: 56px 0; }
+.contact-page .ct-section-wash { background: var(--wash-soft); }
+.contact-page .ct-section h2 {
+  margin: 0 0 10px;
+  font-family: inherit;
+  letter-spacing: normal;
+  font-size: 30px;
+  line-height: 1.2;
+  font-weight: 600;
+  color: var(--ink);
+}
+.contact-page .ct-section-intro {
+  margin: 0 0 26px;
+  max-width: 60ch;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+.contact-page .ct-section h2 + .ct-contact-grid,
+.contact-page .ct-section h2 + .ct-steps,
+.contact-page .ct-section h2 + .bl-faq { margin-top: 26px; }
+
+/* ---------- Hero ---------- */
+.contact-page .ct-hero {
+  background: var(--wash);
+  border-bottom: 1px solid var(--rule);
+  padding: 40px 0 46px;
+}
+.contact-page .ct-crumb { margin: 0 0 16px; }
+.contact-page .ct-crumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.contact-page .ct-crumb li + li::before {
+  content: "/";
+  margin-right: 8px;
+  color: var(--rule);
+}
+.contact-page .ct-crumb a { color: var(--ink-soft); text-decoration: none; }
+.contact-page .ct-crumb a:hover { color: var(--red); text-decoration: underline; }
+.contact-page .ct-hero h1 {
+  margin: 0 0 18px;
+  max-width: 22ch;
+  font-family: inherit;
+  font-size: 42px;
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.contact-page .ct-lead {
+  margin: 0;
+  max-width: 68ch;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+.contact-page .ct-lead a { color: var(--red); font-weight: 600; }
+
+/* ---------- Get in Touch cards ---------- */
+.contact-page .ct-contact-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.contact-page .ct-contact-card {
+  min-width: 0;
+  padding: 24px 22px;
+  background: #FFFFFF;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+.contact-page .ct-contact-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background: rgba(234, 4, 4, 0.08);
+  color: var(--red);
+}
+.contact-page .ct-contact-card h3 {
+  margin: 0 0 6px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.contact-page .ct-contact-card p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.contact-page .ct-contact-card a { color: var(--ink); text-decoration: none; }
+.contact-page .ct-contact-card a:hover { color: var(--red); text-decoration: underline; }
+
+/* ---------- Visit Us ---------- */
+.contact-page .ct-address-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 22px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.contact-page .ct-inline-ico { flex: 0 0 auto; margin-top: 3px; color: var(--red); }
+.contact-page .ct-map {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--wash);
+}
+.contact-page .ct-map iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* ---------- Programme cards ---------- */
+.contact-page .ct-prog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.contact-page .ct-prog-card {
+  min-width: 0;
+  padding: 22px;
+  background: #FFFFFF;
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--red);
+  border-radius: 6px;
+  transition: box-shadow 0.18s ease, transform 0.18s ease;
+}
+.contact-page .ct-prog-card:hover {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
+  transform: translateY(-2px);
+}
+.contact-page .ct-prog-card h3 {
+  margin: 0 0 7px;
+  font-family: inherit;
+  letter-spacing: normal;
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+.contact-page .ct-prog-card h3 a { color: var(--ink); text-decoration: none; }
+.contact-page .ct-prog-card h3 a:hover { color: var(--red); text-decoration: underline; }
+.contact-page .ct-prog-meta {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.contact-page .ct-prog-note {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--red);
+}
+
+/* ---------- Enquiry form ---------- */
+.contact-page .ct-form { margin: 0; }
+.contact-page .ct-field { margin: 0 0 18px; }
+.contact-page .ct-field label {
+  display: block;
+  margin: 0 0 7px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.contact-page .ct-req { color: var(--red); }
+.contact-page .ct-field input,
+.contact-page .ct-field select,
+.contact-page .ct-field textarea {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: #FFFFFF;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+.contact-page .ct-field textarea { resize: vertical; min-height: 120px; }
+.contact-page .ct-field input:focus-visible,
+.contact-page .ct-field select:focus-visible,
+.contact-page .ct-field textarea:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 1px;
+  border-color: var(--red);
+}
+.contact-page .ct-hint {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.contact-page .ct-submit {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 15px 38px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  color: #FFFFFF;
+  background: var(--red);
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+.contact-page .ct-submit:hover { background: #C40303; }
+.contact-page .ct-submit:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* ---------- What to Expect ---------- */
+.contact-page .ct-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: ct-step;
+}
+.contact-page .ct-steps li {
+  min-width: 0;
+  padding-top: 46px;
+  position: relative;
+  counter-increment: ct-step;
+}
+.contact-page .ct-steps li::before {
+  content: counter(ct-step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--red);
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 700;
+}
+.contact-page .ct-steps h3 {
+  margin: 0 0 7px;
+  font-family: inherit;
+  letter-spacing: normal;
+  font-size: 17px;
+  line-height: 1.3;
+  font-weight: 600;
+  color: var(--ink);
+}
+.contact-page .ct-steps p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+/* ---------- FAQ: reuse the blog accordion, which is scoped to .ap-faq ---------- */
+.contact-page .ap-faq .bl-faq { margin-top: 26px; }
+
+/* ---------- Single column below 900px ---------- */
+@media (max-width: 900px) {
+  .contact-page .ct-section { padding: 42px 0; }
+  .contact-page .ct-hero { padding: 32px 0 36px; }
+  .contact-page .ct-hero h1 { font-size: 32px; max-width: 100%; }
+  .contact-page .ct-lead { font-size: 16px; }
+  .contact-page .ct-section h2 { font-size: 25px; }
+  .contact-page .ct-contact-grid { grid-template-columns: 1fr; }
+  .contact-page .ct-prog-grid { grid-template-columns: 1fr; }
+  .contact-page .ct-steps { grid-template-columns: 1fr; gap: 18px; }
+  .contact-page .ct-map { aspect-ratio: 4 / 3; }
+}
+
+@media (max-width: 600px) {
+  .contact-page .ct-wrap { padding: 0 16px; }
+  .contact-page .ct-hero h1 { font-size: 27px; }
+  .contact-page .ct-section h2 { font-size: 22px; }
+  .contact-page .ct-submit { width: 100%; }
+}
+
+/* Nothing on the contact page may force the document wider than the screen. */
+.contact-page .ct-section,
+.contact-page .ct-contact-grid,
+.contact-page .ct-prog-grid,
+.contact-page .ct-steps,
+.contact-page .ct-form { min-width: 0; }
+.contact-page .ct-lead,
+.contact-page .ct-address-line span { overflow-wrap: anywhere; }

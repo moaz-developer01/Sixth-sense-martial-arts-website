@@ -469,3 +469,55 @@ to its existing Google Fonts link so it matches the other 159.
 **Recommended follow-up:** standardise every page on
 `Poppins:wght@400;600;700;800`. Not done here because it changes the `<head>`
 of 164 files for a cosmetic gain.
+
+## contact.html, added 2026-11-23
+
+The first page on this site written from scratch rather than replicated from
+the live WordPress site. Not a blog post, so it is **not** in
+`project-docs/posts.json` and gets no listing card; its sitemap entry comes
+from the `STATIC_PAGES` array in `project-docs/build-blog.js`, so a rebuild
+keeps it. Do not hand-edit `dist/sitemap.xml`.
+
+`<body class="blogs-page article-page contact-page">` — `article-page` is what
+supplies Poppins, `--red`, `--paper`, `--ink`, `--rule` and the shared
+`.ap-faq` / `.bl-faq` accordion, so the FAQ matches the blog posts exactly and
+needs almost no new CSS. The accordion script is in `best-martial-arts.js`,
+not `main.js`; both must be loaded.
+
+### The heading-font trap, second instance
+
+`styles.css` has a global `h1, h2, h3 { font-family: var(--font-display) }`
+(Bebas Neue). An element selector beats inheritance, so **a heading inside a
+component does not get the component's font unless the rule says so.** Every
+heading on contact.html first rendered in Bebas while the blog articles use
+Poppins. Article pages already solve this with `font-family: inherit` on
+`.ap-body h2`; the contact rules now do the same.
+
+Note the global rule is `h1, h2, h3` only — **h4 is not in it**. That is why
+the blog FAQ (`h4.bl-faq-q`) was never affected. contact.html uses
+`h3.bl-faq-q` instead, to avoid skipping a heading level, which walked
+straight into the rule; the shared selector now covers both and pins
+`font-family`, `font-weight` and `line-height`.
+
+This is the same class of bug as the footer specificity problem above. When
+adding any shared component, set the font properties explicitly rather than
+relying on inheritance from the body.
+
+### The enquiry form has no backend
+
+`action="adult-bjj-classes.html#topform"`, the same target the site's CTA
+buttons use, so a submission at least lands the visitor on the page holding
+the real lead form. **Nothing stores the enquiry**, and a GET submit puts the
+visitor's name, email, phone and message in the URL.
+
+**This must be wired to the GoHighLevel / LeadConnector form before launch** —
+either point `action` at the GHL endpoint or replace the whole `<form>` with
+the GHL embed iframe. An HTML comment above the form says so. The same
+placeholder situation exists on the five programme pages.
+
+### Map embed
+
+Keyless `https://www.google.com/maps?q=<address>&output=embed`, which 301s to
+`/maps/embed?...`. It does **not** render from a `file://` origin, so local
+QA needs a server — there is a small Node static server pattern in the
+scratchpad, since PHP is not installed on this machine.

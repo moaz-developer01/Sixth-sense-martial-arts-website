@@ -26,6 +26,7 @@ const SITE = "https://sixthsensemma.com";
 /* Pages the sitemap should carry besides the posts and the listing. */
 const STATIC_PAGES = [
   { loc: "/", priority: "1.0", changefreq: "weekly" },
+  { loc: "/contact/", priority: "0.9", changefreq: "monthly" },
   { loc: "/adult-bjj-classes/", priority: "0.8", changefreq: "monthly" },
   { loc: "/adult-muay-thai-classes/", priority: "0.8", changefreq: "monthly" },
   { loc: "/kids-bjj-classes/", priority: "0.8", changefreq: "monthly" },

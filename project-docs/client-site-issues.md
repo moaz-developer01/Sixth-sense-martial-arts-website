@@ -137,6 +137,35 @@ The two confirmed social URLs should be populated there as a separate pass.
 
 ---
 
+### ⚠⚠ 0₁b. 90 pages publish OPENING HOURS in their structured data that no page states and no source confirms — CONTENT (accuracy), SEO — **Medium**
+
+**90 pages carry an `openingHoursSpecification` in their
+SportsActivityLocation JSON-LD claiming Monday to Friday 09:00&ndash;20:00 and
+Saturday 09:00&ndash;13:00. Nothing confirms those hours.**
+
+They appear in no page's visible copy, on no live page checked, and in no
+brief. `memory/business_facts.md` explicitly lists opening hours as still a
+placeholder: *"Opening hours, geo coordinates, and social sameAs links are
+still placeholders."* The geo coordinates were later confirmed against the
+address; the hours never were.
+
+**Why this matters more than an ordinary placeholder:** structured data is
+machine-read. Google surfaces `openingHoursSpecification` directly in the
+local knowledge panel and in "open now" filtering. A wrong Saturday close
+time sends someone to a locked door, and the claim is invisible on the page
+so nobody proofreading the copy would ever catch it.
+
+**What was done:** `dist/contact.html`, built 2026-11-23, **omits opening
+hours from its schema entirely** rather than copy the unconfirmed block. Its
+verifier asserts the absence. The other 90 pages were left as they are,
+because changing them is a separate decision.
+
+**Recommend the client supply the real opening hours.** Then either add them
+to contact.html and keep the 90, or strip the block from all 90. Publishing
+hours that were never confirmed is the worse of the two options.
+
+---
+
 ### ⚠⚠ 0₂. A page that names a CLINICAL DIAGNOSIS in its title and URL and claims improvement in its symptoms — CONTENT (accuracy), LEGAL (health claims), SAFEGUARDING — **THE MOST SIGNIFICANT HEALTH CLAIM IN THE CONTENT LIBRARY**
 
 **`/how-martial-arts-for-adhd-improves-focus/` targets parents of children

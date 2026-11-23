@@ -521,3 +521,15 @@ Keyless `https://www.google.com/maps?q=<address>&output=embed`, which 301s to
 `/maps/embed?...`. It does **not** render from a `file://` origin, so local
 QA needs a server — there is a small Node static server pattern in the
 scratchpad, since PHP is not installed on this machine.
+
+## main.js needs the same cache-busting as styles.css
+
+Added 2026-11-23. The `?v=` rule above only ever covered the stylesheet, but
+`main.js` carries the header's behaviour (hamburger, Programs dropdown,
+Escape handling, arrow-key navigation) and was referenced as a bare
+`<script src="main.js">` on all 166 pages. A JavaScript fix therefore could
+not reach a returning visitor, however many times the stylesheet version was
+bumped.
+
+Both now carry the same number: `styles.css?v=NN` and `main.js?v=NN`.
+**Bump them together, in the same commit as any change to either file.**

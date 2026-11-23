@@ -2449,7 +2449,12 @@ p { margin: 0 0 1rem; }
 .ss-bar {
   position: relative;
   background: #000000;
-  overflow: hidden;
+  /* NO overflow: hidden HERE. It was added to contain the red wedges, but
+     both wedge pseudo-elements are inset within the bar (top/bottom 0,
+     left/right 0, width 150px) and never needed clipping. What it DID clip
+     was the Programs dropdown, which is absolutely positioned below the bar:
+     the panel rendered at y120..351 while the bar ended at y135, so all but
+     15px of it was invisible. Do not reintroduce it. */
 }
 /* Red angled wedges, left and right. clip-path on pseudo-elements, no images. */
 .ss-bar::before,
@@ -2526,7 +2531,8 @@ p { margin: 0 0 1rem; }
   border-radius: 2px;
 }
 .ss-chev { flex: 0 0 auto; transition: transform 0.15s ease; }
-.ss-drop[data-open="true"] .ss-chev { transform: rotate(180deg); }
+.ss-drop[data-open="true"] .ss-chev,
+.ss-drop:hover .ss-chev { transform: rotate(180deg); }
 
 /* ---------- Programs dropdown ---------- */
 .ss-drop { position: relative; }
@@ -2534,28 +2540,37 @@ p { margin: 0 0 1rem; }
   display: none;
   position: absolute;
   top: calc(100% + 14px);
-  left: 50%;
-  transform: translateX(-50%);
-  min-width: 232px;
+  left: 0;
+  z-index: 200;
+  min-width: 248px;
   padding: 8px 0;
   background: #141414;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 8px;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
 }
+/* NB not .ss-drop:focus-within -- that matches when the TRIGGER has focus,
+   which made Escape close the panel and instantly reopen it as focus
+   returned. data-open covers the keyboard case. */
 .ss-drop:hover .ss-drop-menu,
-.ss-drop:focus-within .ss-drop-menu,
 .ss-drop[data-open="true"] .ss-drop-menu { display: block; }
 .ss-drop-menu a {
   display: block;
-  padding: 10px 20px;
+  padding: 14px 22px;
+  border-left: 3px solid transparent;
   font-size: 15px;
   font-weight: 500;
   color: #FFFFFF;
   text-decoration: none;
   white-space: nowrap;
+  transition: color 0.14s ease, background-color 0.14s ease, border-left-color 0.14s ease;
 }
-.ss-drop-menu a:hover { color: #FF4B4B; background: rgba(234, 4, 4, 0.1); }
+.ss-drop-menu a:hover,
+.ss-drop-menu a:focus-visible {
+  color: #FF4B4B;
+  background: rgba(234, 4, 4, 0.1);
+  border-left-color: #EA0404;
+}
 .ss-drop-menu a:focus-visible {
   outline: 2px solid #FFFFFF;
   outline-offset: -2px;
@@ -2664,7 +2679,7 @@ p { margin: 0 0 1rem; }
     border-radius: 0;
     box-shadow: none;
   }
-  .ss-drop-menu a { padding: 10px 8px; font-size: 15px; }
+  .ss-drop-menu a { padding: 10px 8px; font-size: 15px; border-left: 0; }
   /* The CTA moves into the panel so it stays reachable */
   .ss-nav .ss-cta-mobile {
     display: inline-flex;

@@ -172,9 +172,48 @@
     });
   }
 
+  /* Arrow keys open the panel and walk its items. */
+  if (drop && dropToggle) {
+    var items = function () {
+      return Array.prototype.slice.call(drop.querySelectorAll(".ss-drop-menu a"));
+    };
+    dropToggle.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowDown" && e.key !== "Down") return;
+      e.preventDefault();
+      /* The event bubbles to the .ss-drop handler below, which would then
+         see focus already on item 1 and advance to item 2. */
+      e.stopPropagation();
+      drop.setAttribute("data-open", "true");
+      dropToggle.setAttribute("aria-expanded", "true");
+      var list = items();
+      if (list.length) list[0].focus();
+    });
+    drop.addEventListener("keydown", function (e) {
+      var list = items();
+      var i = list.indexOf(document.activeElement);
+      if (i === -1) return;
+      if (e.key === "ArrowDown" || e.key === "Down") {
+        e.preventDefault();
+        list[(i + 1) % list.length].focus();
+      } else if (e.key === "ArrowUp" || e.key === "Up") {
+        e.preventDefault();
+        if (i === 0) dropToggle.focus();
+        else list[i - 1].focus();
+      }
+    });
+  }
+
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape" && e.keyCode !== 27) return;
+    /* If focus is inside the panel, or the panel is open, Escape closes it
+       and puts focus back on the trigger. */
+    var wasOpen = drop && drop.getAttribute("data-open") === "true";
+    var insidePanel = drop && drop.contains(document.activeElement);
     closeDrop();
+    if ((wasOpen || insidePanel) && dropToggle) {
+      dropToggle.focus();
+      return;
+    }
     if (nav && nav.classList.contains("is-open")) {
       nav.classList.remove("is-open");
       if (burger) {

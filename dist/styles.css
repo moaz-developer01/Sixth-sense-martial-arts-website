@@ -376,7 +376,20 @@ p { margin: 0 0 1rem; }
 
 /* ---------- Proof / benefits section ---------- */
 .proof-section { padding: 3.5rem 0; }
-.proof-intro { text-align: center; max-width: 60ch; margin: 0 auto 2.5rem; }
+.proof-intro { text-align: center; max-width: 60ch; margin: 0 auto 32px; }
+/* Constrained so line one ends on "way", as the live page does, rather than
+   running on to "make". A max-width rather than a <br>, so it still reflows
+   on narrow screens. Measured at 36px Bebas Neue: line one is 494px and
+   adding "to" makes it 529px, so any value in [494, 529) gives the live
+   break. 510px sits in the middle of that window. */
+.proof-intro h2 { max-width: 510px; margin-left: auto; margin-right: auto; }
+.proof-sub {
+  margin: 28px auto 0;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #121212;
+}
 .subline {
   color: #000000;
   font-size: 1.5rem;
@@ -395,14 +408,28 @@ p { margin: 0 0 1rem; }
   padding: 2rem 1.5rem;
 }
 .card-red {
-  background: #EB0000;
+  /* Subtle lighter diagonal streak, CSS only, no image. */
+  background: linear-gradient(120deg,
+    #EA0404 0%, #EA0404 36%, #F52A2A 45%, #F52A2A 52%, #EA0404 61%, #EA0404 100%);
   color: var(--white);
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  justify-content: flex-end;   /* text sits in the lower third, not centred */
+  align-items: flex-start;
+  padding: 36px;
+  min-height: 234px;
 }
-.card-red h3 { font-size: 2rem; margin: 0; color: var(--white); }
+.card-red h3 {
+  margin: 0;
+  font-size: 2.1rem;
+  line-height: 1.02;
+  letter-spacing: -0.005em;
+  text-align: left;
+  text-transform: uppercase;
+  color: var(--white);
+}
 .card-black {
-  background: var(--near-black);
+  background: #121212;
   color: var(--white);
 }
 .card-black p { color: var(--white); }
@@ -1423,22 +1450,28 @@ p { margin: 0 0 1rem; }
   .ctaband .wrap { grid-template-columns: 1fr auto; gap: 44px; }
 }
 
-/* ---------- Benefit cards ---------- */
-.cards-head { text-align: center; margin-bottom: 52px; }
-.cards {
+/* ---------- Benefit cards ----------
+   SCOPED to .redesign-page, like every other rule in this page's block.
+   Unscoped, `.card` collided with the homepage's `.card` in the
+   "What if I told you" grid: it sits later in the file at equal
+   specificity, so it won the tie, and `var(--black)` is undefined outside
+   .redesign-page, so the background computed to transparent and the red and
+   black cards looked empty. Do not unscope these. */
+.redesign-page .cards-head { text-align: center; margin-bottom: 52px; }
+.redesign-page .cards {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1px;
   background: var(--edge);
   border: 1px solid var(--edge);
 }
-.card {
+.redesign-page .card {
   background: var(--black);
   padding: 34px 30px;
   transition: background 0.18s;
 }
-.card:hover { background: var(--ink); }
-.card b {
+.redesign-page .card:hover { background: var(--ink); }
+.redesign-page .card b {
   display: block;
   font-weight: 600;
   font-size: 34px;
@@ -1447,10 +1480,10 @@ p { margin: 0 0 1rem; }
   margin-bottom: 14px;
   letter-spacing: -0.03em;
 }
-.card h3 { font-size: 20px; margin-bottom: 10px; letter-spacing: -0.01em; text-transform: uppercase; }
-.card p { margin: 0; max-width: none; }
+.redesign-page .card h3 { font-size: 20px; margin-bottom: 10px; letter-spacing: -0.01em; text-transform: uppercase; }
+.redesign-page .card p { margin: 0; max-width: none; }
 @media (min-width: 760px) {
-  .cards { grid-template-columns: repeat(2, 1fr); }
+  .redesign-page .cards { grid-template-columns: repeat(2, 1fr); }
 }
 
 /* ---------- Checklist ---------- */
@@ -3637,4 +3670,19 @@ p { margin: 0 0 1rem; }
   .contact-page .ct-steps h3 {
     min-height: 2.6em;
   }
+}
+
+/* ---------- "What if I told you" grid breakpoints ----------
+   Appended last so these beat the generic 768px / 1024px blocks earlier in
+   the file, which put the three-column layout at 1024 rather than 1000. */
+@media (min-width: 640px) and (max-width: 999.98px) {
+  .card-grid { grid-template-columns: repeat(2, 1fr); }
+  /* Red and icon cards each take the full row, stacked. */
+  .card-grid .card-red,
+  .card-grid .card-wide { grid-column: 1 / -1; }
+}
+@media (min-width: 1000px) {
+  .card-grid { grid-template-columns: repeat(3, 1fr); }
+  .card-grid .card-red { grid-column: span 1; }
+  .card-grid .card-wide { grid-column: span 2; }
 }

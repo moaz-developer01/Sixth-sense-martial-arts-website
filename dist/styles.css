@@ -2537,7 +2537,14 @@ p { margin: 0 0 1rem; }
 /* ---------- Programs dropdown ---------- */
 .ss-drop { position: relative; }
 .ss-drop-menu {
-  display: none;
+  /* Hidden with visibility + opacity, NOT display, because display cannot be
+     transitioned and the panel has to linger ~200ms after the pointer leaves
+     so a diagonal path into it does not drop it. pointer-events: none keeps
+     the invisible panel from swallowing clicks on the page beneath. */
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.16s ease 0.2s, visibility 0s linear 0.36s;
   position: absolute;
   top: calc(100% + 14px);
   left: 0;
@@ -2549,11 +2556,31 @@ p { margin: 0 0 1rem; }
   border-radius: 8px;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
 }
+/* Invisible bridge across the 14px gap between the trigger and the panel.
+   It is part of the panel, so the pointer stays inside .ss-drop the whole
+   way down and :hover never lapses. Height must match the gap in top. */
+.ss-drop-menu::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 0;
+  right: 0;
+  height: 14px;
+}
 /* NB not .ss-drop:focus-within -- that matches when the TRIGGER has focus,
    which made Escape close the panel and instantly reopen it as focus
    returned. data-open covers the keyboard case. */
+/* An explicit close (Escape, outside click, toggling shut) dismisses at
+   once. The 200ms hold exists only to forgive pointer travel across the
+   gap; a keyboard user pressing Escape expects it gone immediately. */
+.ss-drop[data-instant] .ss-drop-menu { transition: none; }
 .ss-drop:hover .ss-drop-menu,
-.ss-drop[data-open="true"] .ss-drop-menu { display: block; }
+.ss-drop[data-open="true"] .ss-drop-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.16s ease 0s, visibility 0s linear 0s;
+}
 .ss-drop-menu a {
   display: block;
   padding: 14px 22px;
@@ -2665,10 +2692,15 @@ p { margin: 0 0 1rem; }
   /* Programs list sits open inline rather than as a floating panel */
   .ss-drop { position: static; }
   .ss-drop-toggle { display: none; }
+  .ss-drop-menu::before { content: none; }
   .ss-drop-menu,
   .ss-drop:hover .ss-drop-menu,
   .ss-drop[data-open="true"] .ss-drop-menu {
     display: block;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: none;
     position: static;
     transform: none;
     min-width: 0;

@@ -143,8 +143,13 @@
     });
   }
 
-  function closeDrop() {
+  function closeDrop(instant) {
     if (!drop || !dropToggle) return;
+    if (instant) {
+      /* Suppress the close transition for this dismissal only. */
+      drop.setAttribute("data-instant", "");
+      setTimeout(function () { drop.removeAttribute("data-instant"); }, 80);
+    }
     drop.removeAttribute("data-open");
     dropToggle.setAttribute("aria-expanded", "false");
   }
@@ -152,23 +157,31 @@
   if (drop && dropToggle) {
     dropToggle.addEventListener("click", function () {
       var open = drop.getAttribute("data-open") === "true";
-      if (open) { closeDrop(); }
+      if (open) { closeDrop(true); }
       else {
         drop.setAttribute("data-open", "true");
         dropToggle.setAttribute("aria-expanded", "true");
       }
     });
-    // Hovering opens the panel in CSS; keep aria in step with it.
+    /* Hovering opens the panel in CSS; keep aria in step with it. The CSS
+       holds the panel open for 200ms after the pointer leaves, so aria waits
+       the same amount rather than claiming it is shut while it is visible. */
+    var leaveTimer = null;
     drop.addEventListener("mouseenter", function () {
+      if (leaveTimer) { clearTimeout(leaveTimer); leaveTimer = null; }
       dropToggle.setAttribute("aria-expanded", "true");
     });
     drop.addEventListener("mouseleave", function () {
-      if (drop.getAttribute("data-open") !== "true") {
-        dropToggle.setAttribute("aria-expanded", "false");
-      }
+      if (leaveTimer) clearTimeout(leaveTimer);
+      leaveTimer = setTimeout(function () {
+        leaveTimer = null;
+        if (drop.getAttribute("data-open") !== "true") {
+          dropToggle.setAttribute("aria-expanded", "false");
+        }
+      }, 200);
     });
     document.addEventListener("click", function (e) {
-      if (!drop.contains(e.target)) closeDrop();
+      if (!drop.contains(e.target)) closeDrop(true);
     });
   }
 
@@ -209,7 +222,7 @@
        and puts focus back on the trigger. */
     var wasOpen = drop && drop.getAttribute("data-open") === "true";
     var insidePanel = drop && drop.contains(document.activeElement);
-    closeDrop();
+    closeDrop(true);
     if ((wasOpen || insidePanel) && dropToggle) {
       dropToggle.focus();
       return;

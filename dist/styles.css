@@ -3214,207 +3214,152 @@ p { margin: 0 0 1rem; }
   .ss-footer .ss-fcta-k { font-size: 22px; }
   .ss-footer .ss-fcta-free { font-size: 28px; }
 }
+
 /* ============================================================
-   Contact page (dist/contact.html). Rebuilt simple, 2026-11-23.
-
-   One 1000px container on white. No bands, no wedges, no cards,
-   no shadows. Red appears in exactly two places: the submit
-   button and the input focus border.
-
-   The hero, contact cards, programmes strip, What to Expect and
-   closing CTA were removed; all of their CSS went with them.
-   Nothing below is shared with another page — everything is
-   scoped to .contact-page.
-
-   SPECIFICITY, load-bearing twice over:
-   1. `h1, h2, h3 { font-family: var(--font-display) }` is a
-      global ELEMENT rule and beats inheritance from
-      .article-page, so every heading sets font-family: inherit.
-   2. The shared accordion rules are `.article-page .ap-faq ...`
-      (0,3,0). The overrides here are `.contact-page .ap-faq ...`,
-      also (0,3,0), and win only because this block sits LAST in
-      the file. Do not move it. See build-notes.md.
+   Contact page (dist/contact.html), added 2026-11-23.
+   The body carries `article-page`, so Poppins, --red, --paper,
+   --ink, --rule and the shared .ap-faq / .bl-faq accordion
+   styling all come from the article rules above. Only the
+   layout the contact page adds is defined here.
    ============================================================ */
-/* .article-page sets the body to --paper (#FDFCFA). The brief wants plain
-   white. Same (0,1,0) specificity, and this block is last, so it wins. */
-.contact-page { background: #FFFFFF; }
-
 .contact-page .ct-wrap {
-  max-width: 1000px;
+  max-width: 1140px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 26px;
   min-width: 0;
 }
+.contact-page .ct-wrap-narrow { max-width: 820px; }
 
-.contact-page .ct-sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
-}
-
-/* 96px of space before the footer. */
-.contact-page .ct-page { padding-bottom: 96px; }
-
-/* ---------- 1. Heading block ---------- */
-.contact-page .ct-head { padding-top: 72px; }
-.contact-page .ct-head h1 {
-  margin: 0 0 14px;
+.contact-page .ct-section { padding: 56px 0; }
+.contact-page .ct-section-wash { background: var(--wash-soft); }
+.contact-page .ct-section h2 {
+  margin: 0 0 10px;
   font-family: inherit;
-  font-size: 40px;
-  line-height: 1.15;
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  color: #121212;
+  letter-spacing: normal;
+  font-size: 30px;
+  line-height: 1.2;
+  font-weight: 600;
+  color: var(--ink);
 }
-.contact-page .ct-sub {
-  margin: 0;
-  max-width: 62ch;
+.contact-page .ct-section-intro {
+  margin: 0 0 26px;
+  max-width: 60ch;
   font-size: 16px;
   line-height: 1.65;
-  color: #55524E;          /* 7.8:1 on white */
+  color: var(--ink-soft);
 }
+.contact-page .ct-section h2 + .ct-contact-grid,
+.contact-page .ct-section h2 + .ct-steps,
+.contact-page .ct-section h2 + .bl-faq { margin-top: 26px; }
 
-/* ---------- 2. Two columns, 56/44 ---------- */
-.contact-page .ct-cols {
-  display: grid;
-  grid-template-columns: 56fr 44fr;
-  gap: 64px;
-  margin-top: 56px;
-  align-items: start;
+/* ---------- Hero ---------- */
+.contact-page .ct-hero {
+  background: var(--wash);
+  border-bottom: 1px solid var(--rule);
+  padding: 40px 0 46px;
 }
-.contact-page .ct-col-form,
-.contact-page .ct-col-details { min-width: 0; }
-
-/* ---------- Form ---------- */
-.contact-page .ct-form-note {
-  margin: 0 0 24px;
-  font-size: 14px;
-  line-height: 1.6;
-  color: #55524E;
-}
-.contact-page .ct-form { margin: 0; }
-.contact-page .ct-field { margin: 0 0 20px; }
-.contact-page .ct-field label {
-  display: block;
-  margin: 0 0 8px;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.4;
-  color: #3A3734;
-}
-/* Not red: red is reserved for the submit button and the focus border. */
-.contact-page .ct-req { color: #55524E; }
-
-.contact-page .ct-field input,
-.contact-page .ct-field select,
-.contact-page .ct-field textarea {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  height: 52px;
-  padding: 0 14px;
-  font-family: inherit;
-  font-size: 16px;
-  line-height: 1.5;
-  color: #121212;
-  background: #FFFFFF;
-  border: 1px solid #DDD8D2;
-  border-radius: 8px;
-  box-sizing: border-box;
-  transition: border-color 0.16s ease;
-}
-.contact-page .ct-field textarea {
-  height: 140px;
-  min-height: 140px;
-  padding: 14px;
-  resize: vertical;
-}
-/* Focus: the border turns red and thickens to 2px. No glow, no ring.
-   Padding drops by 1px so the extra border width causes no reflow. */
-.contact-page .ct-field input:focus,
-.contact-page .ct-field select:focus,
-.contact-page .ct-field textarea:focus {
-  outline: none;
-  border: 2px solid #EA0404;
-  padding-left: 13px;
-  padding-right: 13px;
-}
-.contact-page .ct-field textarea:focus { padding-top: 13px; padding-bottom: 13px; }
-
-.contact-page .ct-hint {
-  margin: 7px 0 0;
-  font-size: 13px;
-  line-height: 1.5;
-  color: #55524E;
-}
-
-.contact-page .ct-submit {
-  display: block;
-  width: 100%;
-  height: 52px;
-  margin-top: 4px;
-  padding: 0 24px;
-  font-family: inherit;
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: #FFFFFF;
-  background: #EA0404;     /* 4.65:1 with white */
-  border: 0;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: background-color 0.16s ease;
-}
-.contact-page .ct-submit:hover { background: #CF0303; }
-.contact-page .ct-submit:focus-visible { outline: 3px solid #121212; outline-offset: 2px; }
-
-/* ---------- Details column ---------- */
-.contact-page .ct-detail { margin: 0 0 32px; }
-.contact-page .ct-detail-label {
-  margin: 0 0 6px;
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.3;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #6B6760;          /* 5.1:1 on white */
-}
-.contact-page .ct-detail-value {
+.contact-page .ct-crumb { margin: 0 0 16px; }
+.contact-page .ct-crumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.contact-page .ct-crumb li + li::before {
+  content: "/";
+  margin-right: 8px;
+  color: var(--rule);
+}
+.contact-page .ct-crumb a { color: var(--ink-soft); text-decoration: none; }
+.contact-page .ct-crumb a:hover { color: var(--red); text-decoration: underline; }
+.contact-page .ct-hero h1 {
+  margin: 0 0 18px;
+  max-width: 22ch;
+  font-family: inherit;
+  font-size: 42px;
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.contact-page .ct-lead {
+  margin: 0;
+  max-width: 68ch;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+.contact-page .ct-lead a { color: var(--red); font-weight: 600; }
+
+/* ---------- Get in Touch cards ---------- */
+.contact-page .ct-contact-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.contact-page .ct-contact-card {
+  min-width: 0;
+  padding: 24px 22px;
+  background: #FFFFFF;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+.contact-page .ct-contact-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background: rgba(234, 4, 4, 0.08);
+  color: var(--red);
+}
+.contact-page .ct-contact-card h3 {
+  margin: 0 0 6px;
+  font-family: inherit;
+  font-size: 13px;
   font-weight: 700;
-  line-height: 1.35;
-  color: #121212;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.contact-page .ct-contact-card p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink);
   overflow-wrap: anywhere;
 }
-.contact-page .ct-detail-value a {
-  color: #121212;
-  text-decoration: none;
-}
-.contact-page .ct-detail-value a:hover { text-decoration: underline; }
-.contact-page .ct-detail-value a:focus-visible {
-  outline: 2px solid #121212;
-  outline-offset: 3px;
-  border-radius: 2px;
-}
-.contact-page .ct-detail-phone { font-size: 26px; letter-spacing: -0.01em; }
-.contact-page .ct-detail-email { font-size: 18px; }
-.contact-page .ct-detail-address { font-size: 16px; font-weight: 600; }
+.contact-page .ct-contact-card a { color: var(--ink); text-decoration: none; }
+.contact-page .ct-contact-card a:hover { color: var(--red); text-decoration: underline; }
 
+/* ---------- Visit Us ---------- */
+.contact-page .ct-address-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 22px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.contact-page .ct-inline-ico { flex: 0 0 auto; margin-top: 3px; color: var(--red); }
 .contact-page .ct-map {
   position: relative;
   width: 100%;
-  height: 260px;
-  border-radius: 8px;
+  aspect-ratio: 16 / 7;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
   overflow: hidden;
-  background: #F4F1EC;
+  background: var(--wash);
 }
 .contact-page .ct-map iframe {
   position: absolute;
@@ -3425,131 +3370,185 @@ p { margin: 0 0 1rem; }
   display: block;
 }
 
-/* ---------- 3. Rule ---------- */
-.contact-page .ct-rule {
-  height: 0;
-  margin: 72px 0 0;
-  border: 0;
-  border-top: 1px solid #EEE9E3;
+/* ---------- Programme cards ---------- */
+.contact-page .ct-prog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.contact-page .ct-prog-card {
+  min-width: 0;
+  padding: 22px;
+  background: #FFFFFF;
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--red);
+  border-radius: 6px;
+  transition: box-shadow 0.18s ease, transform 0.18s ease;
+}
+.contact-page .ct-prog-card:hover {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
+  transform: translateY(-2px);
+}
+.contact-page .ct-prog-card h3 {
+  margin: 0 0 7px;
+  font-family: inherit;
+  letter-spacing: normal;
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+.contact-page .ct-prog-card h3 a { color: var(--ink); text-decoration: none; }
+.contact-page .ct-prog-card h3 a:hover { color: var(--red); text-decoration: underline; }
+.contact-page .ct-prog-meta {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.contact-page .ct-prog-note {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--red);
 }
 
-/* ---------- 4. FAQ ---------- */
-/* Markup and behaviour are the shared accordion; only the skin changes:
-   the +/- indicator is swapped for the chevron already in the markup. */
-/* The shared .article-page .ap-faq gives the block a #F4F1EC panel with a
-   16px radius and 40px of side padding. This page is plain white with no
-   panels, so that is undone here. (0,2,0) vs the shared (0,2,0): this block
-   is last in the file, so it wins.) */
-.contact-page .ct-faq.ap-faq {
-  background: none;
-  padding: 56px 0 0;
-  border-radius: 0;
-  margin-top: 0;
+/* ---------- Enquiry form ---------- */
+.contact-page .ct-form { margin: 0; }
+.contact-page .ct-field { margin: 0 0 18px; }
+.contact-page .ct-field label {
+  display: block;
+  margin: 0 0 7px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
 }
-.contact-page .ct-faq h2 {
-  margin: 0 0 8px;
+.contact-page .ct-req { color: var(--red); }
+.contact-page .ct-field input,
+.contact-page .ct-field select,
+.contact-page .ct-field textarea {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  padding: 12px 14px;
   font-family: inherit;
-  font-size: 26px;
-  line-height: 1.2;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: #121212;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: #FFFFFF;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  box-sizing: border-box;
 }
-.contact-page .ap-faq .bl-faq { margin-top: 12px; }
-.contact-page .ap-faq .bl-faq-item {
-  border-bottom: 1px solid #EEE9E3;
+.contact-page .ct-field textarea { resize: vertical; min-height: 120px; }
+.contact-page .ct-field input:focus-visible,
+.contact-page .ct-field select:focus-visible,
+.contact-page .ct-field textarea:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 1px;
+  border-color: var(--red);
 }
-.contact-page .ap-faq .bl-faq-item:last-child { border-bottom: 0; }
-.contact-page .ap-faq h3.bl-faq-q {
+.contact-page .ct-hint {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.contact-page .ct-submit {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 15px 38px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  color: #FFFFFF;
+  background: var(--red);
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+.contact-page .ct-submit:hover { background: #C40303; }
+.contact-page .ct-submit:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* ---------- What to Expect ---------- */
+.contact-page .ct-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 22px;
   margin: 0;
-  font-family: inherit;
-  font-weight: inherit;
-  line-height: inherit;
-  font-size: inherit;
+  padding: 0;
+  list-style: none;
+  counter-reset: ct-step;
 }
-.contact-page .ap-faq .bl-faq-trigger {
+.contact-page .ct-steps li {
+  min-width: 0;
+  padding-top: 46px;
   position: relative;
+  counter-increment: ct-step;
+}
+.contact-page .ct-steps li::before {
+  content: counter(ct-step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  width: 100%;
-  padding: 20px 0;
-  background: none;
-  border: 0;
-  text-align: left;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--red);
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 700;
+}
+.contact-page .ct-steps h3 {
+  margin: 0 0 7px;
   font-family: inherit;
+  letter-spacing: normal;
   font-size: 17px;
+  line-height: 1.3;
   font-weight: 600;
-  line-height: 1.45;
-  color: #121212;
-  cursor: pointer;
+  color: var(--ink);
 }
-.contact-page .ap-faq .bl-faq-trigger:focus-visible {
-  outline: 2px solid #121212;
-  outline-offset: -2px;
-}
-/* Drop the shared +/- pseudo-element and use the chevron in the markup. */
-.contact-page .ap-faq .bl-faq-trigger::after { content: none; display: none; }
-.contact-page .ap-faq .bl-faq-icon {
-  display: block;
-  flex: 0 0 auto;
-  width: 17px;
-  height: 17px;
-  color: #55524E;
-  transition: transform 0.18s ease;
-}
-.contact-page .ap-faq .bl-faq-trigger[aria-expanded="true"] .bl-faq-icon {
-  transform: rotate(180deg);
-}
-.contact-page .ap-faq .bl-faq-panel { padding: 0 0 20px; }
-.contact-page .ap-faq .bl-faq-panel p {
+.contact-page .ct-steps p {
   margin: 0;
-  max-width: 78ch;
-  font-size: 16px;
-  line-height: 1.7;
-  color: #55524E;
-}
-.contact-page .ap-faq .bl-faq-panel a { color: #121212; text-decoration: underline; }
-.contact-page .ap-faq .bl-faq-panel a:focus-visible {
-  outline: 2px solid #121212;
-  outline-offset: 2px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink-soft);
 }
 
-/* ---------- Below 860px: one column, form first ---------- */
-@media (max-width: 860px) {
-  .contact-page .ct-cols {
-    grid-template-columns: 1fr;
-    gap: 48px;
-    margin-top: 44px;
-  }
-  .contact-page .ct-head { padding-top: 56px; }
-  .contact-page .ct-rule { margin-top: 56px; }
-  .contact-page .ct-faq.ap-faq { padding-top: 44px; }
-  .contact-page .ct-page { padding-bottom: 72px; }
-  .contact-page .ct-map { height: 300px; }
+/* ---------- FAQ: reuse the blog accordion, which is scoped to .ap-faq ---------- */
+.contact-page .ap-faq .bl-faq { margin-top: 26px; }
+
+/* ---------- Single column below 900px ---------- */
+@media (max-width: 900px) {
+  .contact-page .ct-section { padding: 42px 0; }
+  .contact-page .ct-hero { padding: 32px 0 36px; }
+  .contact-page .ct-hero h1 { font-size: 32px; max-width: 100%; }
+  .contact-page .ct-lead { font-size: 16px; }
+  .contact-page .ct-section h2 { font-size: 25px; }
+  .contact-page .ct-contact-grid { grid-template-columns: 1fr; }
+  .contact-page .ct-prog-grid { grid-template-columns: 1fr; }
+  .contact-page .ct-steps { grid-template-columns: 1fr; gap: 18px; }
+  .contact-page .ct-map { aspect-ratio: 4 / 3; }
 }
 
-/* ---------- Below 600px ---------- */
 @media (max-width: 600px) {
-  .contact-page .ct-wrap { padding: 0 20px; }
-  .contact-page .ct-head { padding-top: 44px; }
-  .contact-page .ct-head h1 { font-size: 29px; }
-  .contact-page .ct-sub { font-size: 15px; }
-  .contact-page .ct-cols { gap: 40px; margin-top: 36px; }
-  .contact-page .ct-rule { margin-top: 48px; }
-  .contact-page .ct-faq.ap-faq { padding-top: 36px; }
-  .contact-page .ct-faq h2 { font-size: 22px; }
-  .contact-page .ct-page { padding-bottom: 56px; }
-  .contact-page .ct-detail-phone { font-size: 23px; }
-  .contact-page .ct-map { height: 240px; }
-  .contact-page .ap-faq .bl-faq-trigger { font-size: 16px; gap: 16px; }
+  .contact-page .ct-wrap { padding: 0 16px; }
+  .contact-page .ct-hero h1 { font-size: 27px; }
+  .contact-page .ct-section h2 { font-size: 22px; }
+  .contact-page .ct-submit { width: 100%; }
 }
 
 /* Nothing on the contact page may force the document wider than the screen. */
-.contact-page .ct-cols,
-.contact-page .ct-col-form,
-.contact-page .ct-col-details,
+.contact-page .ct-section,
+.contact-page .ct-contact-grid,
+.contact-page .ct-prog-grid,
+.contact-page .ct-steps,
 .contact-page .ct-form { min-width: 0; }
-.contact-page .ct-sub,
-.contact-page .ct-detail-value { overflow-wrap: anywhere; }
+.contact-page .ct-lead,
+.contact-page .ct-address-line span { overflow-wrap: anywhere; }

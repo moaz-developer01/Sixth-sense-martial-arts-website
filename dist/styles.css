@@ -3474,26 +3474,34 @@ p { margin: 0 0 1rem; }
 .contact-page .ct-submit:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
 /* ---------- What to Expect ---------- */
+/* Four equal columns and three shared rows: circle, heading, body. Each
+   item spans all three and adopts them with grid-template-rows: subgrid,
+   so the heading row sizes itself to the TALLEST heading in the band and
+   every body paragraph starts on the same line. No hardcoded height, so it
+   survives a wording change. A @supports fallback follows further down. */
 .contact-page .ct-steps {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 22px;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: auto auto auto;
+  column-gap: 40px;
+  row-gap: 48px;
+  align-items: stretch;
   margin: 0;
   padding: 0;
   list-style: none;
   counter-reset: ct-step;
 }
 .contact-page .ct-steps li {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0;
   min-width: 0;
-  padding-top: 46px;
-  position: relative;
   counter-increment: ct-step;
 }
 .contact-page .ct-steps li::before {
   content: counter(ct-step);
-  position: absolute;
-  top: 0;
-  left: 0;
+  margin: 0 0 12px;
   width: 34px;
   height: 34px;
   display: flex;
@@ -3533,7 +3541,6 @@ p { margin: 0 0 1rem; }
   .contact-page .ct-section h2 { font-size: 25px; }
   .contact-page .ct-contact-grid { grid-template-columns: 1fr; }
   .contact-page .ct-prog-grid { grid-template-columns: 1fr; }
-  .contact-page .ct-steps { grid-template-columns: 1fr; gap: 18px; }
   .contact-page .ct-map { aspect-ratio: 4 / 3; }
 }
 
@@ -3552,3 +3559,35 @@ p { margin: 0 0 1rem; }
 .contact-page .ct-form { min-width: 0; }
 .contact-page .ct-lead,
 .contact-page .ct-address-line span { overflow-wrap: anywhere; }
+
+/* ---------- What to Expect: breakpoints and fallback ----------
+   Placed last so these win over the earlier media blocks. Each band of
+   items aligns within itself, because a wrapped band gets its own
+   implicit rows. */
+@media (max-width: 1000px) {
+  .contact-page .ct-steps {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 40px;
+    row-gap: 40px;
+  }
+}
+@media (max-width: 640px) {
+  .contact-page .ct-steps {
+    grid-template-columns: 1fr;
+    row-gap: 32px;
+  }
+}
+
+/* Subgrid is in every current browser, but if it is missing the rows cannot
+   be shared, so the heading is given a two-line floor instead. No heading
+   currently runs past two lines at any width this grid is used at. 2 lines
+   x 1.3 line-height = 2.6em of the heading's own font-size. */
+@supports not (grid-template-rows: subgrid) {
+  .contact-page .ct-steps li {
+    display: block;
+    grid-row: auto;
+  }
+  .contact-page .ct-steps h3 {
+    min-height: 2.6em;
+  }
+}

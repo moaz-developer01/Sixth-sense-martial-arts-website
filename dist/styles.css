@@ -2496,17 +2496,27 @@ p { margin: 0 0 1rem; }
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 150px;
-  background: #EA0404;
+  /* 7% of the bar, so the wedges scale with the viewport instead of sitting
+     at a fixed 150px (10.4% at 1440, and far heavier on smaller screens). */
+  width: 7%;
   z-index: 0;
   pointer-events: none;
 }
+/* Two-tone, no images and no blur. 117deg is perpendicular to the clip
+   edge (46px of run over 90px of height), so the darker bands lie parallel
+   to the diagonal rather than cutting across it. Hard stops keep them as
+   distinct slices. Both wedges darken toward the black centre: the left
+   one's dark band sits at its right, the right one's at its left. */
 .ss-bar::before {
   left: 0;
+  background: linear-gradient(117deg,
+    #EA0404 0 56%, #8B0000 56% 74%, #1A0000 74% 100%);
   clip-path: polygon(0 0, 100% 0, calc(100% - 46px) 100%, 0 100%);
 }
 .ss-bar::after {
   right: 0;
+  background: linear-gradient(117deg,
+    #1A0000 0 26%, #8B0000 26% 44%, #EA0404 44% 100%);
   clip-path: polygon(46px 0, 100% 0, 100% 100%, 0 100%);
 }
 .ss-bar-inner {
@@ -2518,7 +2528,7 @@ p { margin: 0 0 1rem; }
   min-height: 90px;
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 40px;
 }
 .ss-logo { flex: 0 0 auto; display: block; line-height: 0; }
 .ss-logo img { display: block; height: 62px; width: auto; }
@@ -2529,7 +2539,7 @@ p { margin: 0 0 1rem; }
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 34px;
+  gap: 40px;
 }
 .ss-link {
   position: relative;
@@ -3685,4 +3695,29 @@ p { margin: 0 0 1rem; }
   .card-grid { grid-template-columns: repeat(3, 1fr); }
   .card-grid .card-red { grid-column: span 1; }
   .card-grid .card-wide { grid-column: span 2; }
+}
+
+/* ---------- Header wedges below the hamburger breakpoint ----------
+   Dropped rather than shrunk. The bar grows to fit the open mobile menu, and
+   the wedges are top:0/bottom:0, so they stretch into tall red triangles
+   beside the links. At 7% they would also be only 26px wide at 375px while
+   the diagonal offset is 46px, which inverts the shape. */
+@media (max-width: 900px) {
+  .ss-bar::before,
+  .ss-bar::after { display: none; }
+}
+
+/* Keep a clear channel between the wordmark and "Home" once the container
+   stops growing and the centred nav starts drifting left. Measured without
+   this: 146px at 1150px and above, but 88px at 1024 and 36px at 920, which
+   is the crowding the design brief describes. */
+@media (max-width: 1150px) and (min-width: 1000px) {
+  .ss-nav { justify-content: flex-start; padding-left: 60px; }
+}
+/* 901-999px: the bar is already full here, and the wider 40px gaps push
+   "Contact" under the BOOK INTRO button. Fall back to the tighter spacing
+   so nothing collides, keeping as much of the logo channel as fits. */
+@media (max-width: 999px) and (min-width: 901px) {
+  .ss-bar-inner { gap: 24px; }
+  .ss-nav { gap: 28px; justify-content: flex-start; padding-left: 24px; }
 }

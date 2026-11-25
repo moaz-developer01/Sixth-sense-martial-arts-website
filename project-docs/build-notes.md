@@ -533,3 +533,27 @@ bumped.
 
 Both now carry the same number: `styles.css?v=NN` and `main.js?v=NN`.
 **Bump them together, in the same commit as any change to either file.**
+
+## The specificity trap, third instance: the header announcement strip
+
+Found 2026-11-25 while shortening the announcement bar. `.ss-announce-left`
+is a `<p>`, and the five programme pages load their own stylesheet after
+`styles.css` with a `.redesign-page p` rule at (0,1,1) that beat the plain
+`.ss-announce-left` at (0,1,0). The strip rendered at **16px/400 with an
+18.4px bottom margin** on those five pages instead of 12px/700 — it had been
+wrong since the header shipped, hidden by the bar's 44px `min-height`.
+Shortening the bar to 32px exposed it as a 45px bar on programme pages and a
+32px bar everywhere else.
+
+All announcement rules are now prefixed `.ss-announce`, reaching (0,2,0).
+
+**The catch:** raising the base specificity also broke the responsive
+overrides, which were still `.ss-announce-left` at (0,1,0) inside media
+queries and so lost to the new base rule. The text stopped shrinking at
+narrow widths and the strip wrapped to 82px at 320px. **When you raise a
+base rule's specificity, raise its media-query overrides to match.** All of
+them now carry the same prefix.
+
+This is the same trap as the footer and the contact page headings. Any shared
+component whose markup uses a bare element (`p`, `h2`, `summary`, `a`) needs
+its rules scoped above (0,1,1), overrides included.

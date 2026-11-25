@@ -2429,11 +2429,16 @@ p { margin: 0 0 1rem; }
   background: #FFFFFF;
   border-bottom: 1px solid #ECE9E4;
 }
-.ss-announce-inner {
+.ss-announce .ss-announce-inner {
   max-width: 1140px;
+  line-height: 1.5;
   margin: 0 auto;
   padding: 0 26px;
-  min-height: 44px;
+  /* The strip has no vertical padding to trim -- its height has always come
+     from this min-height. 44px -> 32px is the ~1/3 reduction asked for, and
+     leaves 7px above and below the 18px text line, 9px around the 14px
+     icons, so nothing is cramped and the font is untouched. */
+  min-height: 32px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2443,36 +2448,48 @@ p { margin: 0 0 1rem; }
   flex-wrap: wrap;
   gap: 4px 16px;
 }
-.ss-announce-left {
+/* SPECIFICITY, load-bearing. .ss-announce-left is a <p>, and the five
+   programme pages load their own stylesheet AFTER this one with a
+   `.redesign-page p` rule at (0,1,1) that beat the plain (0,1,0) class.
+   The strip rendered at 16px/400 with an 18.4px bottom margin there instead
+   of 12px/700, which is why it measured 45px tall on those pages while every
+   other page was 32px. Prefixing with .ss-announce reaches (0,2,0) and wins.
+   Do not drop the prefix. Same trap as the footer; see build-notes.md. */
+.ss-announce .ss-announce-left {
   display: flex;
   align-items: center;
   gap: 10px;
   min-width: 0;
   margin: 0;
+  padding: 0;
   font-size: 12px;
   font-weight: 700;
+  line-height: 1.5;
   letter-spacing: 0.02em;
   text-transform: uppercase;
   color: #1A1A1A;
 }
-.ss-tri { flex: 0 0 auto; color: #EA0404; }
-.ss-announce-right {
+.ss-announce .ss-announce-left span { font: inherit; letter-spacing: inherit; }
+.ss-announce .ss-tri { flex: 0 0 auto; color: #EA0404; }
+.ss-announce .ss-announce-right {
   display: flex;
   align-items: center;
   gap: 14px;
 }
-.ss-announce-link {
+.ss-announce .ss-announce-link {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   font-size: 13px;
   font-weight: 700;
+  line-height: 1.5;
   color: #1A1A1A;
   text-decoration: none;
 }
-.ss-announce-link:hover { text-decoration: underline; }
-.ss-ico { flex: 0 0 auto; color: #EA0404; }
-.ss-announce-div {
+.ss-announce .ss-announce-link:hover { text-decoration: underline; }
+.ss-announce .ss-ico { flex: 0 0 auto; color: #EA0404; }
+.ss-announce .ss-announce-div {
+  flex: 0 0 auto;
   width: 1px;
   height: 18px;
   background: #D8D4CE;
@@ -2766,11 +2783,11 @@ p { margin: 0 0 1rem; }
 
 /* ---------- Below 600px: drop the email, keep the phone ---------- */
 @media (max-width: 600px) {
-  .ss-announce-inner { padding: 0 16px; gap: 10px; }
-  .ss-announce-left { font-size: 10px; letter-spacing: 0.01em; gap: 7px; }
-  .ss-announce-email { display: none; }
-  .ss-announce-div { display: none; }
-  .ss-announce-link { font-size: 12px; }
+  .ss-announce .ss-announce-inner { padding: 0 16px; gap: 10px; }
+  .ss-announce .ss-announce-left { font-size: 10px; letter-spacing: 0.01em; gap: 7px; }
+  .ss-announce .ss-announce-email { display: none; }
+  .ss-announce .ss-announce-div { display: none; }
+  .ss-announce .ss-announce-link { font-size: 12px; }
   .ss-bar-inner { padding: 0 16px; }
   .ss-bar::before,
   .ss-bar::after { width: 64px; }
@@ -2780,9 +2797,9 @@ p { margin: 0 0 1rem; }
 .ss-bar-inner,
 .ss-nav,
 .ss-actions { min-width: 0; }
-.ss-announce-left span { overflow-wrap: anywhere; }
+.ss-announce .ss-announce-left span { overflow-wrap: anywhere; }
 @media (max-width: 380px) {
-  .ss-announce-left { font-size: 9px; }
+  .ss-announce .ss-announce-left { font-size: 9px; }
 }
 
 /* ============================================================
@@ -3720,4 +3737,16 @@ p { margin: 0 0 1rem; }
 @media (max-width: 999px) and (min-width: 901px) {
   .ss-bar-inner { gap: 24px; }
   .ss-nav { gap: 28px; justify-content: flex-start; padding-left: 24px; }
+}
+
+/* ---------- Announcement strip: drop the email a little earlier ----------
+   With the strip at 32px the wrap is visible, and between 610px and 669px
+   the left text plus phone plus email do not fit on one line, so the bar
+   grew back to 43px -- exactly what this change was meant to remove. The
+   email and its divider now go at 670px instead of 600px. Only those two
+   move: the rest of the 600px block (logo height, bar padding) still
+   applies at 600px, so the black bar is untouched. */
+@media (max-width: 670px) {
+  .ss-announce .ss-announce-email,
+  .ss-announce .ss-announce-div { display: none; }
 }

@@ -2980,8 +2980,7 @@ p { margin: 0 0 1rem; }
   padding: 0;
   list-style: none;
 }
-.ss-footer .ss-fsocial a,
-.ss-footer .ss-fsocial .ss-fsocial-off {
+.ss-footer .ss-fsocial a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -3002,14 +3001,6 @@ p { margin: 0 0 1rem; }
 .ss-footer .ss-fsocial a:focus-visible {
   outline: 2px solid #FFFFFF;
   outline-offset: 2px;
-}
-/* Icons with no confirmed account URL are styled exactly like the linked
-   ones; they are simply not clickable. An unlinked item should not look
-   disabled. */
-.ss-footer .ss-fsocial .ss-fsocial-off {
-  border-color: #FFFFFF;
-  color: #FFFFFF;
-  cursor: default;
 }
 .ss-footer .ss-fsocial svg { display: block; }
 

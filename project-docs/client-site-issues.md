@@ -137,6 +137,64 @@ The two confirmed social URLs should be populated there as a separate pass.
 
 ---
 
+### ⚠⚠ 0₁a. The PRIVACY POLICY says the company does not knowingly collect data from under-13s, while the business enrols children from age 4 — LEGAL (privacy), CONTENT (accuracy) — **High**
+
+**The policy's only provision about children is a flat COPPA-style denial:**
+
+> **Children Under Thirteen**
+>
+> "The Company does not knowingly collect personally identifiable information
+> from children under the age of 13. If you are under the age of 13, you must
+> ask your parent or guardian for permission to use this website."
+
+**Sixth Sense Martial Arts enrols children from age 4.** Kids BJJ is
+advertised for ages 4 to 12 and the Little Champions group for ages 4 to 7,
+both confirmed on the homepage. The enquiry form on `dist/contact.html`
+asks for a child's age in the message field, and the programme pages invite
+parents to book trials for children.
+
+So the company does knowingly hold personal data about children under 13:
+names, ages, and the contact details tying them to a parent. The policy
+denies doing the very thing the business does every day.
+
+**Why this is High and not a wording nit.** The denial is the clause a
+regulator would read first. A business that collects children's data while
+publishing a statement that it does not is in a worse position than one with
+no children's clause at all, because the statement is demonstrably untrue
+rather than merely incomplete.
+
+**COPPA is never named**, nor is any parental-consent mechanism, data
+retention period for minors, or process for a parent to review or delete a
+child's record described.
+
+**Recommend the client have the policy reviewed by someone qualified before
+launch**, specifically to replace this clause with one that reflects
+enrolling minors: what is collected about a child, that it is provided by a
+parent or guardian, how consent is obtained, and how a parent requests
+deletion. Reproduced verbatim in `dist/privacy-policy.html` as supplied;
+nothing has been softened or corrected.
+
+#### Other findings from the same page, reproduced verbatim and NOT corrected
+
+| What | Detail |
+| --- | --- |
+| Effective date | "Effective as of August 26, 2024" |
+| Legal entity named | **"6th Sense Martial Arts, LLC"**, not "Sixth Sense Martial Arts" as used everywhere else on the site |
+| Site named | "www.SixthSenseMMA.com" |
+| Address given | "817 S. MacArthur Blvd / Coppell, Texas 75019" — same street number as the rest of the site, but **no suite #100** and "Texas" rather than "TX" |
+| Truncated sentence | "-to carry out the Company's obligations and enforce our rights arising from any contracts **ente**" — the live page cuts off mid-word |
+| Garbled sentence | "by placing a prominent notice on our 6th Sense Martial Arts, LLC," — appears to be missing the word "website" |
+| Broken instruction | "you may opt out of such communications by Reply UNSUBSCRIBE to stop receiving emails" |
+| Regulation named | Only the **California Electronic Communications Privacy Act**. The "Right to Deletion" section uses CCPA-shaped language but **CCPA, CPRA and GDPR are never named** |
+| Describes services the site does not appear to offer | "registering for an account", "entering a sweepstakes or contest", "submitting your credit card or other payment information when ordering and purchasing products and services". There is no shop, no account system and no checkout on the rebuilt site |
+| Sole security measure named | "SSL Protocol" |
+| Placeholder text | None found. No `[Company Name]`, no lorem ipsum |
+
+**The character-level wording is the client's and is legally binding, so none
+of the above was fixed.** Each is reported for their lawyer, not corrected.
+
+---
+
 ### ⚠⚠ 0₁b. 90 pages publish OPENING HOURS in their structured data that no page states and no source confirms — CONTENT (accuracy), SEO — **Medium**
 
 **90 pages carry an `openingHoursSpecification` in their

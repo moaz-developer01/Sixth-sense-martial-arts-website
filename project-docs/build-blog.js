@@ -31,7 +31,8 @@ const STATIC_PAGES = [
   { loc: "/adult-muay-thai-classes/", priority: "0.8", changefreq: "monthly" },
   { loc: "/kids-bjj-classes/", priority: "0.8", changefreq: "monthly" },
   { loc: "/teen-bjj-classes/", priority: "0.8", changefreq: "monthly" },
-  { loc: "/teen-muay-thai-classes/", priority: "0.8", changefreq: "monthly" }
+  { loc: "/teen-muay-thai-classes/", priority: "0.8", changefreq: "monthly" },
+  { loc: "/privacy-policy/", priority: "0.3", changefreq: "yearly" }
 ];
 
 const escapeHtml = s =>

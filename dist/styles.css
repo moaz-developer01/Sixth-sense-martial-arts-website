@@ -3853,3 +3853,16 @@ p { margin: 0 0 1rem; }
     padding-right: calc(max(200px, 14vw) - max(0px, 50vw - 660px));
   }
 }
+
+/* ---------- Legal document pages (privacy policy) ----------
+   The article typography without the blog furniture: no TOC column, so the
+   body is simply centred at its own reading measure. */
+.policy-page .ap-doc {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 34px 26px 96px;
+}
+.policy-page .ap-doc .ap-body { margin: 0 auto; }
+@media (max-width: 640px) {
+  .policy-page .ap-doc { padding: 24px 16px 64px; }
+}

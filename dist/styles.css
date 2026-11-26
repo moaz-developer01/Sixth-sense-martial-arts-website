@@ -2430,7 +2430,7 @@ p { margin: 0 0 1rem; }
   border-bottom: 1px solid #ECE9E4;
 }
 .ss-announce .ss-announce-inner {
-  max-width: 1140px;
+  max-width: 1320px;
   line-height: 1.5;
   margin: 0 auto;
   padding: 0 26px;
@@ -2539,7 +2539,7 @@ p { margin: 0 0 1rem; }
 .ss-bar-inner {
   position: relative;
   z-index: 1;
-  max-width: 1140px;
+  max-width: 1320px;
   margin: 0 auto;
   padding: 0 26px;
   min-height: 90px;
@@ -2918,7 +2918,7 @@ p { margin: 0 0 1rem; }
 .ss-footer .ss-footer-inner {
   position: relative;
   z-index: 1;
-  max-width: 1140px;
+  max-width: 1320px;
   margin: 0 auto;
   padding: 52px 26px 46px;
   display: grid;
@@ -3245,7 +3245,7 @@ p { margin: 0 0 1rem; }
 }
 .ss-footer .ss-footer-bottom { background: #000000; }
 .ss-footer .ss-footer-bottom-inner {
-  max-width: 1140px;
+  max-width: 1320px;
   margin: 0 auto;
   padding: 17px 26px;
   display: flex;
@@ -3846,4 +3846,19 @@ p { margin: 0 0 1rem; }
    steps at 600px as before. */
 @media (max-width: 640px) {
   .ss-bar-inner { padding-left: 16px; padding-right: 16px; }
+}
+
+/* ---------- Footer grid: keep the columns clear of the CTA ----------
+   The CTA is absolutely positioned against the VIEWPORT right edge, width
+   max(200px, 14vw), while the grid is a centred 1320px container. At 1140px
+   the container happened to stop short of the CTA; at 1320px the CONTACT
+   column runs 116px underneath it. Reserve exactly the CTA width, less
+   whatever gutter already sits outside the container:
+     gutter = max(0, 50vw - 660px)
+   so the columns end precisely where the CTA begins at any width. Only
+   above 1000px, where the CTA is out of flow. */
+@media (min-width: 1001px) {
+  .ss-footer .ss-footer-inner {
+    padding-right: calc(max(200px, 14vw) - max(0px, 50vw - 660px));
+  }
 }

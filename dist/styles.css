@@ -2548,7 +2548,18 @@ p { margin: 0 0 1rem; }
   gap: 40px;
 }
 .ss-logo { flex: 0 0 auto; display: block; line-height: 0; }
-.ss-logo img { display: block; height: 62px; width: auto; }
+/* Same transparency correction as the footer logo. images/logo-header.png
+   has 23 of its 768 columns fully transparent on the left, so without this
+   the header wordmark prints 6.5px right of the container edge while the
+   nav, the footer columns and the copyright all sit flush on it. Offset is
+   23/219 of the render height, so it tracks the responsive heights below. */
+.ss-logo img {
+  display: block;
+  --ss-logo-h: 62px;
+  height: var(--ss-logo-h);
+  width: auto;
+  margin-left: calc(var(--ss-logo-h) * -0.105);
+}
 
 /* ---------- Nav ---------- */
 .ss-nav {
@@ -2724,7 +2735,7 @@ p { margin: 0 0 1rem; }
     min-height: 74px;
     gap: 12px;
   }
-  .ss-logo img { height: 50px; }
+  .ss-logo img { --ss-logo-h: 50px; }
   .ss-burger { display: block; }
   .ss-actions { display: none; }
 
@@ -2791,7 +2802,7 @@ p { margin: 0 0 1rem; }
   .ss-bar-inner { padding: 0 16px; }
   .ss-bar::before,
   .ss-bar::after { width: 64px; }
-  .ss-logo img { height: 42px; max-width: 100%; }
+  .ss-logo img { --ss-logo-h: 42px; max-width: 100%; }
 }
 /* Nothing in the header may establish a min-width wider than the screen. */
 .ss-bar-inner,
@@ -3815,11 +3826,24 @@ p { margin: 0 0 1rem; }
   .ss-footer .ss-fcta-k { font-size: 44px; }
   .ss-footer .ss-fcta-free { font-size: 48px; }
   .ss-footer .ss-fcta-btn { font-size: 12px; padding: 19px 26px; gap: 8px; }
-  .ss-footer .ss-fcol { padding: 0 24px; }
 }
 
 /* ---------- Footer CTA: stays left aligned once stacked ---------- */
 @media (max-width: 1000px) {
   .ss-footer .ss-fcol-cta { text-align: left; align-items: flex-start; }
   .ss-footer .ss-fcta-btn { margin-left: 0; align-self: flex-start; }
+}
+
+/* The brand column is flush with the container edge at every width, so the
+   logo, the tagline, the social row and the copyright below all share one
+   left edge. Placed last because several later shorthand `padding` rules on
+   .ss-fcol would otherwise reset padding-left. */
+.ss-footer .ss-fcol-brand { padding-left: 0; }
+
+/* The footer drops to a 16px gutter at 640px but the header holds 26px until
+   600px, so between 601 and 640 the two were 10px out of step. Match the
+   header gutter to the footer boundary. Padding only: the logo height still
+   steps at 600px as before. */
+@media (max-width: 640px) {
+  .ss-bar-inner { padding-left: 16px; padding-right: 16px; }
 }

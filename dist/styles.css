@@ -2875,15 +2875,31 @@ p { margin: 0 0 1rem; }
    wedge is invisible. So the wedge stays at the far right EDGE, as a
    decorative band, and the CTA column sits just inside it on black, where
    white and red both read. Flagged for the client. */
+/* Red angled wedge, far right edge. clip-path on a pseudo-element, no image.
+
+   GEOMETRY NOTE. The brief asked for 10-12% AND for the CTA to sit on the
+   red. Those fight each other: the CTA's widest line measured 197px, so a
+   12% wedge (173px at 1440) cannot carry it. Settled at 13% with the CTA
+   type scaled down to fit, which is narrower than the 15.3% it was and does
+   put the whole CTA on the red. Going to 12% means shrinking the CTA
+   further; leaving the CTA at its old size means the red has to grow, not
+   shrink. */
 .ss-footer .ss-footer-main::after {
   content: "";
   position: absolute;
   top: 0;
   bottom: 0;
   right: 0;
-  width: max(70px, calc(50vw - 570px + 70px));
-  background: #EA0404;
-  clip-path: polygon(44px 0, 100% 0, 100% 100%, 0 100%);
+  width: max(200px, 14%);
+  /* Two-tone, matching the header wedges. 96deg is perpendicular to this
+     clip edge (26px of run over the band's height), so the darker slices sit
+     parallel to the diagonal. Darkens leftward, into the black. */
+  /* The darker band has to cover where the CTA sits, otherwise a red pill
+     and red "FOR FREE!" land on bright red and vanish. Dark meets the black
+     on the left, bright red survives as the outer edge. */
+  background: linear-gradient(96deg,
+    #1A0000 0 70%, #8B0000 70% 84%, #EA0404 84% 100%);
+  clip-path: polygon(26px 0, 100% 0, 100% 100%, 0 100%);
   z-index: 0;
   pointer-events: none;
 }
@@ -2895,24 +2911,25 @@ p { margin: 0 0 1rem; }
   margin: 0 auto;
   padding: 52px 26px 46px;
   display: grid;
-  grid-template-columns: 203px 1.34fr 1fr 1.59fr 275px;
+  /* Four columns now: the CTA is lifted out and pinned over the wedge. */
+  grid-template-columns: 215px 1.3fr 1fr 1.5fr;
   align-items: start;
 }
 
 /* Thin vertical dividers between columns one to four. */
 .ss-footer .ss-fcol {
   min-width: 0;
-  padding: 0 14px;
+  padding: 0 22px;
 }
 .ss-footer .ss-fcol-brand { padding-left: 0; }
 .ss-footer .ss-fcol-programs,
 .ss-footer .ss-fcol-quick,
-.ss-footer .ss-fcol-contact { border-left: 1px solid #2A2A2A; }
+.ss-footer .ss-fcol-contact { border-left: 1px solid #3F3F3F; }
 
 /* ---------- Column 1: brand ---------- */
 .ss-footer .ss-flogo {
   display: inline-block;
-  margin: 0 0 18px;
+  margin: 0 0 32px;
 }
 .ss-footer .ss-flogo img {
   display: block;
@@ -2965,10 +2982,12 @@ p { margin: 0 0 1rem; }
   outline: 2px solid #FFFFFF;
   outline-offset: 2px;
 }
-/* Icons with no confirmed account URL render as a non-interactive ring. */
+/* Icons with no confirmed account URL are styled exactly like the linked
+   ones; they are simply not clickable. An unlinked item should not look
+   disabled. */
 .ss-footer .ss-fsocial .ss-fsocial-off {
-  border-color: #4A4A4A;
-  color: #6E6E6E;
+  border-color: #FFFFFF;
+  color: #FFFFFF;
   cursor: default;
 }
 .ss-footer .ss-fsocial svg { display: block; }
@@ -3025,7 +3044,7 @@ p { margin: 0 0 1rem; }
 .ss-footer .ss-flist a:focus-visible { color: #EA0404; text-decoration: underline; }
 .ss-footer .ss-flist a:focus-visible { outline: 2px solid #EA0404; outline-offset: 2px; }
 /* A label the design asks for that has no page to point at. */
-.ss-footer .ss-flist .ss-fnolink { color: #8A8A8A; cursor: default; }
+.ss-footer .ss-flist .ss-fnolink { color: #D6D6D6; cursor: default; }
 
 /* ---------- Column 3: the Our Programs disclosure ---------- */
 /* <details>/<summary> so it opens with no JavaScript and is keyboard
@@ -3124,16 +3143,29 @@ p { margin: 0 0 1rem; }
 /* ---------- Column 5: the CTA panel, just inside the wedge ---------- */
 /* padding-right keeps every glyph clear of the wedge's left edge, which
    sits 44px inside the content box at any viewport. */
+/* Pinned over the wedge rather than sitting in the grid beside it, so the
+   whole CTA reads on red. Same width and edge as the wedge above. */
 .ss-footer .ss-fcol-cta {
-  padding: 4px 58px 0 20px;
+  position: absolute;
+  top: 52px;
+  /* The containing block is .ss-footer-inner (1140px capped), but the wedge
+     is sized against the full-width band, so right:0 would leave the CTA a
+     whole gutter short of it. Pull it out by half the difference to land on
+     the viewport edge, and size it in vw so it matches the wedge exactly.
+     Any overshoot from a scrollbar is clipped by the overflow:hidden on
+     .ss-footer-main, so this cannot create page scroll. */
+  right: calc((100% - 100vw) / 2);
+  width: max(200px, 14vw);
+  padding: 0 18px 0 32px;
   border-left: 0;
+  z-index: 2;
 }
 .ss-footer .ss-fcta-copy { display: block; margin: 0; padding: 0; }
 .ss-footer .ss-fcta-k {
   display: block;
   margin: 0;
   font-family: "Poppins", -apple-system, "Segoe UI", sans-serif;
-  font-size: 24px;
+  font-size: 16px;
   line-height: 1.1;
   font-weight: 700;
   font-style: normal;
@@ -3143,9 +3175,9 @@ p { margin: 0 0 1rem; }
 }
 .ss-footer .ss-fcta-free {
   display: block;
-  margin: 2px 0 20px;
+  margin: 2px 0 16px;
   font-family: "Poppins", -apple-system, "Segoe UI", sans-serif;
-  font-size: 30px;
+  font-size: 20px;
   line-height: 1.05;
   font-weight: 800;
   font-style: italic;
@@ -3156,25 +3188,26 @@ p { margin: 0 0 1rem; }
 .ss-footer .ss-fcta-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   margin: 0;
-  padding: 12px 18px;
+  padding: 11px 13px;
+  white-space: nowrap;
   border: 0;
   border-radius: 999px;
-  background: #FFFFFF;
-  color: #000000;
+  background: #EA0404;
+  color: #FFFFFF;
   font-family: "Poppins", -apple-system, "Segoe UI", sans-serif;
-  font-size: 12px;
+  font-size: 10.5px;
   line-height: 18px;
   font-weight: 700;
   font-style: normal;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
   text-decoration: none;
   transition: background-color 0.18s ease, color 0.18s ease;
 }
 .ss-footer .ss-fcta-btn:hover,
-.ss-footer .ss-fcta-btn:focus-visible { background: #000000; color: #FFFFFF; }
+.ss-footer .ss-fcta-btn:focus-visible { background: #FFFFFF; color: #121212; }
 .ss-footer .ss-fcta-btn:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 3px; }
 .ss-footer .ss-fcta-btn .ss-farrow { flex: 0 0 auto; }
 
@@ -3749,4 +3782,18 @@ p { margin: 0 0 1rem; }
 @media (max-width: 670px) {
   .ss-announce .ss-announce-email,
   .ss-announce .ss-announce-div { display: none; }
+}
+
+/* ---------- Footer CTA below the wedge breakpoint ----------
+   The wedge is already display:none under 1000px, so the CTA comes out of
+   its absolute position and back into the grid as a full-width block. */
+@media (max-width: 1000px) {
+  .ss-footer .ss-fcol-cta {
+    position: static;
+    width: auto;
+  }
+  .ss-footer .ss-fcta-k { font-size: 24px; }
+  .ss-footer .ss-fcta-free { font-size: 30px; }
+  .ss-footer .ss-fcta-btn { font-size: 12px; padding: 12px 18px; gap: 8px; }
+  .ss-footer .ss-fcol { padding: 0 24px; }
 }

@@ -3336,8 +3336,9 @@ p { margin: 0 0 1rem; }
 
   .ss-footer .ss-fcol-cta {
     padding: 26px 20px;
-    text-align: center;
-    justify-content: center;
+    text-align: left;
+    align-items: flex-start;
+    justify-content: flex-start;
     flex-direction: column;
   }
   .ss-footer .ss-fcta-free { font-size: 42px; }
@@ -3809,14 +3810,6 @@ p { margin: 0 0 1rem; }
 
 /* ---------- Footer CTA: stays left aligned once stacked ---------- */
 @media (max-width: 1000px) {
-  .ss-footer .ss-fcol-cta { text-align: left; }
-}
-@media (max-width: 640px) {
-  .ss-footer .ss-fcol-cta {
-    text-align: left;
-    align-items: flex-start;
-    justify-content: flex-start;
-    flex-direction: column;
-  }
+  .ss-footer .ss-fcol-cta { text-align: left; align-items: flex-start; }
   .ss-footer .ss-fcta-btn { margin-left: 0; align-self: flex-start; }
 }

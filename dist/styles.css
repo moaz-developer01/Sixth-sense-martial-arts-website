@@ -2934,8 +2934,18 @@ p { margin: 0 0 1rem; }
 .ss-footer .ss-flogo img {
   display: block;
   width: auto;
-  height: 54px;
+  height: var(--ss-flogo-h);
   max-width: 100%;
+  /* images/logo-header.png carries 23px of transparent padding down its left
+     edge, out of 768 natural pixels (3.0%), so the artwork starts inside its
+     own box. Every CSS box here is already flush at the column edge; this
+     pulls the picture left by exactly that transparency so the VISIBLE logo
+     lines up with the paragraph and the icon row.
+     23 / 219 natural height = 0.105, so the offset scales with the height
+     rather than being a magic pixel value.
+     Footer only: the header logo uses .ss-logo img and is untouched. */
+  --ss-flogo-h: 54px;
+  margin-left: calc(var(--ss-flogo-h) * -0.105);
 }
 .ss-footer .ss-ftag {
   margin: 0 0 24px;

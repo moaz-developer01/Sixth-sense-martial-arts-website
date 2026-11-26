@@ -137,7 +137,91 @@ The two confirmed social URLs should be populated there as a separate pass.
 
 ---
 
-### ⚠⚠ 0₁a. The PRIVACY POLICY says the company does not knowingly collect data from under-13s, while the business enrols children from age 4 — LEGAL (privacy), CONTENT (accuracy) — **High**
+### ⚠⚠ 0₁a. The TERMS AND CONDITIONS cover the WEBSITE ONLY. There is no injury waiver, no assumption of risk, and nothing about minors — LEGAL — **High**
+
+**Scanned the full text of `/terms-and-conditions/`, 896 words, for the
+words a physical-training business would be expected to use. These appear
+ZERO times:**
+
+> waiver · assumption of risk · injury · injuries · physical · minor ·
+> parent · guardian · refund · cancel · billing · membership · payment ·
+> price
+
+**Every protective clause in the document is scoped to using the website,
+not to training.** The Limitation of Liability reads, in full:
+
+> "To the maximum extent permitted6 by applicable law, Sixth Sense Martial
+> Arts, LLC, shall not be liable for any damages of any kind arising from
+> **the use of the Website**, including, but not limited to direct,
+> indirect, incidental,7 punitive, and consequential damages."
+
+The Disclaimer of Warranties is likewise about "the operation of the Website
+or the information, content,3 or materials included on the Website", and the
+Indemnification covers "your use10 of the Website or your violation of these
+Terms".
+
+#### Why this matters here specifically
+
+**The site publishes physical technique instruction across at least ten
+pages with no disclaimer on any of them**, covering kidney strikes, neck
+bridges, joint locks, sweeps, finger taping and weapons. Those pages have
+been logged individually, each time with the note that there is no
+site-wide disclaimer to fall back on. **These Terms are that backstop, and
+they do not reach training at all.** A reader injured attempting something
+described on a technique page is not addressed anywhere on this site.
+
+**There is no reference to a separate waiver signed in person.** If one
+exists at the gym, the Terms never mention it, so a visitor reading the
+website has no indication that any waiver applies.
+
+#### Nothing about minors, at a gym that enrols four year olds
+
+The words minor, parent and guardian do not appear. There is no parental
+consent clause, no guardian signature requirement, and no age restriction on
+using the website or booking a trial. **The business advertises Kids BJJ for
+ages 4 to 12 and Little Champions for ages 4 to 7**, and the contact form
+invites a parent to give a child's age.
+
+This sits alongside the privacy policy's contradictory children's clause,
+logged immediately below as 0₁b. Between the two documents, the only thing
+the site says about children is a privacy clause stating it does not
+knowingly collect their data.
+
+#### Nothing about money either
+
+Twelve pages promise pricing and publish none, and these Terms were the last
+place commercial terms might have lived. They contain no membership terms, no
+cancellation policy, no refund policy and no billing rules. The only
+commercial sentence is:
+
+> "Sixth Sense Martial Arts offers a free first trial class for both
+> Brazilian Jiu Jitsu and Muay Thai. Users may submit an inquiry through the
+> Website to schedule a trial class. Submission of an inquiry does not create
+> any obligation to enroll in paid classes."
+
+**Recommend all three gaps go to the client's lawyer together: an injury
+waiver and assumption of risk covering training, a minors and guardian
+consent clause, and written membership and cancellation terms.**
+
+#### Other findings, reproduced verbatim and NOT corrected
+
+| What | Detail |
+| --- | --- |
+| Effective date | **There is none.** No effective, last-updated or revised date anywhere. The only use of "effective" is "Any changes will be effective immediately upon posting to the Website" |
+| Governing law | "the laws of11 the State of Texas, without regard to its conflict of law provisions", with "exclusive jurisdiction of the state and federal courts located in12 Texas" |
+| Entity name | "Sixth Sense Martial Arts, LLC". **The privacy policy calls the same company "6th Sense Martial Arts, LLC"** — the two legal documents name different entities |
+| Address | "817 S MacArthur Blvd #100, Coppell, TX 75019" in section 2 and "817 S MacArthur Blvd #100 / Coppell, Texas 75019" in section 14. **Matches the rest of the site, including the suite number** — unlike the privacy policy, which omits #100 |
+| Stray footnote digits | **18 of them, embedded mid-sentence**, apparently pasted from a word processor: "do not use the Website.**1**", "anyone else's **2** use", "content,**3**", "applicable law,**4**", "particular**5** purpose", "permitted**6**", "incidental,**7**", "hold harmless**8**", "attorneys'**9**", "your use**10**", "laws of**11**", "located in**12**", "relating**13**", "by reference.**14**", "carefully**15**", "revisions.**16**", "changes**17**", "questions**18**". All reproduced as published |
+| Privacy Policy reference | Incorporated "into these Terms by reference" in 12.1 and named again in 15, but **never hyperlinked** on the live page. No link was invented |
+| Lists | Sections 4.3 and 5 use literal asterisks and `<br>` rather than list markup. Reproduced as written |
+| Third-party services named | "Facebook, Instagram, TikTok, YouTube, or a member portal". **TikTok and YouTube icons were removed from the footer** because no account URL exists for either; the Terms still name them |
+| A2P 10DLC | Section 12.2 puts the burden of obtaining messaging consent on the user: "You acknowledge that you are responsible for obtaining any necessary consents from individuals to whom messages are sent" — unusual wording for a consumer-facing site |
+| Placeholder text | None. No `[Company Name]`, no lorem ipsum |
+| Title mismatch | The document is titled "Terms & Conditions" and lives at /terms-and-conditions/, while the footer label says "Terms of Service". The link now points at the right page; the client should decide which name to standardise on |
+
+---
+
+### ⚠⚠ 0₁b. The PRIVACY POLICY says the company does not knowingly collect data from under-13s, while the business enrols children from age 4 — LEGAL (privacy), CONTENT (accuracy) — **High**
 
 **The policy's only provision about children is a flat COPPA-style denial:**
 
@@ -195,7 +279,7 @@ of the above was fixed.** Each is reported for their lawyer, not corrected.
 
 ---
 
-### ⚠⚠ 0₁b. 90 pages publish OPENING HOURS in their structured data that no page states and no source confirms — CONTENT (accuracy), SEO — **Medium**
+### ⚠⚠ 0₁c. 90 pages publish OPENING HOURS in their structured data that no page states and no source confirms — CONTENT (accuracy), SEO — **Medium**
 
 **90 pages carry an `openingHoursSpecification` in their
 SportsActivityLocation JSON-LD claiming Monday to Friday 09:00&ndash;20:00 and

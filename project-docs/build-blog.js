@@ -32,7 +32,8 @@ const STATIC_PAGES = [
   { loc: "/kids-bjj-classes/", priority: "0.8", changefreq: "monthly" },
   { loc: "/teen-bjj-classes/", priority: "0.8", changefreq: "monthly" },
   { loc: "/teen-muay-thai-classes/", priority: "0.8", changefreq: "monthly" },
-  { loc: "/privacy-policy/", priority: "0.3", changefreq: "yearly" }
+  { loc: "/privacy-policy/", priority: "0.3", changefreq: "yearly" },
+  { loc: "/terms-and-conditions/", priority: "0.3", changefreq: "yearly" }
 ];
 
 const escapeHtml = s =>

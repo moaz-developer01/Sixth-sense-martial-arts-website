@@ -9,8 +9,17 @@
   --light-bg: #F2F2F2;
   --body-text: #000000;
 
+  /* The condensed display face. Deliberate, matches the Sixth Sense wordmark,
+     and is held back from the Poppins standardisation on purpose. Used by the
+     h1/h2/h3 rule below, .testimonial-mark, and the footer's TRY A CLASS FOR
+     FREE! block. Bebas Neue ships ONE weight (400); any font-weight above
+     that on these selectors is synthesised by the browser, not real. */
   --font-display: "Bebas Neue", Arial, sans-serif;
-  --font-body: "Montserrat", Arial, sans-serif;
+  /* Single source of truth for body typography across the whole site. Every
+     paragraph, list, link, nav item, button, form field, table cell, caption
+     and footer column resolves to this, by inheritance from body or by
+     referencing the variable -- not by repeating the stack per element. */
+  --font-body: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --radius-card: 16px;
   --radius-pill: 999px;
@@ -35,7 +44,10 @@ img { max-width: 100%; height: auto; display: block; }
 ul { margin: 0; padding: 0; list-style: none; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; cursor: pointer; }
-input, select, button { font-family: inherit; }
+/* Form controls do NOT inherit the page font by default in any browser, so
+   they are set explicitly rather than left to inherit. textarea was missing
+   from this list and was rendering in the UA's monospace-ish default. */
+input, select, textarea, button, optgroup { font-family: var(--font-body); }
 
 h1, h2, h3 {
   font-family: var(--font-display);
@@ -91,7 +103,6 @@ p { margin: 0 0 1rem; }
   border: none;
   border-radius: 8px;
   padding: 0.9rem 1.75rem;
-  font-family: var(--font-body);
   font-weight: 700;
   font-size: 0.95rem;
   text-transform: uppercase;
@@ -522,6 +533,9 @@ p { margin: 0 0 1rem; }
 }
 .openmat-section .section-intro:last-of-type { margin-bottom: 2rem; }
 .openmat-subtitle {
+  /* This is an <h3>, so it needs the body face stated explicitly to beat the
+     h1,h2,h3 display rule above. Not redundant with the root: remove it and
+     "What do you get?" reverts to the condensed Bebas face. */
   font-family: var(--font-body);
   font-weight: 600;
   font-size: 1.05rem;
@@ -778,7 +792,6 @@ p { margin: 0 0 1rem; }
     text-align: left;
   }
   .header-contact-tagline {
-    font-family: var(--font-body);
     font-size: 0.8rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -899,7 +912,6 @@ p { margin: 0 0 1rem; }
 .site-footer .footer-choose h2,
 .site-footer .footer-contact h2,
 .site-footer .footer-col-right h3 {
-  font-family: "Poppins", sans-serif;
   font-weight: 600;
   text-transform: uppercase;
   font-size: 19px;
@@ -912,7 +924,6 @@ p { margin: 0 0 1rem; }
 .site-footer .footer-choose h2 { margin-bottom: 16px; }
 .site-footer .footer-contact h2 { margin-bottom: 22px; }
 .site-footer .footer-choose p {
-  font-family: "Poppins", sans-serif;
   font-size: 14px;
   line-height: 21px;
   font-weight: 400;
@@ -932,7 +943,6 @@ p { margin: 0 0 1rem; }
   list-style: none;
 }
 .site-footer .footer-contact-list li {
-  font-family: "Poppins", sans-serif;
   font-size: 14px;
   line-height: 21px;
   font-weight: 400;
@@ -940,12 +950,10 @@ p { margin: 0 0 1rem; }
 }
 .site-footer .footer-contact-list li:last-child { margin-bottom: 0; }
 .site-footer .footer-label {
-  font-family: "Poppins", sans-serif;
   color: #FFFFFF;
   font-weight: 400;
 }
 .site-footer .footer-contact-list a {
-  font-family: "Poppins", sans-serif;
   font-size: 14px;
   line-height: 21px;
   font-weight: 600;
@@ -953,7 +961,6 @@ p { margin: 0 0 1rem; }
   text-decoration: underline;
 }
 .site-footer .footer-address {
-  font-family: "Poppins", sans-serif;
   font-size: 14px;
   line-height: 21px;
   font-weight: 600;
@@ -961,7 +968,6 @@ p { margin: 0 0 1rem; }
 }
 
 .site-footer .footer-col-right p {
-  font-family: "Poppins", sans-serif;
   font-size: 14px;
   line-height: 21px;
   font-weight: 400;
@@ -985,7 +991,6 @@ p { margin: 0 0 1rem; }
   justify-content: space-between;
 }
 .site-footer .footer-copyright {
-  font-family: "Poppins", sans-serif;
   font-weight: 400;
   font-size: 12px;
   color: #FFFFFF;
@@ -997,7 +1002,6 @@ p { margin: 0 0 1rem; }
   margin: 0;
 }
 .site-footer .footer-legal-links a {
-  font-family: "Poppins", sans-serif;
   font-weight: 400;
   font-size: 12px;
   color: #398BFF;
@@ -1042,7 +1046,7 @@ p { margin: 0 0 1rem; }
   background: var(--black);
   color: var(--bone);
   overflow-x: hidden;
-  font-family: "Poppins", -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font-body);
   font-weight: 400;
   font-size: 16px;
   line-height: 1.65;
@@ -1050,7 +1054,7 @@ p { margin: 0 0 1rem; }
 .redesign-page h1,
 .redesign-page h2,
 .redesign-page h3 {
-  font-family: "Poppins", -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font-body);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: -0.01em;
@@ -1109,7 +1113,6 @@ p { margin: 0 0 1rem; }
 }
 .redesign-page .site-nav a,
 .redesign-page .dropdown-toggle {
-  font-family: "Poppins", sans-serif;
   font-weight: 600;
   font-size: 17px;
   color: #FFFFFF;
@@ -1146,7 +1149,6 @@ p { margin: 0 0 1rem; }
 .redesign-page .dropdown:hover .dropdown-menu,
 .redesign-page .dropdown:focus-within .dropdown-menu { display: flex; }
 .redesign-page .dropdown-menu a {
-  font-family: "Poppins", sans-serif;
   font-weight: 500;
   font-size: 15px;
   color: #FFFFFF;
@@ -1163,7 +1165,6 @@ p { margin: 0 0 1rem; }
   background: transparent;
   color: #FFFFFF;
   padding: 13px 30px;
-  font-family: "Poppins", sans-serif;
   font-weight: 600;
   font-size: 16px;
   text-decoration: underline;
@@ -1569,7 +1570,6 @@ p { margin: 0 0 1rem; }
 .redesign-page .site-footer,
 .redesign-page .site-footer .footer-choose h2,
 .redesign-page .site-footer .footer-contact h2,
-.redesign-page .site-footer .footer-col-right h3 { font-family: "Poppins", -apple-system, "Segoe UI", sans-serif; }
 .redesign-page .site-footer .footer-main { background-color: var(--deep); }
 .redesign-page .site-footer .footer-bottom { background: var(--deep); }
 .redesign-page .site-footer .footer-contact-list a,
@@ -1586,8 +1586,7 @@ p { margin: 0 0 1rem; }
 .blogs-page {
   background: #ffffff;
   color: #333333;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-               "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.5;
 }
@@ -1668,7 +1667,6 @@ p { margin: 0 0 1rem; }
 }
 .blogs-page .bl-tagline {
   margin: 0;
-  font-family: "Oswald", sans-serif;
   font-size: 15px;
   font-weight: 700;
   line-height: 1.2;
@@ -1688,7 +1686,6 @@ p { margin: 0 0 1rem; }
   display: flex;
   align-items: center;
   gap: 10px;
-  font-family: "Montserrat", sans-serif;
   font-weight: 500;
   font-size: 16px;
   line-height: 1.2;
@@ -1812,7 +1809,7 @@ p { margin: 0 0 1rem; }
 .blogs-page .bl-card-body { padding: 18px 2px 0; }
 .blogs-page .bl-card-title {
   margin: 0 0 10px;
-  font-family: "Poppins", sans-serif;
+  font-family: var(--font-body);
   font-size: 20px;
   font-weight: 600;
   line-height: 1.3;
@@ -1835,7 +1832,6 @@ p { margin: 0 0 1rem; }
   margin: 0;
   padding: 80px 0;
   text-align: center;
-  font-family: "Montserrat", sans-serif;
   font-weight: 400;
   font-size: 18px;
   color: #666666;
@@ -1879,7 +1875,7 @@ p { margin: 0 0 1rem; }
 
   background: var(--paper);
   color: var(--ink);
-  font-family: "Poppins", -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font-body);
 }
 
 /* ---------- Reading progress ---------- */
@@ -2403,7 +2399,6 @@ p { margin: 0 0 1rem; }
   border: 1px solid #E4E0DA;
   background: transparent;
   color: #1A1A1A;
-  font-family: "Poppins", sans-serif;
   font-weight: 500;
   font-size: 15px;
   text-decoration: none;
@@ -2433,7 +2428,7 @@ p { margin: 0 0 1rem; }
   position: sticky;
   top: 0;
   z-index: 100;
-  font-family: "Poppins", -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font-body);
 }
 
 /* ---------- Bar 1: announcement strip ---------- */
@@ -2862,7 +2857,7 @@ p { margin: 0 0 1rem; }
 
 /* Doubled class so the root itself clears a page's `.wrapper footer`. */
 .ss-footer.ss-footer {
-  font-family: "Poppins", -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font-body);
   font-size: 14px;
   font-weight: 400;
   font-style: normal;
@@ -3034,7 +3029,7 @@ p { margin: 0 0 1rem; }
   position: relative;
   margin: 0 0 20px;
   padding: 0 0 10px;
-  font-family: "Poppins", -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font-body);
   font-size: 15px;
   font-weight: 700;
   line-height: 1.2;
@@ -3094,7 +3089,6 @@ p { margin: 0 0 1rem; }
   background: none;
   cursor: pointer;
   list-style: none;
-  font-family: "Poppins", -apple-system, "Segoe UI", sans-serif;
   font-size: 14px;
   line-height: 21px;
   font-weight: 400;
@@ -3253,7 +3247,6 @@ p { margin: 0 0 1rem; }
   border-radius: 999px;
   background: #EA0404;
   color: #FFFFFF;
-  font-family: "Poppins", -apple-system, "Segoe UI", sans-serif;
   font-size: 11px;
   line-height: 18px;
   font-weight: 700;

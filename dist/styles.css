@@ -3156,7 +3156,25 @@ p { margin: 0 0 1rem; }
    whole CTA reads on red. Same width and edge as the wedge above. */
 .ss-footer .ss-fcol-cta {
   position: absolute;
-  top: 46px;
+  /* Vertically centred, not pinned 46px from the top, so the heading and the
+     button together sit on the midpoint of the four columns beside them
+     instead of looking top-weighted against the wedge.
+
+     The column is absolutely positioned (it has to be: the wedge is sized
+     against the full-width band while the grid is a centred 1320px
+     container), so it is NOT a grid item and align-items on the row would
+     not reach it. With `top`/`bottom` left auto, align-self still applies:
+     the containing block, .ss-footer-inner's padding box, is the alignment
+     container. The four content columns keep align-items: start from the
+     row and are untouched. */
+  top: auto;
+  bottom: auto;
+  align-self: center;
+  /* The row's padding is asymmetric (52px top, 46px bottom), so centring in
+     the padding box would land 3px above where the columns' own content is
+     centred. Alignment centres the MARGIN box, so 6px of top margin pushes
+     it down the 3px that closes the difference exactly. */
+  margin-top: 6px;
   /* The containing block is .ss-footer-inner (1140px capped), but the wedge
      is sized against the full-width band, so right:0 would leave the CTA a
      whole gutter short of it. Pull it out by half the difference to land on
@@ -3221,8 +3239,15 @@ p { margin: 0 0 1rem; }
   text-decoration: none;
   transition: background-color 0.18s ease, color 0.18s ease;
 }
+/* Red with white text in EVERY state. The resting state was always #EA0404;
+   what was reported as a "pale pink pill with dark text" is this rule, which
+   used to invert the button to a white fill with #121212 text on hover and
+   on keyboard focus. Against the dark red wedge a white chip reads as pale
+   pink, and the inversion was the only thing in the footer that could
+   produce dark text on a light pill. Hover now darkens the red instead:
+   #B80303 keeps white text at 6.9:1 and keeps an affordance. */
 .ss-footer .ss-fcta-btn:hover,
-.ss-footer .ss-fcta-btn:focus-visible { background: #FFFFFF; color: #121212; }
+.ss-footer .ss-fcta-btn:focus-visible { background: #B80303; color: #FFFFFF; }
 .ss-footer .ss-fcta-btn:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 3px; }
 .ss-footer .ss-fcta-btn .ss-farrow { flex: 0 0 auto; }
 
@@ -3810,6 +3835,10 @@ p { margin: 0 0 1rem; }
   .ss-footer .ss-fcol-cta {
     position: static;
     width: auto;
+    /* Back in the grid, the 6px that corrected the desktop centring would
+       only make the 40px gap above it uneven against the 40px below. */
+    margin-top: 0;
+    align-self: stretch;
   }
   .ss-footer .ss-fcta-k { font-size: 44px; }
   .ss-footer .ss-fcta-free { font-size: 48px; }

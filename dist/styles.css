@@ -3041,8 +3041,7 @@ p { margin: 0 0 1rem; }
   padding: 0;
 }
 .ss-footer .ss-flist li:last-child { margin-bottom: 0; }
-.ss-footer .ss-flist a,
-.ss-footer .ss-flist .ss-fnolink {
+.ss-footer .ss-flist a {
   display: inline;
   font-size: 14px;
   line-height: 21px;
@@ -3055,8 +3054,6 @@ p { margin: 0 0 1rem; }
 .ss-footer .ss-flist a:hover,
 .ss-footer .ss-flist a:focus-visible { color: #EA0404; text-decoration: underline; }
 .ss-footer .ss-flist a:focus-visible { outline: 2px solid #EA0404; outline-offset: 2px; }
-/* A label the design asks for that has no page to point at. */
-.ss-footer .ss-flist .ss-fnolink { color: #D6D6D6; cursor: default; }
 
 /* ---------- Column 3: the Our Programs disclosure ---------- */
 /* <details>/<summary> so it opens with no JavaScript and is keyboard

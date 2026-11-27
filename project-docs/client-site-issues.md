@@ -23,7 +23,22 @@ a competing gym.
 
 ## Most urgent — act on this before anything else
 
-### ⚠⚠ 0₁. The new footer design advertises a KIDS MUAY THAI programme that does not exist — on EVERY page of the site — CONTENT (accuracy), LEGAL (service claim) — **High**
+### ✅ 0₁. RESOLVED 2026-11-27 — the footer no longer advertises a KIDS MUAY THAI programme — CONTENT (accuracy), LEGAL (service claim) — was **High**
+
+> **RESOLVED on 27 November 2026.** "Kids Muay Thai" and "All Programs" were
+> removed from the footer PROGRAMS column on all 168 pages, and the two Teen
+> programmes were added in their place. The column now lists the five real
+> programmes, all five linked, ordered by age: Kids BJJ, Teen BJJ, Teen Muay
+> Thai, Adult BJJ, Adult Muay Thai. The header dropdown was reordered to the
+> same sequence. The phrase "kids muay thai" now appears **nowhere** in
+> `dist/`, in any casing.
+>
+> **Still open, and deliberately untouched:** the three blog posts that
+> advertise a kids Muay Thai or kids MMA class in their body copy. Those are
+> replicated client content and the client still has to decide whether to
+> correct them. See the separate entries further down this file.
+>
+> The original finding is kept below for the record.
 
 **The footer design supplied on 2026-11-21 lists "Kids Muay Thai" as a
 programme link in its PROGRAMS column. There is no Kids Muay Thai programme.**
@@ -51,7 +66,8 @@ page, because there is nothing to point at. The verifier asserts this:
 page for it, or (b) have the label removed from the design.** Rendering a
 dead grey label on every page is a holding position, not a fix.
 
-**Also note the design omits the two Teen programmes entirely.** The PROGRAMS
+**Also note the design omits the two Teen programmes entirely.** (Both were
+added to the footer column on 27 November 2026.) The PROGRAMS
 column lists Kids BJJ, Kids Muay Thai (non-existent), Adult BJJ and Adult Muay
 Thai. **Teen BJJ and Teen Muay Thai — both real, both with live pages — do not
 appear.** So the one column on the site that names the programme range
@@ -94,7 +110,7 @@ correct then the live site, all 165 footers and 271 body mentions are wrong
 and need a site-wide correction — a much larger job than the footer, and one
 worth doing deliberately. One command flips the footer either way.
 
-#### "All Programs" has no page to point at
+#### "All Programs" has no page to point at — RESOLVED 2026-11-27, the item was removed
 
 The design's PROGRAMS column ends with an "All Programs" link. **There is no
 programmes index page in `dist/`** — no `programs.html`, no

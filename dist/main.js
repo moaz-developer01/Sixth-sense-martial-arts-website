@@ -152,7 +152,7 @@
     });
 
     /* Following a link closes the panel. This matters most for a same-page
-       anchor such as the Book Intro CTA on contact.html: the open panel is
+       anchor such as the Book Now CTA on contact.html: the open panel is
        in normal flow, so it makes the sticky header 533px tall on a phone
        and pushes the page down with it. Jumping to #enquiry-form while it is
        open parks the form underneath the menu, and closing the menu

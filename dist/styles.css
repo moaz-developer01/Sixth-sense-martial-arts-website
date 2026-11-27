@@ -2710,7 +2710,7 @@ p { margin: 0 0 1rem; }
    desktop CTA) is display: none.
 
    This declaration USED TO SIT AFTER that media query, at equal specificity
-   (0,2,0), so source order made it win at every width: the mobile Book Intro
+   (0,2,0), so source order made it win at every width: the mobile Book Now
    button was unreachable on every viewport of 900px and under, on all 168
    pages, despite the media query's own comment saying it "stays reachable".
    Found on 2026-11-27 while click-testing the CTA targets. Same shape as the
@@ -3821,7 +3821,7 @@ p { margin: 0 0 1rem; }
   .ss-nav { justify-content: flex-start; padding-left: 60px; }
 }
 /* 901-999px: the bar is already full here, and the wider 40px gaps push
-   "Contact" under the BOOK INTRO button. Fall back to the tighter spacing
+   "Contact" under the BOOK NOW button. Fall back to the tighter spacing
    so nothing collides, keeping as much of the logo channel as fits. */
 @media (max-width: 999px) and (min-width: 901px) {
   .ss-bar-inner { gap: 24px; }

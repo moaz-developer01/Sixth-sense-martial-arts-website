@@ -2705,6 +2705,19 @@ p { margin: 0 0 1rem; }
 .ss-cta:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 3px; }
 .ss-arrow { flex: 0 0 auto; }
 
+/* The duplicate CTA that lives inside the nav panel is hidden by default and
+   revealed by the <=900px block below, where .ss-actions (and with it the
+   desktop CTA) is display: none.
+
+   This declaration USED TO SIT AFTER that media query, at equal specificity
+   (0,2,0), so source order made it win at every width: the mobile Book Intro
+   button was unreachable on every viewport of 900px and under, on all 168
+   pages, despite the media query's own comment saying it "stays reachable".
+   Found on 2026-11-27 while click-testing the CTA targets. Same shape as the
+   specificity traps logged in build-notes: keep this one BEFORE the override,
+   not after. */
+.ss-nav .ss-cta-mobile { display: none; }
+
 /* ---------- Hamburger, hidden on desktop ---------- */
 .ss-burger {
   display: none;
@@ -2790,7 +2803,6 @@ p { margin: 0 0 1rem; }
     margin-top: 14px;
   }
 }
-.ss-nav .ss-cta-mobile { display: none; }
 
 /* ---------- Below 600px: drop the email, keep the phone ---------- */
 @media (max-width: 600px) {
@@ -3892,3 +3904,19 @@ p { margin: 0 0 1rem; }
 @media (max-width: 640px) {
   .policy-page .ap-doc { padding: 24px 16px 64px; }
 }
+
+/* ---------- Anchor offset for the contact page enquiry form ----------
+   The header is position: sticky, so a jump to #enquiry-form would park the
+   section heading underneath it. scroll-margin-top keeps the heading clear.
+
+   Measured header heights, not guessed: 123px above 900px (33px
+   announcement strip + 90px bar), 107px from 321 to 900 (33 + 74), and
+   117px at 320 and below, where the announcement strip wraps to 43px.
+   Plus 20px of breathing room at each. The variable is declared here
+   rather than inline so the three breakpoints stay together and match the
+   header's own. */
+:root { --ss-header-h: 123px; }
+@media (max-width: 900px) { :root { --ss-header-h: 107px; } }
+@media (max-width: 320px) { :root { --ss-header-h: 117px; } }
+
+#enquiry-form { scroll-margin-top: calc(var(--ss-header-h) + 20px); }

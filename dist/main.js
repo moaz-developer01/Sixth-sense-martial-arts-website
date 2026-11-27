@@ -135,11 +135,34 @@
   var drop = document.querySelector(".ss-drop");
   var dropToggle = document.querySelector(".ss-drop-toggle");
 
+  function closeNav() {
+    if (!nav || !nav.classList.contains("is-open")) return;
+    nav.classList.remove("is-open");
+    if (burger) {
+      burger.setAttribute("aria-expanded", "false");
+      burger.setAttribute("aria-label", "Open menu");
+    }
+  }
+
   if (burger && nav) {
     burger.addEventListener("click", function () {
       var open = nav.classList.toggle("is-open");
       burger.setAttribute("aria-expanded", String(open));
       burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    });
+
+    /* Following a link closes the panel. This matters most for a same-page
+       anchor such as the Book Intro CTA on contact.html: the open panel is
+       in normal flow, so it makes the sticky header 533px tall on a phone
+       and pushes the page down with it. Jumping to #enquiry-form while it is
+       open parks the form underneath the menu, and closing the menu
+       afterwards then shifts the page up by the panel's height, leaving the
+       form off screen entirely. Closing here runs before the browser
+       computes the jump, so the header is back to its normal height and the
+       target's scroll-margin-top lands correctly. */
+    nav.addEventListener("click", function (e) {
+      var a = e.target.closest ? e.target.closest("a[href]") : null;
+      if (a && nav.contains(a)) closeNav();
     });
   }
 

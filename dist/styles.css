@@ -1374,6 +1374,18 @@ p { margin: 0 0 1rem; }
   border: 1px solid var(--edge);
   filter: saturate(0.75) contrast(1.05);
 }
+/* One frame in this set is landscape (bjj-health.webp, 1024x766) where every
+   other .split photo is portrait. Forcing it into the 4/5 box above makes
+   `cover` throw away 189px off EACH side at 1440px -- 37% of the width -- and
+   the two men sit at opposite edges of the frame, so the crop slices through
+   both of their heads. No object-position can rescue it: there is zero
+   vertical overflow to shift, and no single horizontal position keeps two
+   subjects that are 600px apart. Dropping the forced ratio lets the photo
+   size itself from its own 4:3, so nothing is cropped at all. .split is
+   align-items: center, so the shorter image sits centred against its text
+   column and the layout is unaffected. */
+.redesign-page .split img.uncropped { aspect-ratio: auto; }
+
 .redesign-page .split h2 { margin-bottom: 24px; }
 .redesign-page .split.rev .txt { order: 0; }
 

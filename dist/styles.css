@@ -2924,21 +2924,11 @@ p { margin: 0 0 1rem; }
   /* Two-tone, matching the header wedges. 96deg is perpendicular to this
      clip edge (26px of run over the band's height), so the darker slices sit
      parallel to the diagonal. Darkens leftward, into the black. */
-  /* Reversed on 2026-11-28: bright #EA0404 now fills the right 76% of the
-     wedge, so the CTA heading and button sit ON the bright red, and the
-     #1A0000 -> #8B0000 ramp is confined to the left 24%, where the wedge
-     meets the black footer. Previously these were the other way round
-     (#1A0000 to 70%), which left the whole CTA on near-black with the bright
-     stripe stranded to its right.
-
-     NOTE the cost, which the previous ordering existed to avoid: .ss-fcta-free
-     ("FOR FREE!") is #EA0404 and .ss-fcta-btn is an #EA0404 pill, so both now
-     sit on their own colour -- the words disappear and the pill loses its
-     shape. Only the white "TRY A CLASS" and the button's white label survive.
-     Fixing that means recolouring that text or the pill, which is a separate
-     decision. */
+  /* The darker band has to cover where the CTA sits, otherwise a red pill
+     and red "FOR FREE!" land on bright red and vanish. Dark meets the black
+     on the left, bright red survives as the outer edge. */
   background: linear-gradient(96deg,
-    #1A0000 0 10%, #8B0000 10% 24%, #EA0404 24% 100%);
+    #1A0000 0 70%, #8B0000 70% 84%, #EA0404 84% 100%);
   clip-path: polygon(26px 0, 100% 0, 100% 100%, 0 100%);
   z-index: 0;
   pointer-events: none;

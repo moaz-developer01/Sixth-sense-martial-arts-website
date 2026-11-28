@@ -3204,13 +3204,19 @@ p { margin: 0 0 1rem; }
      bright outer edge. The wedge's gradient puts #8B0000 between x1376 and
      x1409 at 1440px, and the button's right edge was landing at x1425 --
      16px into the #EA0404 stripe, where a red pill on bright red loses its
-     shape. 35px brings it to x1390, inside the dark band with 19px to spare.
+     shape. This margin pulls it back inside the dark band.
      One fixed value serves the whole desktop range because the wedge is
      pinned at its 200px floor below ~1429px, so the overshoot is the same
      16.7px at 1280 and 1024. Applied as a margin, not by changing `right`
      or the width, so the box keeps its size and the comment above still
-     describes where the column is anchored. */
-  margin-right: 35px;
+     describes where the column is anchored.
+
+     Reduced 35px -> 20px on 2026-11-28, moving the block 15px back to the
+     right. That leaves the button's right edge at x1405 against a bright
+     stripe starting at x1411: still clear, but only by ~6px, where 35px gave
+     21px. Do not reduce this further without re-measuring -- below about
+     17px the pill starts to touch the bright red again. */
+  margin-right: 20px;
   width: max(200px, 14vw);
   /* Tighter gutters than before, to buy width for the larger type. */
   padding: 0 12px 0 22px;

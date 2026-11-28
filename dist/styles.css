@@ -3200,6 +3200,17 @@ p { margin: 0 0 1rem; }
      Any overshoot from a scrollbar is clipped by the overflow:hidden on
      .ss-footer-main, so this cannot create page scroll. */
   right: calc((100% - 100vw) / 2);
+  /* Nudge the whole block (heading and button together) off the wedge's
+     bright outer edge. The wedge's gradient puts #8B0000 between x1376 and
+     x1409 at 1440px, and the button's right edge was landing at x1425 --
+     16px into the #EA0404 stripe, where a red pill on bright red loses its
+     shape. 35px brings it to x1390, inside the dark band with 19px to spare.
+     One fixed value serves the whole desktop range because the wedge is
+     pinned at its 200px floor below ~1429px, so the overshoot is the same
+     16.7px at 1280 and 1024. Applied as a margin, not by changing `right`
+     or the width, so the box keeps its size and the comment above still
+     describes where the column is anchored. */
+  margin-right: 35px;
   width: max(200px, 14vw);
   /* Tighter gutters than before, to buy width for the larger type. */
   padding: 0 12px 0 22px;
@@ -3853,8 +3864,12 @@ p { margin: 0 0 1rem; }
     position: static;
     width: auto;
     /* Back in the grid, the 6px that corrected the desktop centring would
-       only make the 40px gap above it uneven against the 40px below. */
+       only make the 40px gap above it uneven against the 40px below, and the
+       35px that clears the wedge would indent this full-width panel from the
+       right while the four columns above it stayed flush. The wedge is
+       display:none here, so neither correction has anything to correct. */
     margin-top: 0;
+    margin-right: 0;
     align-self: stretch;
   }
   .ss-footer .ss-fcta-k { font-size: 44px; }

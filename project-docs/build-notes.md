@@ -204,6 +204,18 @@ beneath the heading.
 This sits alongside the "no tag section on blog posts" rule above: both are
 elements that were built, shown to the client, and removed on request.
 
+## Homepage type scale (2026-12-01)
+
+H1 56/48/34px, H2 36/30px, H3 20px, body 17px, labels and buttons 16px, small
+print 14px. The last four are the `--fs-*` settings in `styles.css`. The red
+card heading (33.6px) and quote marks (40px) are display type, so they are
+exceptions. `.home-page` on the homepage body limits changes to classes other
+pages share, such as `.btn`, `.card` and the form styles.
+
+The live "Ready to feel challenged" section has small centred ticks, 24px
+semibold text and no final full stop. Do not copy those. The smaller images in
+Mission and Coaching and the centred Open Mat list do follow the live design.
+
 ## Homepage lives at dist/index.html (2026-09-13)
 
 The homepage is `dist/index.html`, the only filename every web server resolves

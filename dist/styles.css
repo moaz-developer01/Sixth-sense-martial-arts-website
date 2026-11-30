@@ -26,6 +26,12 @@
      they all share the same left edge. */
   --max-width: 1320px;
 
+  /* Homepage type scale. H1 and H2 use the h1 and h2 sizes below. */
+  --fs-h3: 20px;
+  --fs-body: 17px;
+  --fs-label: 16px;   /* semibold lists, card statements, buttons */
+  --fs-small: 14px;
+
   color-scheme: light;
 }
 
@@ -62,6 +68,20 @@ h1 { font-size: 34px; }
 h2 { font-size: 30px; }
 h3 { font-size: 22px; }
 p { margin: 0 0 1rem; }
+
+/* ---------- Homepage type ----------
+   Limited to .home-page because other pages share .btn, .card and the form
+   styles. :where() keeps the paragraph rules weak, so each section's own class
+   rules further down still win. */
+.home-page main { font-size: var(--fs-body); }
+.home-page :where(main p) { margin-bottom: 14px; }
+.home-page :where(.motivate-section, .programs-section, .disciplines-section, .mission-section, .coaching-section, .testimonials-section, .final-cta) :where(p) { color: #333333; }
+.home-page main .btn { font-size: var(--fs-label); }
+.home-page .form-group label,
+.home-page .form-consent label,
+.home-page .form-status,
+.home-page .form-links { font-size: var(--fs-small); }
+.home-page .form-consent label { line-height: 1.5; }
 
 .wrap {
   max-width: var(--max-width);
@@ -263,7 +283,7 @@ p { margin: 0 0 1rem; }
   color: var(--white);
   border-radius: var(--radius-pill);
   padding: 0.6rem 1.25rem;
-  font-size: 0.8rem;
+  font-size: var(--fs-small);
   font-weight: 400;
   margin-bottom: 1rem;
 }
@@ -371,7 +391,7 @@ p { margin: 0 0 1rem; }
 /* ---------- Motivate section ---------- */
 .motivate-section {
   background: var(--light-bg);
-  padding: 3rem 0;
+  padding: 3.5rem 0;
 }
 .motivate-inner {
   display: flex;
@@ -379,19 +399,36 @@ p { margin: 0 0 1rem; }
   gap: 2rem;
 }
 .motivate-media img { border-radius: var(--radius-card); }
+/* Evens out the lines where it has to wrap, so "motivated?" is not left alone. */
+.motivate-content h2 { text-wrap: balance; }
 .check-list { margin: 1.5rem 0; }
 .check-list li {
   display: flex;
   align-items: flex-start;
   gap: 0.75rem;
   margin-bottom: 1rem;
+  font-size: var(--fs-label);
   font-weight: 600;
 }
-.icon-check { color: var(--cta-red); flex-shrink: 0; margin-top: 2px; }
+/* Ticks line up with the first line however many lines the text takes: the
+   margin puts the bottom of the tick on that line's baseline. The SVG viewBox
+   is cropped to the tick, so it is 18px wide, and the stroke thickens it. */
+.icon-check {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-top: 0.15em;
+  color: #EA0404;
+}
+.icon-check path {
+  stroke: currentColor;
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+}
 
 /* ---------- Proof / benefits section ---------- */
 .proof-section { padding: 3.5rem 0; }
-.proof-intro { text-align: center; max-width: 60ch; margin: 0 auto 32px; }
+.proof-intro { text-align: center; max-width: 60ch; margin: 0 auto 2.5rem; }
 /* Constrained so line one ends on "way", as the live page does, rather than
    running on to "make". A max-width rather than a <br>, so it still reflows
    on narrow screens. Measured at 36px Bebas Neue: line one is 494px and
@@ -400,9 +437,9 @@ p { margin: 0 0 1rem; }
 .proof-intro h2 { max-width: 510px; margin-left: auto; margin-right: auto; }
 .proof-sub {
   margin: 28px auto 0;
-  font-size: 17px;
+  font-size: var(--fs-label);
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.6;
   color: #121212;
 }
 .subline {
@@ -459,6 +496,7 @@ p { margin: 0 0 1rem; }
   margin-bottom: 1rem;
 }
 .card p { margin: 0; font-weight: 600; font-size: 1.05rem; }
+.card-grid .card p { font-size: var(--fs-label); }
 
 /* ---------- Safety band ---------- */
 .safety-band {
@@ -479,7 +517,7 @@ p { margin: 0 0 1rem; }
 /* ---------- Programs ---------- */
 .programs-section { padding: 3.5rem 0; text-align: center; }
 .programs-section h2 { max-width: 34ch; margin-left: auto; margin-right: auto; }
-.section-intro { max-width: 62ch; margin: 0 auto 2.5rem; color: #555; }
+.section-intro { max-width: 62ch; margin: 0 auto 2.5rem; }
 .programs-columns {
   display: grid;
   grid-template-columns: 1fr;
@@ -498,13 +536,16 @@ p { margin: 0 0 1rem; }
 .program-column h3 {
   font-family: var(--font-body);
   font-weight: 700;
-  font-size: 1.3rem;
+  font-size: var(--fs-h3);
+  line-height: 1.3;
   letter-spacing: normal;
   color: var(--cta-red);
   margin-bottom: 1rem;
 }
 .program-column-note {
-  font-weight: 700;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  color: #000000;
   margin-bottom: 1rem;
 }
 .program-list li {
@@ -513,13 +554,16 @@ p { margin: 0 0 1rem; }
   flex-direction: column;
   gap: 0.15rem;
 }
-.program-list li span { color: var(--body-text); font-size: 0.9rem; }
+.program-list strong { font-size: var(--fs-label); font-weight: 600; }
+.program-list li span { color: #333333; font-size: var(--fs-small); }
 .program-list-simple li {
   flex-direction: row;
-  align-items: center;
-  gap: 0.6rem;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: var(--fs-label);
   font-weight: 600;
 }
+.program-list-simple li span { color: #000000; font-size: inherit; }
 .program-list-simple .icon-check { color: #000000; flex-shrink: 0; }
 
 /* ---------- Open mat ---------- */
@@ -541,8 +585,10 @@ p { margin: 0 0 1rem; }
      h1,h2,h3 display rule above. Not redundant with the root: remove it and
      "What do you get?" reverts to the condensed Bebas face. */
   font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 1.05rem;
+  font-weight: 700;
+  font-size: var(--fs-h3);
+  line-height: 1.3;
+  letter-spacing: normal;
   color: var(--white);
   text-decoration: underline;
   margin-top: 0;
@@ -556,8 +602,9 @@ p { margin: 0 0 1rem; }
 }
 .openmat-list li {
   display: flex;
-  align-items: center;
-  gap: 0.5rem;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: var(--fs-label);
   font-weight: 600;
 }
 .openmat-list .icon-check { color: var(--white); flex-shrink: 0; }
@@ -595,12 +642,18 @@ p { margin: 0 0 1rem; }
 .discipline-card h3 {
   font-family: var(--font-body);
   font-weight: 700;
-  font-size: 1.15rem;
+  font-size: var(--fs-h3);
+  line-height: 1.3;
+  min-height: 2.6em;   /* two lines, so the text below starts level */
   color: #000000;
   letter-spacing: normal;
   text-transform: none;
 }
-.discipline-card p { margin: 0; color: var(--body-text); }
+/* The longest heading takes three lines on phones. */
+@media (max-width: 480px) {
+  .discipline-card h3 { min-height: 3.9em; }
+}
+.discipline-card p { margin: 0; }
 
 .carousel-dots {
   display: flex;
@@ -641,13 +694,11 @@ p { margin: 0 0 1rem; }
   line-height: 1;
   margin: 0 0 0.5rem;
 }
-.testimonial-text {
-  margin: 0 0 1rem;
-  color: var(--body-text);
-}
+.testimonial-text { margin: 0 0 1rem; }
 .testimonial-author {
   font-style: normal;
-  font-weight: 700;
+  font-size: var(--fs-label);
+  font-weight: 600;
   color: #000000;
 }
 
@@ -667,6 +718,7 @@ p { margin: 0 0 1rem; }
 .mission-content h2 { max-width: 30ch; margin-left: auto; margin-right: auto; }
 .mission-lead {
   color: var(--cta-red);
+  font-size: var(--fs-label);
   font-weight: 600;
 }
 .mission-content .check-list {
@@ -695,16 +747,13 @@ p { margin: 0 0 1rem; }
   width: 100%;
 }
 .coaching-content { text-align: center; }
-.coaching-kicker {
-  color: var(--body-text);
-  font-weight: 400;
-}
+.coaching-kicker { font-weight: 400; }
 .eyebrow {
   color: var(--cta-red);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  font-size: 0.8rem;
+  font-size: var(--fs-small);
 }
 
 /* ---------- Newsletter ---------- */
@@ -722,18 +771,17 @@ p { margin: 0 0 1rem; }
 .final-cta {
   background: var(--white);
   color: var(--body-text);
-  padding: 4rem 0;
+  padding: 3.5rem 0;
   text-align: center;
 }
 .final-cta-kicker {
   max-width: 56ch;
   margin: 0 auto 1rem;
-  color: var(--body-text);
 }
 .final-cta h2 { color: #000000; max-width: 34ch; margin-left: auto; margin-right: auto; }
-.final-cta p { max-width: 56ch; margin-left: auto; margin-right: auto; color: var(--body-text); font-size: 1.15rem; }
-.final-cta-lead { font-weight: 700; text-decoration: underline; color: #000000; }
-.final-cta .btn { margin: 1.5rem 0; }
+.final-cta p { max-width: 56ch; margin-left: auto; margin-right: auto; }
+.final-cta-lead { font-size: var(--fs-label); font-weight: 600; text-decoration: underline; color: #000000; }
+.final-cta .btn { margin-top: 1.5rem; }
 
 /* ---------- Footer ---------- */
 /* ---------- Stub pages ---------- */
@@ -818,7 +866,8 @@ p { margin: 0 0 1rem; }
   .hero-content { padding-bottom: 3rem; }
 
   .motivate-inner { flex-direction: row; align-items: center; }
-  .motivate-media, .motivate-content { flex: 1 1 50%; }
+  .motivate-media { flex: 45 1 0; }
+  .motivate-content { flex: 55 1 0; }
 
   .card-grid { grid-template-columns: repeat(2, 1fr); }
   .card-red { grid-column: 1 / -1; }
@@ -842,7 +891,10 @@ p { margin: 0 0 1rem; }
   .coaching-content { text-align: left; }
 
   .mission-inner { flex-direction: row; align-items: center; }
-  .mission-image, .mission-content { flex: 1 1 50%; }
+  /* 40% on tablets, up to the 420px cap. At a fixed 420px, a 768px screen
+     left the text only 264px. */
+  .mission-image, .coaching-image { flex: 0 0 40%; min-width: 0; }
+  .mission-content, .coaching-content { flex: 1 1 0; }
   .mission-content { text-align: left; }
   .mission-content h2 { margin-left: 0; margin-right: 0; }
 

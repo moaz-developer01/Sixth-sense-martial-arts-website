@@ -2813,11 +2813,35 @@ p { margin: 0 0 1rem; }
 
 /* ---------- Below 600px: drop the email, keep the phone ---------- */
 @media (max-width: 600px) {
-  .ss-announce .ss-announce-inner { padding: 0 16px; gap: 10px; }
-  .ss-announce .ss-announce-left { font-size: 10px; letter-spacing: 0.01em; gap: 7px; }
+  /* One row, two sides. The strip used to be allowed to wrap, which at 320px
+     stacked the phone under the announcement and grew the bar from 33px to
+     42.5px. nowrap keeps it on one line; the left side carries min-width: 0
+     so it shrinks rather than pushing the document wider. */
+  .ss-announce .ss-announce-inner { padding: 0 16px; gap: 10px; flex-wrap: nowrap; }
+  /* Both sides take their type from ONE declaration. The phone is a separate
+     <a>, so it never inherited the left side's size and was rendering 12px
+     against the left's 10px (9px under 380px) -- the mismatch was structural,
+     not a stray override, so the fix is a shared rule rather than a patch on
+     the link. Anything added here must list both selectors. */
+  .ss-announce .ss-announce-left,
+  .ss-announce .ss-announce-link {
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+    color: #1A1A1A;
+  }
+  .ss-announce .ss-announce-left { gap: 6px; }
+  /* Tightens the two bullet separators without touching the glyphs. */
+  .ss-announce .ss-announce-left span { word-spacing: -0.5px; }
+  .ss-announce .ss-announce-right { flex: 0 0 auto; }
+  .ss-announce .ss-announce-link { gap: 6px; white-space: nowrap; }
+  /* Icons scale with the smaller type instead of staying at their desktop
+     px attributes, which left the 14px phone icon taller than its own label. */
+  .ss-announce .ss-tri { width: 7px; height: 9px; }
+  .ss-announce .ss-ico { width: 11px; height: 11px; }
   .ss-announce .ss-announce-email { display: none; }
   .ss-announce .ss-announce-div { display: none; }
-  .ss-announce .ss-announce-link { font-size: 12px; }
   .ss-bar-inner { padding: 0 16px; }
   .ss-bar::before,
   .ss-bar::after { width: 64px; }
@@ -2828,8 +2852,19 @@ p { margin: 0 0 1rem; }
 .ss-nav,
 .ss-actions { min-width: 0; }
 .ss-announce .ss-announce-left span { overflow-wrap: anywhere; }
-@media (max-width: 380px) {
-  .ss-announce .ss-announce-left { font-size: 9px; }
+/* The old rule here dropped the left side alone to 9px while the phone stayed
+   at 12px, which is what made the two sides look like different typefaces.
+   Both sides now scale together from the 600px block above, so there is
+   nothing left to shrink on its own.
+
+   Instead, the string itself gets shorter at the very bottom of the range.
+   At 11px the left side measures 209.6px and the phone 105.3px, so with the
+   10px gap the pair needs 324.9px of content box and fits down to a 357px
+   viewport. Below that the announcement wrapped onto a second line and the
+   bar grew from 33px to 42.5px. Dropping " * COPPELL" -- and nothing else --
+   keeps one row at 320px with the type identical on both sides. */
+@media (max-width: 359px) {
+  .ss-announce .ss-announce-city { display: none; }
 }
 
 /* ============================================================

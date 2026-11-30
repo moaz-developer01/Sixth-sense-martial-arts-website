@@ -334,9 +334,13 @@ which should print exactly one line.
 ## The site header is duplicated in every page and must be edited everywhere
 
 **Replaced 2026-11-30 with one white bar.** It is 76px tall including its
-border, with a text wordmark instead of the logo image. The footer still uses
-the logo. The announcement strip and red wedges are gone. The header is 1140px
-wide, like the article, listing and contact content. The footer is 1320px.
+border. The logo is the 6th mark plus a text wordmark. CSS shows only the mark
+from `logo-header.png`, because the wordmark in every real logo file is white.
+The footer is dark, so it uses the whole image. The current page is bold, not
+red, because red is only for MARTIAL ARTS, the footer tagline's emphasised
+words and hover states. The logo image has its own red too. The announcement
+strip and red wedges are gone. The header is 1140px wide, like the footer and
+the article, listing and contact content.
 `main.js` adds `.is-scrolled` for the shadow. Keep the `.ss-header` prefix on
 every header selector. `--ss-header-h` sets the bar height, the article contents
 offset and the enquiry form offset. `--ss-drop-gap` sets both the dropdown gap
@@ -403,6 +407,14 @@ separate job** — grep for those class names across `dist/*.html` first and
 expect zero hits.
 
 ## The site footer is duplicated in every page and must be edited everywhere
+
+**Rebuilt 2026-11-30 in matte #121212 to sit with the white header.** It has a
+brand column, three link columns and a white Book Now pill in a 1140px
+container, with no dividers between columns. The wedge, the large "Try a Class
+for Free!" block, the "Schedule a Trial" wording and the red rules are gone. The
+wide style reset is gone too, so each rule sets its own type and spacing. The
+footer sits above the programme pages' grain overlay, and the header sits above
+the footer. Where the notes below differ, this paragraph is current.
 
 Replaced 2026-11-21 with the five-column design (`.ss-footer`). Same situation
 as the header: **`project-docs/build-blog.js` does not inject the footer.** It

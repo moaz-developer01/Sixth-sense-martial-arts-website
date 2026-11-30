@@ -11,8 +11,7 @@
 
   /* The condensed display face. Deliberate, matches the Sixth Sense wordmark,
      and is held back from the Poppins standardisation on purpose. Used by the
-     h1/h2/h3 rule below, .testimonial-mark, and the footer's TRY A CLASS FOR
-     FREE! block. Bebas Neue ships ONE weight (400); any font-weight above
+     h1/h2/h3 rule below and .testimonial-mark. Bebas Neue ships ONE weight (400); any font-weight above
      that on these selectors is synthesised by the browser, not real. */
   --font-display: "Bebas Neue", Arial, sans-serif;
   /* Single source of truth for body typography across the whole site. Every
@@ -2429,7 +2428,7 @@ p { margin: 0 0 1rem; }
 .ss-header {
   position: sticky;
   top: 0;
-  z-index: 100;
+  z-index: 101;   /* above the footer, so open menus cover it */
   background: #FFFFFF;
   border-bottom: 1px solid #E8E8E8;
   font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -2438,8 +2437,8 @@ p { margin: 0 0 1rem; }
 /* main.js adds .is-scrolled once the page has moved. */
 .ss-header.is-scrolled { box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08); }
 
-/* 1140px matches the article, listing and contact content. The footer is
-   1320px, so on wide screens its edges sit further out. */
+/* 1140px, the same as the footer and the article, listing and contact
+   content. */
 .ss-header .ss-bar {
   max-width: 1140px;
   height: calc(var(--ss-header-h) - 1px);
@@ -2451,15 +2450,40 @@ p { margin: 0 0 1rem; }
   gap: 32px;
 }
 
-/* ---------- Wordmark ---------- */
+/* ---------- Logo ---------- */
 .ss-header .ss-logo {
   flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
   color: #000000;
   text-align: left;
   text-decoration: none;
   white-space: nowrap;
 }
-.ss-header .ss-logo span { display: block; }
+/* logo-header.png is the 6th mark plus a white wordmark that vanishes on
+   white, so this shows only the mark. The mark is 195px tall and starts at
+   (24, 12) in the 768 x 219 file. Those numbers scale it to the size below. */
+.ss-header .ss-logo-mark {
+  --mark: 46px;
+  position: relative;
+  flex: 0 0 auto;
+  display: block;
+  width: var(--mark);
+  height: var(--mark);
+  overflow: hidden;
+}
+.ss-header .ss-logo-mark img {
+  position: absolute;
+  top: calc(var(--mark) * -12 / 195);
+  left: calc(var(--mark) * -24 / 195);
+  width: calc(var(--mark) * 768 / 195);
+  height: calc(var(--mark) * 219 / 195);
+  max-width: none;
+}
+.ss-header .ss-logo-text,
+.ss-header .ss-logo-name,
+.ss-header .ss-logo-sub { display: block; }
 .ss-header .ss-logo-name {
   font-size: 19px;
   font-weight: 700;
@@ -2498,8 +2522,9 @@ p { margin: 0 0 1rem; }
   border: 0;
   cursor: pointer;
 }
-.ss-header .ss-link:hover,
-.ss-header .ss-link[aria-current="page"] { color: #EA0404; }
+/* Red is kept for hover, so the current page is marked by weight. */
+.ss-header .ss-link[aria-current="page"] { font-weight: 700; }
+.ss-header .ss-link:hover { color: #EA0404; }
 .ss-header a:focus-visible,
 .ss-header button:focus-visible {
   outline: 2px solid #121212;
@@ -2578,6 +2603,7 @@ p { margin: 0 0 1rem; }
 
 /* ---------- Book Now ---------- */
 .ss-header .ss-cta {
+  display: inline-block;
   padding: 12px 26px;
   background: #121212;
   border-radius: 50px;
@@ -2590,7 +2616,7 @@ p { margin: 0 0 1rem; }
   text-decoration: none;
   white-space: nowrap;
 }
-.ss-header .ss-cta:hover { background: #EA0404; }
+.ss-header .ss-cta:hover { background: #EA0404; color: #FFFFFF; }
 
 /* ---------- Hamburger, hidden on desktop ---------- */
 .ss-header .ss-burger {
@@ -2650,7 +2676,7 @@ p { margin: 0 0 1rem; }
   .ss-header .ss-drop-toggle { display: none; }
   .ss-header .ss-drop-label { display: block; cursor: default; }
   .ss-header .ss-drop-label:hover { color: #1A1A1A; }
-  .ss-header .ss-drop-toggle[aria-current="page"] + .ss-drop-label { color: #EA0404; }
+  .ss-header .ss-drop-toggle[aria-current="page"] + .ss-drop-label { font-weight: 700; }
   .ss-header .ss-drop-menu::before { content: none; }
   .ss-header .ss-drop-menu,
   .ss-header .ss-drop:hover .ss-drop-menu,
@@ -2678,604 +2704,225 @@ p { margin: 0 0 1rem; }
 }
 
 /* ============================================================
-   Site footer: five columns on a black band
-   Added 2026-11-21, replaces the .site-footer markup on all 165
-   pages that carry a footer. The older .site-footer rules
-   earlier in this file are now unused; see build-notes.md.
-
-   Container matches the header exactly: max-width 1140px,
-   margin 0 auto, padding 0 26px.
-
-   SPECIFICITY, LOAD-BEARING. Read before editing.
-   styles.css is linked BEFORE each page's own stylesheet, so on a
-   tie the page wins. A page rule like `.redesign-page p` (0,1,1)
-   therefore beats a plain `.ss-ftag` (0,1,0), and the first cut of
-   this block was visibly different on the five programme pages:
-   the tagline came out at 16px, the column headings lost their
-   margin, the copyright line turned white, and the page's FAQ
-   `summary` styling padded the Our Programs row from 42px to 86px.
-   Every rule here is therefore prefixed with `.ss-footer` to reach
-   (0,2,0) or better, and the reset below re-inherits the font
-   properties that page rules would otherwise reach directly.
-   Do not drop the `.ss-footer` prefix from any selector.
+   Site footer: matte dark, paired with the white header
+   Every selector carries .ss-footer on purpose: styles for a page's
+   own h2, p and summary (the programme pages' FAQ, for one) would
+   beat a single class. Keep the prefix, overrides included.
+   Red is for the tagline's <em> words and hover states only.
    ============================================================ */
-
-/* Doubled class so the root itself clears a page's `.wrapper footer`. */
-.ss-footer.ss-footer {
-  font-family: var(--font-body);
+.ss-footer {
+  /* Above the programme pages' grain overlay (also 100, but earlier in the
+     page), so the colour is the same flat #121212 everywhere. */
+  position: relative;
+  z-index: 100;
+  background: #121212;
+  /* Separates it from the dark call-to-action band that ends each article. */
+  border-top: 1px solid #2A2A2A;
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 14px;
   font-weight: 400;
-  font-style: normal;
-  line-height: 1.5;
-  letter-spacing: normal;
+  line-height: 1.6;
   text-align: left;
-  text-transform: none;
-  background: #000000;
-  color: #FFFFFF;
+  color: #B8B8B8;
 }
-
-/* Reset, (0,2,0) via the `*`, which adds no specificity of its own.
-   Placed before the component rules so those win on the tie. */
-.ss-footer .ss-footer-main *,
-.ss-footer .ss-footer-bottom * {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  font-style: normal;
-  letter-spacing: inherit;
-  text-align: inherit;
-  text-transform: none;
-  text-decoration: none;
-  text-shadow: none;
-  box-shadow: none;
-  border-radius: 0;
-  color: inherit;
-  list-style: none;
-  box-sizing: border-box;
-}
-
-.ss-footer .ss-footer-main {
-  position: relative;
-  overflow: hidden;            /* clips the wedge to the band */
-  background: #000000;
-}
-
-/* Red angled wedge, far right edge. clip-path on a pseudo-element,
-   no image.
-
-   The design asks for the wedge to sit behind the CTA panel AND for
-   "FOR FREE!" to be red. Those two cannot both hold: red text on the red
-   wedge is invisible. So the wedge stays at the far right EDGE, as a
-   decorative band, and the CTA column sits just inside it on black, where
-   white and red both read. Flagged for the client. */
-/* Red angled wedge, far right edge. clip-path on a pseudo-element, no image.
-
-   GEOMETRY NOTE. The brief asked for 10-12% AND for the CTA to sit on the
-   red. Those fight each other: the CTA's widest line measured 197px, so a
-   12% wedge (173px at 1440) cannot carry it. Settled at 13% with the CTA
-   type scaled down to fit, which is narrower than the 15.3% it was and does
-   put the whole CTA on the red. Going to 12% means shrinking the CTA
-   further; leaving the CTA at its old size means the red has to grow, not
-   shrink. */
-.ss-footer .ss-footer-main::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  right: 0;
-  width: max(200px, 14%);
-  /* Two-tone, matching the header wedges. 96deg is perpendicular to this
-     clip edge (26px of run over the band's height), so the darker slices sit
-     parallel to the diagonal. Darkens leftward, into the black. */
-  /* The darker band has to cover where the CTA sits, otherwise a red pill
-     and red "FOR FREE!" land on bright red and vanish. Dark meets the black
-     on the left, bright red survives as the outer edge. */
-  background: linear-gradient(96deg,
-    #1A0000 0 70%, #8B0000 70% 84%, #EA0404 84% 100%);
-  clip-path: polygon(26px 0, 100% 0, 100% 100%, 0 100%);
-  z-index: 0;
-  pointer-events: none;
-}
-
-.ss-footer .ss-footer-inner {
-  position: relative;
-  z-index: 1;
-  max-width: 1320px;
+.ss-footer .ss-footer-inner,
+.ss-footer .ss-footer-bottom {
+  max-width: 1140px;
   margin: 0 auto;
-  padding: 52px 26px 46px;
+  padding: 0 26px;
+}
+/* Brand, three link columns, then the button. No dividers. */
+.ss-footer .ss-footer-inner {
   display: grid;
-  /* Four columns now: the CTA is lifted out and pinned over the wedge. */
-  grid-template-columns: 215px 1.3fr 1fr 1.5fr;
-  align-items: start;
+  grid-template-columns: 1.15fr 1.05fr 0.75fr 1.15fr 136px;
+  gap: 32px;
+  padding-top: 60px;
+  padding-bottom: 52px;
+}
+.ss-footer .ss-fcol { min-width: 0; }
+.ss-footer a:focus-visible,
+.ss-footer summary:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 3px;
 }
 
-/* Thin vertical dividers between columns one to four. */
-.ss-footer .ss-fcol {
-  min-width: 0;
-  padding: 0 22px;
-}
-.ss-footer .ss-fcol-brand { padding-left: 0; }
-.ss-footer .ss-fcol-programs,
-.ss-footer .ss-fcol-quick,
-.ss-footer .ss-fcol-contact { border-left: 1px solid #3F3F3F; }
-
-/* ---------- Column 1: brand ---------- */
-.ss-footer .ss-flogo {
-  display: inline-block;
-  margin: 0 0 32px;
-}
+/* ---------- Brand ---------- */
+.ss-footer .ss-flogo { display: inline-block; }
+/* At 52px tall, the 6th mark is 46px, as in the header. The file has 24
+   transparent pixels on the left of its 219px height, so the margin pulls
+   the mark onto the container edge. */
 .ss-footer .ss-flogo img {
   display: block;
   width: auto;
-  height: var(--ss-flogo-h);
-  max-width: 100%;
-  /* images/logo-header.png carries 23px of transparent padding down its left
-     edge, out of 768 natural pixels (3.0%), so the artwork starts inside its
-     own box. Every CSS box here is already flush at the column edge; this
-     pulls the picture left by exactly that transparency so the VISIBLE logo
-     lines up with the paragraph and the icon row.
-     23 / 219 natural height = 0.105, so the offset scales with the height
-     rather than being a magic pixel value.
-     Footer only: the header logo uses .ss-logo img and is untouched. */
-  --ss-flogo-h: 54px;
-  margin-left: calc(var(--ss-flogo-h) * -0.105);
+  height: 52px;
+  max-width: none;
+  margin-left: calc(52px * -24 / 219);
 }
 .ss-footer .ss-ftag {
-  margin: 0 0 24px;
-  max-width: 300px;
+  max-width: 290px;
+  margin: 20px 0;
   font-size: 14px;
-  line-height: 22px;
   font-weight: 400;
-  color: #FFFFFF;
+  line-height: 1.6;
+  color: #B8B8B8;
 }
 .ss-footer .ss-ftag em {
-  color: #EA0404;
   font-style: italic;
   font-weight: 600;
+  color: #EA0404;
 }
-
 .ss-footer .ss-fsocial {
   display: flex;
-  align-items: center;
   gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .ss-footer .ss-fsocial a {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
   width: 38px;
   height: 38px;
-  border: 1px solid #FFFFFF;
+  border: 1px solid #B8B8B8;
   border-radius: 50%;
-  color: #FFFFFF;
-  background: transparent;
-  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  color: #B8B8B8;
 }
-.ss-footer .ss-fsocial a:hover,
-.ss-footer .ss-fsocial a:focus-visible {
-  background: #EA0404;
-  border-color: #EA0404;
-  color: #FFFFFF;
-}
-.ss-footer .ss-fsocial a:focus-visible {
-  outline: 2px solid #FFFFFF;
-  outline-offset: 2px;
-}
-.ss-footer .ss-fsocial svg { display: block; }
+.ss-footer .ss-fsocial a:hover { border-color: #FFFFFF; color: #FFFFFF; }
 
-/* ---------- Columns 2 to 4: headings ---------- */
+/* ---------- Link columns ---------- */
 .ss-footer .ss-fhead {
-  display: block;
-  position: relative;
-  margin: 0 0 20px;
-  padding: 0 0 10px;
-  font-family: var(--font-body);
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: 0.06em;
+  margin: 0 0 18px;
+  padding: 0;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #FFFFFF;
 }
-.ss-footer .ss-fhead::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 34px;
-  height: 3px;
-  background: #EA0404;
-}
-
-/* ---------- Link lists ---------- */
-.ss-footer .ss-flist {
-  display: block;
+.ss-footer .ss-flist,
+.ss-footer .ss-fsub {
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.ss-footer .ss-flist li {
-  display: list-item;
-  margin: 0 0 11px;
-  padding: 0;
-}
-.ss-footer .ss-flist li:last-child { margin-bottom: 0; }
+.ss-footer .ss-flist li { margin: 0 0 10px; padding: 0; }
 .ss-footer .ss-flist a {
-  display: inline;
-  font-size: 14px;
-  line-height: 21px;
-  font-weight: 400;
-  letter-spacing: normal;
-  text-transform: none;
-  color: #D6D6D6;
+  color: #B8B8B8;
   text-decoration: none;
+  overflow-wrap: anywhere;
 }
-.ss-footer .ss-flist a:hover,
-.ss-footer .ss-flist a:focus-visible { color: #EA0404; text-decoration: underline; }
-.ss-footer .ss-flist a:focus-visible { outline: 2px solid #EA0404; outline-offset: 2px; }
+.ss-footer .ss-flist a:hover { color: #FFFFFF; }
 
-/* ---------- Column 3: the Our Programs disclosure ---------- */
-/* <details>/<summary> so it opens with no JavaScript and is keyboard
-   accessible natively. Several pages style `summary` for their FAQ
-   accordion, so every property that matters is set explicitly here. */
-.ss-footer .ss-fdrop { display: block; margin: 0 0 11px; }
-.ss-footer .ss-fdrop > summary {
-  display: flex;
+/* Our Programs opens without JavaScript. These reset the programme pages'
+   FAQ styling, which targets every details and summary. */
+.ss-footer .ss-fdrop { margin: 0; padding: 0; border: 0; background: none; }
+.ss-footer .ss-fdrop summary {
+  display: inline-flex;
   align-items: center;
   gap: 7px;
   margin: 0;
   padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-  list-style: none;
+  font-family: inherit;
   font-size: 14px;
-  line-height: 21px;
   font-weight: 400;
+  line-height: 1.6;
   letter-spacing: normal;
   text-transform: none;
-  color: #D6D6D6;
+  color: #B8B8B8;
+  list-style: none;
+  cursor: pointer;
 }
-.ss-footer .ss-fdrop > summary::marker { content: ""; }
-.ss-footer .ss-fdrop > summary::-webkit-details-marker { display: none; }
-.ss-footer .ss-fdrop > summary::after { content: none; display: none; }
-.ss-footer .ss-fdrop > summary:hover { color: #EA0404; }
-.ss-footer .ss-fdrop > summary:focus-visible { outline: 2px solid #EA0404; outline-offset: 2px; }
-.ss-footer .ss-fdrop .ss-fchev {
-  flex: 0 0 auto;
-  transition: transform 0.18s ease;
-}
+.ss-footer .ss-fdrop summary::-webkit-details-marker { display: none; }
+/* The extra class beats .redesign-page details[open] summary::after. */
+.ss-footer .ss-fcol .ss-fdrop summary::after { content: none; }
+.ss-footer .ss-fdrop summary:hover { color: #FFFFFF; }
+.ss-footer .ss-fchev { flex: 0 0 auto; transition: transform 0.15s ease; }
 .ss-footer .ss-fdrop[open] .ss-fchev { transform: rotate(180deg); }
 .ss-footer .ss-fsub {
-  display: block;
-  margin: 10px 0 0;
-  padding: 0 0 0 14px;
-  list-style: none;
+  margin-top: 10px;
+  padding-left: 14px;
   border-left: 1px solid #2A2A2A;
 }
-.ss-footer .ss-fsub li { display: list-item; margin: 0 0 9px; padding: 0; }
-.ss-footer .ss-fsub li:last-child { margin-bottom: 0; }
-.ss-footer .ss-fsub a {
-  display: inline;
-  font-size: 13px;
-  line-height: 20px;
-  font-weight: 400;
-  letter-spacing: normal;
-  text-transform: none;
-  color: #B4B4B4;
-  text-decoration: none;
-}
-.ss-footer .ss-fsub a:hover,
-.ss-footer .ss-fsub a:focus-visible { color: #EA0404; text-decoration: underline; }
-.ss-footer .ss-fsub a:focus-visible { outline: 2px solid #EA0404; outline-offset: 2px; }
 
-/* ---------- Column 4: contact rows ---------- */
-.ss-footer .ss-fcontact {
-  display: block;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.ss-footer .ss-fcontact li {
-  display: flex;
-  align-items: flex-start;
-  gap: 11px;
-  margin: 0 0 16px;
-  padding: 0;
-  font-size: 14px;
-  line-height: 21px;
-  font-weight: 400;
-  letter-spacing: normal;
-  text-transform: none;
-  color: #D6D6D6;
-}
-.ss-footer .ss-fcontact li:last-child { margin-bottom: 0; }
-.ss-footer .ss-fcontact .ss-fico {
-  flex: 0 0 auto;
-  margin-top: 3px;
-  color: #EA0404;
-}
-.ss-footer .ss-fcontact a {
-  font-size: 14px;
-  line-height: 21px;
-  font-weight: 400;
-  color: #D6D6D6;
-  text-decoration: none;
-  overflow-wrap: anywhere;
-}
-.ss-footer .ss-fcontact a:hover,
-.ss-footer .ss-fcontact a:focus-visible { color: #EA0404; text-decoration: underline; }
-.ss-footer .ss-fcontact a:focus-visible { outline: 2px solid #EA0404; outline-offset: 2px; }
-
-/* ---------- Column 5: the CTA panel, just inside the wedge ---------- */
-/* padding-right keeps every glyph clear of the wedge's left edge, which
-   sits 44px inside the content box at any viewport. */
-/* Pinned over the wedge rather than sitting in the grid beside it, so the
-   whole CTA reads on red. Same width and edge as the wedge above. */
-.ss-footer .ss-fcol-cta {
-  position: absolute;
-  /* Vertically centred, not pinned 46px from the top, so the heading and the
-     button together sit on the midpoint of the four columns beside them
-     instead of looking top-weighted against the wedge.
-
-     The column is absolutely positioned (it has to be: the wedge is sized
-     against the full-width band while the grid is a centred 1320px
-     container), so it is NOT a grid item and align-items on the row would
-     not reach it. With `top`/`bottom` left auto, align-self still applies:
-     the containing block, .ss-footer-inner's padding box, is the alignment
-     container. The four content columns keep align-items: start from the
-     row and are untouched. */
-  top: auto;
-  bottom: auto;
-  align-self: center;
-  /* The row's padding is asymmetric (52px top, 46px bottom), so centring in
-     the padding box would land 3px above where the columns' own content is
-     centred. Alignment centres the MARGIN box, so 6px of top margin pushes
-     it down the 3px that closes the difference exactly. */
-  margin-top: 6px;
-  /* The containing block is .ss-footer-inner (1140px capped), but the wedge
-     is sized against the full-width band, so right:0 would leave the CTA a
-     whole gutter short of it. Pull it out by half the difference to land on
-     the viewport edge, and size it in vw so it matches the wedge exactly.
-     Any overshoot from a scrollbar is clipped by the overflow:hidden on
-     .ss-footer-main, so this cannot create page scroll. */
-  right: calc((100% - 100vw) / 2);
-  /* Nudge the whole block (heading and button together) off the wedge's
-     bright outer edge. The wedge's gradient puts #8B0000 between x1376 and
-     x1409 at 1440px, and the button's right edge was landing at x1425 --
-     16px into the #EA0404 stripe, where a red pill on bright red loses its
-     shape. This margin pulls it back inside the dark band.
-     One fixed value serves the whole desktop range because the wedge is
-     pinned at its 200px floor below ~1429px, so the overshoot is the same
-     16.7px at 1280 and 1024. Applied as a margin, not by changing `right`
-     or the width, so the box keeps its size and the comment above still
-     describes where the column is anchored.
-
-     Reduced 35px -> 20px on 2026-11-28, moving the block 15px back to the
-     right. That leaves the button's right edge at x1405 against a bright
-     stripe starting at x1411: still clear, but only by ~6px, where 35px gave
-     21px. Do not reduce this further without re-measuring -- below about
-     17px the pill starts to touch the bright red again. */
-  margin-right: 20px;
-  width: max(200px, 14vw);
-  /* Tighter gutters than before, to buy width for the larger type. */
-  padding: 0 12px 0 22px;
-  border-left: 0;
-  z-index: 2;
-}
-.ss-footer .ss-fcta-copy { display: block; margin: 0; padding: 0; }
-/* The condensed display face, not Poppins: "TRY A CLASS" at 42px in Poppins
-   measures about 400px, and the CTA column is 202px wide. Bebas Neue fits
-   the same word count at a far larger size, which is what makes the block
-   read as the loudest thing in the footer. Bebas is on every page that has a
-   footer; it was added to the five programme pages for this. */
-.ss-footer .ss-fcta-k {
-  display: block;
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 40px;
-  line-height: 0.92;
-  font-weight: 700;
-  font-style: normal;
-  letter-spacing: 0.005em;
-  text-transform: uppercase;
+/* ---------- Book Now: the inverse of the header's pill ---------- */
+.ss-footer .ss-fcta-line {
+  margin: 0 0 18px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.35;
   color: #FFFFFF;
 }
-.ss-footer .ss-fcta-free {
-  display: block;
-  margin: 0 0 20px;
-  font-family: var(--font-display);
-  font-size: 44px;
-  line-height: 0.92;
-  font-weight: 700;
-  font-style: italic;
-  letter-spacing: 0.005em;
-  text-transform: uppercase;
-  color: #EA0404;
-}
-.ss-footer .ss-fcta-btn {
+.ss-footer .ss-fcta {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  margin: 0;
-  padding: 19px 20px;
-  white-space: nowrap;
-  border: 0;
-  border-radius: 999px;
-  background: #EA0404;
-  color: #FFFFFF;
-  font-size: 11px;
-  line-height: 18px;
-  font-weight: 700;
-  font-style: normal;
+  justify-content: center;
+  min-width: 136px;
+  height: 48px;
+  padding: 0 24px;
+  background: #FFFFFF;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 600;
   letter-spacing: 0.02em;
   text-transform: uppercase;
+  color: #000000;
   text-decoration: none;
-  transition: background-color 0.18s ease, color 0.18s ease;
+  white-space: nowrap;
 }
-/* Red with white text in EVERY state. The resting state was always #EA0404;
-   what was reported as a "pale pink pill with dark text" is this rule, which
-   used to invert the button to a white fill with #121212 text on hover and
-   on keyboard focus. Against the dark red wedge a white chip reads as pale
-   pink, and the inversion was the only thing in the footer that could
-   produce dark text on a light pill. Hover now darkens the red instead:
-   #B80303 keeps white text at 6.9:1 and keeps an affordance. */
-.ss-footer .ss-fcta-btn:hover,
-.ss-footer .ss-fcta-btn:focus-visible { background: #B80303; color: #FFFFFF; }
-.ss-footer .ss-fcta-btn:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 3px; }
-.ss-footer .ss-fcta-btn .ss-farrow { flex: 0 0 auto; }
+.ss-footer .ss-fcta:hover { background: #EA0404; color: #FFFFFF; }
 
-/* ---------- Bottom bar ---------- */
-.ss-footer .ss-footer-rule {
-  height: 3px;
-  background: #EA0404;
-}
-.ss-footer .ss-footer-bottom { background: #000000; }
-.ss-footer .ss-footer-bottom-inner {
-  max-width: 1320px;
-  margin: 0 auto;
-  padding: 17px 26px;
+/* ---------- Bottom row ---------- */
+.ss-footer .ss-footer-bottom {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
   flex-wrap: wrap;
+  justify-content: space-between;
   gap: 8px 24px;
+  padding-bottom: 24px;
+  font-size: 13px;
+  color: #888888;
+}
+/* The rule, full container width and inside the gutters. */
+.ss-footer .ss-footer-bottom::before {
+  content: "";
+  flex: 0 0 100%;
+  height: 1px;
+  margin-bottom: 14px;
+  background: #2A2A2A;
 }
 .ss-footer .ss-fcopy {
-  display: block;
   margin: 0;
-  padding: 0;
-  font-size: 12px;
-  line-height: 18px;
+  font-size: 13px;
   font-weight: 400;
-  letter-spacing: normal;
-  text-transform: none;
-  color: #BDBDBD;
+  line-height: 1.6;
+  color: #888888;
 }
-.ss-footer .ss-fbottom-links {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0 14px;
-}
-.ss-footer .ss-fbottom-links a {
-  font-size: 12px;
-  line-height: 18px;
-  font-weight: 400;
-  letter-spacing: normal;
-  text-transform: none;
-  color: #BDBDBD;
-  text-decoration: none;
-}
-.ss-footer .ss-fbottom-links a:hover,
-.ss-footer .ss-fbottom-links a:focus-visible { color: #FFFFFF; text-decoration: underline; }
-.ss-footer .ss-fbottom-links a:focus-visible { outline: 2px solid #EA0404; outline-offset: 2px; }
-.ss-footer .ss-fpipe {
-  display: block;
-  width: 1px;
-  height: 12px;
-  background: #3C3C3C;
-}
+.ss-footer .ss-fbottom-links { display: flex; flex-wrap: wrap; gap: 0 12px; }
+.ss-footer .ss-fbottom-links a { color: #888888; text-decoration: none; }
+.ss-footer .ss-fbottom-links a:hover { color: #FFFFFF; }
 
-/* ---------- Below 1000px: two columns, CTA panel full width beneath ---------- */
-@media (max-width: 1000px) {
-  .ss-footer .ss-footer-main::after { display: none; }
-  .ss-footer .ss-footer-inner {
-    grid-template-columns: 1fr 1fr;
-    gap: 40px 0;
-    padding: 44px 26px 40px;
-  }
-  .ss-footer .ss-fcol { padding: 0 14px; }
-  .ss-footer .ss-fcol-brand,
-  .ss-footer .ss-fcol-quick { padding-left: 0; }
-  /* With two columns the vertical rules only make sense between a pair. */
-  .ss-footer .ss-fcol-programs,
-  .ss-footer .ss-fcol-contact { border-left: 1px solid #2A2A2A; }
-  .ss-footer .ss-fcol-quick { border-left: 0; }
-
-  /* Full-width panel. Kept dark with a red frame rather than filled red,
-     for the same reason the wedge does not sit under the text: the red
-     "FOR FREE!" has to stay legible. */
-  .ss-footer .ss-fcol-cta {
-    grid-column: 1 / -1;
-    padding: 26px 24px;
-    background: #0C0C0C;
-    border: 1px solid #EA0404;
-    border-left: 4px solid #EA0404;
-    border-radius: 4px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 18px 26px;
-  }
-  .ss-footer .ss-fcta-free { margin: 2px 0 0; }
-  .ss-footer .ss-fcta-btn { margin-left: auto; }
+/* Keeps the email address on one line while five columns still fit. */
+@media (max-width: 1139px) {
+  .ss-footer .ss-footer-inner { gap: 24px; grid-template-columns: 1.1fr 1.05fr 0.75fr 1.2fr 136px; }
 }
-
-/* ---------- Below 640px: single column, icons centred, bottom bar stacked ---------- */
-@media (max-width: 640px) {
+@media (max-width: 999px) {
+  .ss-footer .ss-footer-inner { grid-template-columns: 1fr 1fr; gap: 40px; }
+}
+@media (max-width: 639px) {
   .ss-footer .ss-footer-inner {
     grid-template-columns: 1fr;
-    gap: 34px 0;
-    padding: 38px 16px 34px;
+    gap: 32px;
+    padding-top: 40px;
+    padding-bottom: 36px;
   }
-  .ss-footer .ss-fcol {
-    padding: 0;
-    border-left: 0;
-  }
-  .ss-footer .ss-fcol-programs,
-  .ss-footer .ss-fcol-quick,
-  .ss-footer .ss-fcol-contact {
-    border-left: 0;
-    border-top: 1px solid #2A2A2A;
-    padding-top: 30px;
-  }
-  /* Left aligned at every breakpoint: the logo, the tagline and the icon
-     row all share one edge. Centring them here was what made the column
-     look ragged against the left-aligned paragraph. */
-  .ss-footer .ss-fcol-brand { text-align: left; }
-  .ss-footer .ss-ftag {
-    max-width: 100%;
-    margin-left: 0;
-    margin-right: 0;
-  }
-  .ss-footer .ss-fsocial { justify-content: flex-start; }
-
-  .ss-footer .ss-fcol-cta {
-    padding: 26px 20px;
-    text-align: left;
-    align-items: flex-start;
-    justify-content: flex-start;
-    flex-direction: column;
-  }
-  .ss-footer .ss-fcta-free { font-size: 42px; }
-  .ss-footer .ss-fcta-btn { margin-left: 0; }
-
-  .ss-footer .ss-footer-bottom-inner {
-    padding: 16px;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 10px;
-  }
-  .ss-footer .ss-fbottom-links { justify-content: center; }
+  .ss-footer .ss-footer-bottom { flex-direction: column; }
+  .ss-footer .ss-footer-bottom::before { flex: 0 0 1px; align-self: stretch; }
 }
-
-/* Nothing in the footer may establish a min-width wider than the screen. */
-.ss-footer .ss-footer-inner,
-.ss-footer .ss-fcol,
-.ss-footer .ss-footer-bottom-inner { min-width: 0; }
-.ss-footer .ss-fcopy,
-.ss-footer .ss-ftag { overflow-wrap: anywhere; }
-@media (max-width: 380px) {
-  .ss-footer .ss-fcta-k { font-size: 34px; }
-  .ss-footer .ss-fcta-free { font-size: 38px; }
+@media (max-width: 640px) {
+  .ss-footer .ss-footer-inner,
+  .ss-footer .ss-footer-bottom { padding-left: 16px; padding-right: 16px; }
 }
 
 /* ============================================================
@@ -3668,54 +3315,6 @@ p { margin: 0 0 1rem; }
   .card-grid { grid-template-columns: repeat(3, 1fr); }
   .card-grid .card-red { grid-column: span 1; }
   .card-grid .card-wide { grid-column: span 2; }
-}
-
-/* ---------- Footer CTA below the wedge breakpoint ----------
-   The wedge is already display:none under 1000px, so the CTA comes out of
-   its absolute position and back into the grid as a full-width block. */
-@media (max-width: 1000px) {
-  .ss-footer .ss-fcol-cta {
-    position: static;
-    width: auto;
-    /* Back in the grid, the 6px that corrected the desktop centring would
-       only make the 40px gap above it uneven against the 40px below, and the
-       35px that clears the wedge would indent this full-width panel from the
-       right while the four columns above it stayed flush. The wedge is
-       display:none here, so neither correction has anything to correct. */
-    margin-top: 0;
-    margin-right: 0;
-    align-self: stretch;
-  }
-  .ss-footer .ss-fcta-k { font-size: 44px; }
-  .ss-footer .ss-fcta-free { font-size: 48px; }
-  .ss-footer .ss-fcta-btn { font-size: 12px; padding: 19px 26px; gap: 8px; }
-}
-
-/* ---------- Footer CTA: stays left aligned once stacked ---------- */
-@media (max-width: 1000px) {
-  .ss-footer .ss-fcol-cta { text-align: left; align-items: flex-start; }
-  .ss-footer .ss-fcta-btn { margin-left: 0; align-self: flex-start; }
-}
-
-/* The brand column is flush with the container edge at every width, so the
-   logo, the tagline, the social row and the copyright below all share one
-   left edge. Placed last because several later shorthand `padding` rules on
-   .ss-fcol would otherwise reset padding-left. */
-.ss-footer .ss-fcol-brand { padding-left: 0; }
-
-/* ---------- Footer grid: keep the columns clear of the CTA ----------
-   The CTA is absolutely positioned against the VIEWPORT right edge, width
-   max(200px, 14vw), while the grid is a centred 1320px container. At 1140px
-   the container happened to stop short of the CTA; at 1320px the CONTACT
-   column runs 116px underneath it. Reserve exactly the CTA width, less
-   whatever gutter already sits outside the container:
-     gutter = max(0, 50vw - 660px)
-   so the columns end precisely where the CTA begins at any width. Only
-   above 1000px, where the CTA is out of flow. */
-@media (min-width: 1001px) {
-  .ss-footer .ss-footer-inner {
-    padding-right: calc(max(200px, 14vw) - max(0px, 50vw - 660px));
-  }
 }
 
 /* ---------- Legal document pages (privacy policy) ----------

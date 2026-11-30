@@ -28308,3 +28308,72 @@ either.
   declares.
 - **Counts** (placeholders, duplicated headings, typos): taken from the live
   page source, not estimated.
+
+
+## PHYSICAL INSTRUCTION LIABILITY — mma-strength-training-for-beginners (2026-11-30)
+
+The eleventh page of physical instruction, and **the first carrying a
+structured lifting programme** rather than general tips. Replicated verbatim;
+nothing below was altered, completed or softened in the build.
+
+**This page is the exception to the disclaimer finding.** Unlike the other ten,
+it carries its own medical caveat, in “Get Cleared Before You Lift”: *“check in
+with your doctor, especially if you have heart conditions, joint problems, old
+injuries, or high blood pressure”* and *“This article offers general
+information, not medical advice, so let your own doctor and a qualified coach
+guide your exact starting point and pace.”* It also carries the project’s
+**first explicit minors clause**: *“Teens should lift only with a parent’s
+approval and proper adult supervision.”*
+
+**Barbell exposure is lighter than feared.** No Olympic lifting is prescribed:
+zero occurrences of snatch, and every one of the five “clean”s means clean
+*form* or clean *reps*, never the clean lift. No bench press. Barbell work is
+limited to *“move to a barbell squat when your form looks steady”* and a
+*“kettlebell or trap bar deadlift”*, both introduced after a dumbbell goblet
+squat. Loads are described only in relative terms — two or three sets of five
+to eight reps, stopping with two clean reps in the tank. No percentages of a
+one-rep max, and the page explicitly warns beginners away from the
+double-bodyweight deadlift target it mentions.
+
+**Supervision is recommended but not required**, which is the page’s weakest
+point for a beginner programme: *“A coach is not required, but one session on
+form can prevent mistakes.”* A coach is named — head coach Matheus, *“over 15
+years of experience”* — **with no strength and conditioning qualification
+stated**, and the gym has no strength class and no S&C programme page.
+
+**Nutrition and body composition** appear twice and stay mild: *“eat enough
+protein”*, and on weight class, *“especially when your nutrition stays under
+control”*. No supplement is named, no weight cut is described, no calorie or
+macro target is given. This is materially lighter than the concerns already
+logged on muay-thai-for-weight-loss-coppell, the teen post and
+bjj-recovery-tips-that-actually-help-you, but it belongs to the same group.
+
+**Pain guidance is responsible**: *“listen to nagging pain, because sharp or
+lasting pain deserves a break and a professional opinion, not another heavy
+set”*, plus *“never lift to failure on a class day”* and a deload week every
+four to six weeks.
+
+**No safety guarantee was found, so nothing was omitted.** The only injury
+claim is hedged: *“can lower your injury risk”*. The page twice states the
+opposite of a guarantee, flagging that heavy singles *“raise injury risk”* and
+that tired legs make you *“more injury prone”*.
+
+### Recommendation, unchanged and now more urgent
+
+One **shared disclaimer component** in `styles.css` and the post template,
+rendered on all eleven pages, rather than eleven per-page fixes. This page
+proves the point: it has good safety language, but only because the source
+author happened to write it. The other ten have none, and nothing in the build
+process guarantees the twelfth will. A component makes the floor structural
+instead of accidental.
+
+### Cannibalisation — training and fitness cluster
+
+Now five pages: this one, muay-thai-fitness-workout, bjj-training-tips,
+kickboxing-training-tips and bjj-recovery-tips-that-actually-help-you.
+Measured heading overlap is low: **4.5% against muay-thai-fitness-workout**
+(one shared heading, “Conclusion”) and **13.6% against bjj-training-tips**
+(“Conclusion”, “Contact Us”, “Follow Us on Social Media” — all boilerplate).
+**The angle is distinct**: this is the only one of the five with a structured
+weekly programme rather than general tips, so it should not compete with them
+in search.

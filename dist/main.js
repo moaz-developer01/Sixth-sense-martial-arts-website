@@ -130,18 +130,20 @@
    collide with them.
    --------------------------------------------------------------- */
 (function () {
-  /* Shadow once the page has scrolled. */
   var header = document.querySelector(".ss-header");
-  function markScrolled() {
-    header.classList.toggle("is-scrolled", window.pageYOffset > 0);
-  }
-  if (header) {
-    window.addEventListener("scroll", markScrolled, { passive: true });
-    markScrolled();
-  }
-
   var burger = document.getElementById("ss-burger");
   var nav = document.getElementById("ss-nav");
+
+  /* Solid once the page has scrolled past 80px. Also solid while the mobile
+     menu is open, so the bar matches the dark panel below it. */
+  function updateHeader() {
+    if (!header) return;
+    var menuOpen = nav && nav.classList.contains("is-open");
+    header.classList.toggle("is-scrolled", menuOpen || window.pageYOffset > 80);
+  }
+  window.addEventListener("scroll", updateHeader, { passive: true });
+  updateHeader();
+
   var drop = document.querySelector(".ss-drop");
   var dropToggle = document.querySelector(".ss-drop-toggle");
 
@@ -152,6 +154,7 @@
       burger.setAttribute("aria-expanded", "false");
       burger.setAttribute("aria-label", "Open menu");
     }
+    updateHeader();
   }
 
   if (burger && nav) {
@@ -159,6 +162,7 @@
       var open = nav.classList.toggle("is-open");
       burger.setAttribute("aria-expanded", String(open));
       burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      updateHeader();
     });
 
     /* Following a link closes the panel. Without this, a same-page link such
@@ -255,12 +259,8 @@
       return;
     }
     if (nav && nav.classList.contains("is-open")) {
-      nav.classList.remove("is-open");
-      if (burger) {
-        burger.setAttribute("aria-expanded", "false");
-        burger.setAttribute("aria-label", "Open menu");
-        burger.focus();
-      }
+      closeNav();
+      if (burger) burger.focus();
     }
   });
 })();

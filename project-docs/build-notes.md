@@ -345,6 +345,18 @@ which should print exactly one line.
 
 ## The site header is duplicated in every page and must be edited everywhere
 
+**Clear at the top of the page since 2026-12-01.** Every page with the header
+needs `hero-dark` or `hero-light` on its body, matching what is behind the
+header. **New blog posts need `hero-light`.** Without either class, the header
+stays solid and does not overlap the page. `main.js` adds `.is-scrolled` past
+80px and while the mobile menu is open. It is also solid without JavaScript. A
+negative margin slides the page up behind the header, and the first section
+gets `--ss-header-h` back as padding. A new page layout needs its own padding
+rule. The `--hd-*` settings hold each state's colours. On light pages, CSS clips
+the logo image to the 6th mark and shows a text wordmark beside it. The
+paragraph below describes the solid state. Book Now matches the footer button
+except at the top of light pages, where it is black.
+
 **Replaced 2026-11-30 with one bar, made matte dark on 2026-12-01.** It is 76px
 tall with no border. `--ss-dark` (#121212) sets the header and footer colour. Both
 use the whole `logo-header.png`, at 58px in the header and 62px in the footer,

@@ -2479,7 +2479,8 @@ p { margin: 0 0 1rem; }
 }
 
 /* ============================================================
-   Site header: one matte dark bar, matching the footer
+   Site header: clear over the top of the page, then matte dark
+   like the footer once scrolled
    Every selector carries .ss-header on purpose: page rules such as
    `.redesign-page p` would beat a single class. Keep the prefix,
    media-query overrides included.
@@ -2493,12 +2494,82 @@ p { margin: 0 0 1rem; }
   position: sticky;
   top: 0;
   z-index: 101;   /* above the footer, so open menus cover it */
-  background: var(--ss-dark);
+  background: var(--hd-bg);
   font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
-  transition: box-shadow 0.2s ease;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+
+  /* Solid state: the default, and what both page types use once scrolled. */
+  --hd-bg: var(--ss-dark);
+  --hd-link: #B8B8B8;
+  --hd-hover: #FFFFFF;
+  --hd-line: #FFFFFF;          /* hamburger and focus outlines */
+  --hd-cta-bg: #FFFFFF;
+  --hd-cta-text: #000000;
+  --hd-logo-clip: inset(0);    /* whole logo image */
+  --hd-wordmark: 0;            /* opacity of the text wordmark */
 }
-/* main.js adds .is-scrolled once the page has moved. */
+/* main.js adds .is-scrolled past 80px, and while the mobile menu is open. */
 .ss-header.is-scrolled { box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35); }
+
+/* ---------- Clear header at the top of the page ----------
+   Each page's body says what is behind its header: .hero-dark or .hero-light.
+   With neither, the header stays solid and does not overlap the page. */
+.hero-dark .ss-header:not(.is-scrolled) {
+  --hd-bg: transparent;
+  --hd-link: #E6E6E6;
+}
+.hero-light .ss-header:not(.is-scrolled) {
+  --hd-bg: transparent;
+  --hd-link: #1A1A1A;
+  --hd-hover: #EA0404;
+  --hd-line: #121212;
+  --hd-cta-bg: #121212;
+  --hd-cta-text: #FFFFFF;
+  --hd-logo-clip: inset(0 71.6% 0 0);   /* the 6th mark only */
+  --hd-wordmark: 1;
+}
+/* Without JavaScript the header could never turn solid, so it always is. */
+@media (scripting: none) {
+  .ss-header {
+    --hd-bg: var(--ss-dark) !important;
+    --hd-link: #B8B8B8 !important;
+    --hd-hover: #FFFFFF !important;
+    --hd-line: #FFFFFF !important;
+    --hd-cta-bg: #FFFFFF !important;
+    --hd-cta-text: #000000 !important;
+    --hd-logo-clip: inset(0) !important;
+    --hd-wordmark: 0 !important;
+  }
+}
+/* Scrim that keeps the header readable over photos on dark pages. */
+.hero-dark .ss-header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: -1;
+  height: 120px;
+  background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0));
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.hero-dark .ss-header.is-scrolled::before { opacity: 0; }
+
+/* The negative margin slides the page up behind the header. The first section
+   gets the same height back as padding, so its background reaches the top and
+   its content stays where it was. */
+.hero-dark .ss-header,
+.hero-light .ss-header { margin-bottom: calc(-1 * var(--ss-header-h)); }
+.hero-dark .hero { padding-top: calc(2.5rem + var(--ss-header-h)); }
+.hero-dark .tmt-hero { padding-top: calc(76px + var(--ss-header-h)); }
+.hero-dark .tmt-ghost { top: calc(26px + var(--ss-header-h)); }
+.hero-light.blogs-page .bl-listing { padding-top: calc(50px + var(--ss-header-h)); }
+.hero-light.article-page:not(.contact-page) main { padding-top: var(--ss-header-h); }
+.hero-light.contact-page .ct-hero { padding-top: calc(40px + var(--ss-header-h)); }
+@media (max-width: 900px) {
+  .hero-light.contact-page .ct-hero { padding-top: calc(32px + var(--ss-header-h)); }
+}
 
 /* Same width and gutters as the page content and footer. */
 .ss-header .ss-bar {
@@ -2527,6 +2598,38 @@ p { margin: 0 0 1rem; }
   max-width: none;
   margin-left: calc(var(--logo-h) * -24 / 219);
 }
+/* No real logo file has a dark wordmark. On light pages the image is clipped
+   to the 6th mark and this text sits beside it. The mark never moves, so only
+   the wordmark changes when the header turns solid. */
+.ss-header .ss-logo { position: relative; }
+.ss-header .ss-logo img {
+  clip-path: var(--hd-logo-clip);
+  transition: clip-path 0.25s ease;
+}
+.ss-header .ss-logo-text {
+  position: absolute;
+  top: 50%;
+  left: 63px;
+  transform: translateY(-50%);
+  opacity: var(--hd-wordmark);
+  color: #000000;
+  white-space: nowrap;
+  transition: opacity 0.25s ease;
+}
+.ss-header .ss-logo-name,
+.ss-header .ss-logo-sub { display: block; line-height: 1.2; }
+.ss-header .ss-logo-name {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.ss-header .ss-logo-sub {
+  margin-top: 3px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: #EA0404;
+}
 
 /* ---------- Nav ---------- */
 .ss-header .ss-nav {
@@ -2544,18 +2647,19 @@ p { margin: 0 0 1rem; }
   font-size: 15px;
   font-weight: 500;
   line-height: 1.2;
-  color: #B8B8B8;
+  color: var(--hd-link);
   text-decoration: none;
   background: none;
   border: 0;
   cursor: pointer;
+  transition: color 0.25s ease;
 }
-.ss-header .ss-link:hover { color: #FFFFFF; }
+.ss-header .ss-link:hover { color: var(--hd-hover); }
 /* After the hover rule, so the current page stays red when hovered. */
 .ss-header .ss-link[aria-current="page"] { color: #EA0404; }
 .ss-header a:focus-visible,
 .ss-header button:focus-visible {
-  outline: 2px solid #FFFFFF;
+  outline: 2px solid var(--hd-line);
   outline-offset: 3px;
 }
 .ss-header .ss-chev { flex: 0 0 auto; transition: transform 0.15s ease; }
@@ -2570,6 +2674,7 @@ p { margin: 0 0 1rem; }
   position: relative;
 }
 .ss-header .ss-drop-menu {
+  --hd-line: #FFFFFF;   /* the panel is always dark */
   /* Hidden with visibility + opacity, NOT display, because display cannot be
      transitioned and the panel has to linger ~200ms after the pointer leaves
      so a diagonal path into it does not drop it. pointer-events: none keeps
@@ -2650,6 +2755,12 @@ p { margin: 0 0 1rem; }
   text-decoration: none;
   white-space: nowrap;
 }
+/* The footer button's colours, except at the top of a light page. */
+.ss-header .ss-cta {
+  background: var(--hd-cta-bg);
+  color: var(--hd-cta-text);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
 .ss-header .ss-cta:hover,
 .ss-footer .ss-fcta:hover { background: #EA0404; color: #FFFFFF; }
 
@@ -2668,8 +2779,9 @@ p { margin: 0 0 1rem; }
 .ss-header .ss-burger span {
   display: block;
   height: 2px;
-  background: #FFFFFF;
+  background: var(--hd-line);
   border-radius: 2px;
+  transition: background-color 0.25s ease;
 }
 .ss-header .ss-burger span + span { margin-top: 6px; }
 

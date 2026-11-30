@@ -5,7 +5,7 @@
  *   node project-docs/build-blog.js
  *
  * Reads  : project-docs/posts.json, dist/blogs-template.html
- * Writes : dist/blogs.html, dist/blogs-2.html, ... and dist/sitemap.xml
+ * Writes : dist/blog/blogs.html, dist/blog/blogs-2.html, ... and dist/sitemap.xml
  *
  * Plain Node, no dependencies. Cards are written into the HTML at build time
  * so crawlers see them in the raw source - nothing is rendered client-side.
@@ -18,7 +18,8 @@ const path = require("path");
 const ROOT = path.resolve(__dirname, "..");
 const DIST = path.join(ROOT, "dist");
 const POSTS_FILE = path.join(__dirname, "posts.json");
-const TEMPLATE_FILE = path.join(DIST, "blogs-template.html");
+const BLOG_DIR = path.join(DIST, "blog");
+const TEMPLATE_FILE = path.join(BLOG_DIR, "blogs-template.html");
 
 const PER_PAGE = 9;
 const SITE = "https://sixthsensemma.com";
@@ -46,7 +47,7 @@ const pageUrl = n => (n === 1 ? `${SITE}/blogs/` : `${SITE}/blogs/page/${n}/`);
 function cardHtml(post) {
   return `        <article class="bl-card">
           <a class="bl-card-link" href="${escapeHtml(post.slug)}.html">
-            <img src="${escapeHtml(post.image)}" alt="${escapeHtml(post.title)}" width="360" height="250" loading="lazy" decoding="async">
+            <img src="../${escapeHtml(post.image)}" alt="${escapeHtml(post.title)}" width="360" height="250" loading="lazy" decoding="async">
             <div class="bl-card-body">
               <h2 class="bl-card-title">${escapeHtml(post.title)}</h2>
             </div>
@@ -143,16 +144,16 @@ function main() {
       .replace("<!-- POSTS -->", cards)
       .replace("<!-- PAGINATION -->", paginationHtml(n, totalPages));
 
-    const file = path.join(DIST, pageFile(n));
+    const file = path.join(BLOG_DIR, pageFile(n));
     fs.writeFileSync(file, html);
     written.push({ file: pageFile(n), posts: slice.length });
   }
 
   /* Remove listing pages left over from a previous, longer run. */
-  for (const name of fs.readdirSync(DIST)) {
+  for (const name of fs.readdirSync(BLOG_DIR)) {
     const m = name.match(/^blogs-(\d+)\.html$/);
     if (m && Number(m[1]) > totalPages) {
-      fs.unlinkSync(path.join(DIST, name));
+      fs.unlinkSync(path.join(BLOG_DIR, name));
       written.push({ file: name, posts: "removed (stale)" });
     }
   }
@@ -160,7 +161,7 @@ function main() {
   fs.writeFileSync(path.join(DIST, "sitemap.xml"), buildSitemap(posts, totalPages));
 
   console.log(`${posts.length} post(s), ${PER_PAGE} per page, ${totalPages} page(s).\n`);
-  for (const w of written) console.log(`  wrote dist/${w.file}  (${w.posts} cards)`);
+  for (const w of written) console.log(`  wrote dist/blog/${w.file}  (${w.posts} cards)`);
   console.log("  wrote dist/sitemap.xml\n");
   console.log("Order, newest first:");
   posts.forEach((p, i) => console.log(`  ${i + 1}. ${p.date}  ${p.title}`));

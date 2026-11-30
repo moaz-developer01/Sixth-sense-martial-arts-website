@@ -1840,6 +1840,7 @@ p { margin: 0 0 1rem; }
 /* ---------- Pagination: numbered pills, #000 on white, centered ---------- */
 .blogs-page .bl-pagination {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   align-items: center;
   gap: 5px;
@@ -1977,8 +1978,8 @@ p { margin: 0 0 1rem; }
 }
 .article-page .ap-toc {
   position: sticky;
-  /* Clears the sticky two-bar header: 44px announcement + 90px nav + 16px gap. */
-  top: 150px;
+  /* Clears the sticky header, plus a 16px gap. */
+  top: calc(var(--ss-header-h) + 16px);
   /* Long posts (japanese-martial-arts-sign has 19 H2s) would otherwise run past
      the bottom of the viewport with no way to reach the last entries. */
   max-height: 70vh;
@@ -2418,203 +2419,104 @@ p { margin: 0 0 1rem; }
 }
 
 /* ============================================================
-   Site header: two-bar design (announcement strip + main nav)
-   Added 2026-11-21, replaces .bl-header and .site-header markup
-   on all 165 pages that carry a header. The old .bl-header /
-   .site-header / .nav-toggle / .site-nav rules above are now
-   unused and can be deleted in a separate pass.
+   Site header: one white bar
+   Every selector carries .ss-header on purpose: page rules such as
+   `.redesign-page p` would beat a single class. Keep the prefix,
+   media-query overrides included.
    ============================================================ */
+:root { --ss-header-h: 76px; }   /* includes the 1px bottom border */
+
 .ss-header {
   position: sticky;
   top: 0;
   z-index: 100;
-  font-family: var(--font-body);
-}
-
-/* ---------- Bar 1: announcement strip ---------- */
-.ss-announce {
   background: #FFFFFF;
-  border-bottom: 1px solid #ECE9E4;
+  border-bottom: 1px solid #E8E8E8;
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  transition: box-shadow 0.2s ease;
 }
-.ss-announce .ss-announce-inner {
-  max-width: 1320px;
-  line-height: 1.5;
+/* main.js adds .is-scrolled once the page has moved. */
+.ss-header.is-scrolled { box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08); }
+
+/* 1140px matches the article, listing and contact content. The footer is
+   1320px, so on wide screens its edges sit further out. */
+.ss-header .ss-bar {
+  max-width: 1140px;
+  height: calc(var(--ss-header-h) - 1px);
   margin: 0 auto;
   padding: 0 26px;
-  /* The strip has no vertical padding to trim -- its height has always come
-     from this min-height. 44px -> 32px is the ~1/3 reduction asked for, and
-     leaves 7px above and below the 18px text line, 9px around the 14px
-     icons, so nothing is cramped and the font is untouched. */
-  min-height: 32px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  /* flex-wrap and min-width:0 are load-bearing. At narrow widths the strip
-     wraps to a second line rather than pushing the document wider, so there
-     is no horizontal scroll however long the announcement text gets. */
-  flex-wrap: wrap;
-  gap: 4px 16px;
-}
-/* SPECIFICITY, load-bearing. .ss-announce-left is a <p>, and the five
-   programme pages load their own stylesheet AFTER this one with a
-   `.redesign-page p` rule at (0,1,1) that beat the plain (0,1,0) class.
-   The strip rendered at 16px/400 with an 18.4px bottom margin there instead
-   of 12px/700, which is why it measured 45px tall on those pages while every
-   other page was 32px. Prefixing with .ss-announce reaches (0,2,0) and wins.
-   Do not drop the prefix. Same trap as the footer; see build-notes.md. */
-.ss-announce .ss-announce-left {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1.5;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: #1A1A1A;
-}
-.ss-announce .ss-announce-left span { font: inherit; letter-spacing: inherit; }
-.ss-announce .ss-tri { flex: 0 0 auto; color: #EA0404; }
-.ss-announce .ss-announce-right {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-.ss-announce .ss-announce-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1.5;
-  color: #1A1A1A;
-  text-decoration: none;
-}
-.ss-announce .ss-announce-link:hover { text-decoration: underline; }
-.ss-announce .ss-ico { flex: 0 0 auto; color: #EA0404; }
-.ss-announce .ss-announce-div {
-  flex: 0 0 auto;
-  width: 1px;
-  height: 18px;
-  background: #D8D4CE;
+  gap: 32px;
 }
 
-/* ---------- Bar 2: main nav ---------- */
-.ss-bar {
-  position: relative;
-  background: #000000;
-  /* NO overflow: hidden HERE. It was added to contain the red wedges, but
-     both wedge pseudo-elements are inset within the bar (top/bottom 0,
-     left/right 0, width 150px) and never needed clipping. What it DID clip
-     was the Programs dropdown, which is absolutely positioned below the bar:
-     the panel rendered at y120..351 while the bar ended at y135, so all but
-     15px of it was invisible. Do not reintroduce it. */
+/* ---------- Wordmark ---------- */
+.ss-header .ss-logo {
+  flex: 0 0 auto;
+  color: #000000;
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
 }
-/* Red angled wedges, left and right. clip-path on pseudo-elements, no images. */
-.ss-bar::before,
-.ss-bar::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  /* 7% of the bar, so the wedges scale with the viewport instead of sitting
-     at a fixed 150px (10.4% at 1440, and far heavier on smaller screens). */
-  width: 7%;
-  z-index: 0;
-  pointer-events: none;
+.ss-header .ss-logo span { display: block; }
+.ss-header .ss-logo-name {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
 }
-/* Two-tone, no images and no blur. 117deg is perpendicular to the clip
-   edge (46px of run over 90px of height), so the darker bands lie parallel
-   to the diagonal rather than cutting across it. Hard stops keep them as
-   distinct slices. Both wedges darken toward the black centre: the left
-   one's dark band sits at its right, the right one's at its left. */
-.ss-bar::before {
-  left: 0;
-  background: linear-gradient(117deg,
-    #EA0404 0 56%, #8B0000 56% 74%, #1A0000 74% 100%);
-  clip-path: polygon(0 0, 100% 0, calc(100% - 46px) 100%, 0 100%);
-}
-.ss-bar::after {
-  right: 0;
-  background: linear-gradient(117deg,
-    #1A0000 0 26%, #8B0000 26% 44%, #EA0404 44% 100%);
-  clip-path: polygon(46px 0, 100% 0, 100% 100%, 0 100%);
-}
-.ss-bar-inner {
-  position: relative;
-  z-index: 1;
-  max-width: 1320px;
-  margin: 0 auto;
-  padding: 0 26px;
-  min-height: 90px;
-  display: flex;
-  align-items: center;
-  gap: 40px;
-}
-.ss-logo { flex: 0 0 auto; display: block; line-height: 0; }
-/* Same transparency correction as the footer logo. images/logo-header.png
-   has 23 of its 768 columns fully transparent on the left, so without this
-   the header wordmark prints 6.5px right of the container edge while the
-   nav, the footer columns and the copyright all sit flush on it. Offset is
-   23/219 of the render height, so it tracks the responsive heights below. */
-.ss-logo img {
-  display: block;
-  --ss-logo-h: 62px;
-  height: var(--ss-logo-h);
-  width: auto;
-  margin-left: calc(var(--ss-logo-h) * -0.105);
+.ss-header .ss-logo-sub {
+  margin-top: 3px;
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #EA0404;
 }
 
 /* ---------- Nav ---------- */
-.ss-nav {
-  flex: 1 1 auto;
+.ss-header .ss-nav {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 40px;
+  gap: 32px;
 }
-.ss-link {
-  position: relative;
+.ss-header .ss-link {
   display: inline-flex;
   align-items: center;
   gap: 7px;
+  margin: 0;
   padding: 6px 0;
   font-family: inherit;
-  font-size: 17px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 500;
   line-height: 1.2;
-  color: #FFFFFF;
+  color: #1A1A1A;
   text-decoration: none;
   background: none;
   border: 0;
   cursor: pointer;
 }
-.ss-link:hover { color: #FF4B4B; }
-.ss-link:focus-visible {
-  outline: 2px solid #FFFFFF;
+.ss-header .ss-link:hover,
+.ss-header .ss-link[aria-current="page"] { color: #EA0404; }
+.ss-header a:focus-visible,
+.ss-header button:focus-visible {
+  outline: 2px solid #121212;
   outline-offset: 3px;
 }
-/* Current page marker: short red underline under the label */
-.ss-nav [aria-current="page"]::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -2px;
-  height: 3px;
-  background: #EA0404;
-  border-radius: 2px;
-}
-.ss-chev { flex: 0 0 auto; transition: transform 0.15s ease; }
-.ss-drop[data-open="true"] .ss-chev,
-.ss-drop:hover .ss-chev { transform: rotate(180deg); }
+.ss-header .ss-chev { flex: 0 0 auto; transition: transform 0.15s ease; }
+.ss-header .ss-drop[data-open="true"] .ss-chev,
+.ss-header .ss-drop:hover .ss-chev { transform: rotate(180deg); }
+/* Heading for the inline list in the mobile panel only. */
+.ss-header .ss-drop-label { display: none; }
 
 /* ---------- Programs dropdown ---------- */
-.ss-drop { position: relative; }
-.ss-drop-menu {
+.ss-header .ss-drop {
+  --ss-drop-gap: 28px;   /* drops the panel just below the header border */
+  position: relative;
+}
+.ss-header .ss-drop-menu {
   /* Hidden with visibility + opacity, NOT display, because display cannot be
      transitioned and the panel has to linger ~200ms after the pointer leaves
      so a diagonal path into it does not drop it. pointer-events: none keeps
@@ -2624,247 +2526,155 @@ p { margin: 0 0 1rem; }
   pointer-events: none;
   transition: opacity 0.16s ease 0.2s, visibility 0s linear 0.36s;
   position: absolute;
-  top: calc(100% + 14px);
+  top: calc(100% + var(--ss-drop-gap));
   left: 0;
   z-index: 200;
   min-width: 248px;
   padding: 8px 0;
-  background: #141414;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #FFFFFF;
+  border: 1px solid #E8E8E8;
   border-radius: 8px;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
 }
-/* Invisible bridge across the 14px gap between the trigger and the panel.
-   It is part of the panel, so the pointer stays inside .ss-drop the whole
-   way down and :hover never lapses. Height must match the gap in top. */
-.ss-drop-menu::before {
+/* Invisible bridge across the gap between the trigger and the panel. It is
+   part of the panel, so the pointer stays inside .ss-drop the whole way down
+   and :hover never lapses. The extra 1px covers the panel's top border, which
+   absolute positioning starts inside. Nothing above this may set
+   overflow: hidden, or the panel is clipped. */
+.ss-header .ss-drop-menu::before {
   content: "";
   position: absolute;
-  top: -14px;
-  left: 0;
-  right: 0;
-  height: 14px;
+  top: calc(-1px - var(--ss-drop-gap));
+  left: -1px;
+  right: -1px;
+  height: calc(var(--ss-drop-gap) + 1px);
 }
 /* NB not .ss-drop:focus-within -- that matches when the TRIGGER has focus,
    which made Escape close the panel and instantly reopen it as focus
    returned. data-open covers the keyboard case. */
-/* An explicit close (Escape, outside click, toggling shut) dismisses at
-   once. The 200ms hold exists only to forgive pointer travel across the
-   gap; a keyboard user pressing Escape expects it gone immediately. */
-.ss-drop[data-instant] .ss-drop-menu { transition: none; }
-.ss-drop:hover .ss-drop-menu,
-.ss-drop[data-open="true"] .ss-drop-menu {
+.ss-header .ss-drop:hover .ss-drop-menu,
+.ss-header .ss-drop[data-open="true"] .ss-drop-menu {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
   transition: opacity 0.16s ease 0s, visibility 0s linear 0s;
 }
-.ss-drop-menu a {
+/* An explicit close (Escape, outside click, toggling shut) dismisses at
+   once. The 200ms hold exists only to forgive pointer travel. */
+.ss-header .ss-drop[data-instant] .ss-drop-menu { transition: none; }
+.ss-header .ss-drop-menu a {
   display: block;
-  padding: 14px 22px;
-  border-left: 3px solid transparent;
+  padding: 12px 22px;
   font-size: 15px;
   font-weight: 500;
-  color: #FFFFFF;
+  line-height: 1.5;
+  color: #1A1A1A;
   text-decoration: none;
   white-space: nowrap;
-  transition: color 0.14s ease, background-color 0.14s ease, border-left-color 0.14s ease;
 }
-.ss-drop-menu a:hover,
-.ss-drop-menu a:focus-visible {
-  color: #FF4B4B;
-  background: rgba(234, 4, 4, 0.1);
-  border-left-color: #EA0404;
-}
-.ss-drop-menu a:focus-visible {
-  outline: 2px solid #FFFFFF;
-  outline-offset: -2px;
-}
+.ss-header .ss-drop-menu a:hover,
+.ss-header .ss-drop-menu a:focus-visible { color: #EA0404; }
+.ss-header .ss-drop-menu a:focus-visible { outline-offset: -2px; }
 
-/* ---------- Right-hand actions ---------- */
-.ss-actions {
-  flex: 0 0 auto;
-  display: flex;
-  align-items: center;
-  gap: 22px;
-}
-.ss-actions-div {
-  width: 1px;
-  height: 34px;
-  background: rgba(255, 255, 255, 0.22);
-}
-.ss-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 16px 34px;
-  background: #EA0404;
+/* ---------- Book Now ---------- */
+.ss-header .ss-cta {
+  padding: 12px 26px;
+  background: #121212;
   border-radius: 50px;
   font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
   color: #FFFFFF;
   text-decoration: none;
   white-space: nowrap;
 }
-.ss-cta:hover { background: #C40303; }
-.ss-cta:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 3px; }
-.ss-arrow { flex: 0 0 auto; }
-
-/* The duplicate CTA that lives inside the nav panel is hidden by default and
-   revealed by the <=900px block below, where .ss-actions (and with it the
-   desktop CTA) is display: none.
-
-   This declaration USED TO SIT AFTER that media query, at equal specificity
-   (0,2,0), so source order made it win at every width: the mobile Book Now
-   button was unreachable on every viewport of 900px and under, on all 168
-   pages, despite the media query's own comment saying it "stays reachable".
-   Found on 2026-11-27 while click-testing the CTA targets. Same shape as the
-   specificity traps logged in build-notes: keep this one BEFORE the override,
-   not after. */
-.ss-nav .ss-cta-mobile { display: none; }
+.ss-header .ss-cta:hover { background: #EA0404; }
 
 /* ---------- Hamburger, hidden on desktop ---------- */
-.ss-burger {
+.ss-header .ss-burger {
   display: none;
   flex: 0 0 auto;
-  margin-left: auto;
-  width: 46px;
-  height: 40px;
-  padding: 9px 8px;
+  width: 44px;
+  height: 44px;
+  margin-right: -8px;   /* lines the bars up with the gutter */
+  padding: 13px 8px;
   background: none;
   border: 0;
   cursor: pointer;
 }
-.ss-burger span {
+.ss-header .ss-burger span {
   display: block;
   height: 2px;
-  background: #FFFFFF;
+  background: #000000;
   border-radius: 2px;
 }
-.ss-burger span + span { margin-top: 6px; }
-.ss-burger:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+.ss-header .ss-burger span + span { margin-top: 6px; }
 
-/* ---------- Below 900px: hamburger + full-width panel ---------- */
+/* ---------- 900px and below: hamburger + full-width panel ---------- */
 @media (max-width: 900px) {
-  .ss-bar::before,
-  .ss-bar::after { width: 96px; }
-  .ss-bar-inner {
-    flex-wrap: wrap;
-    min-height: 74px;
-    gap: 12px;
-  }
-  .ss-logo img { --ss-logo-h: 50px; }
-  .ss-burger { display: block; }
-  .ss-actions { display: none; }
+  .ss-header .ss-burger { display: block; }
 
-  .ss-nav {
+  /* Hangs below the bar, so opening it never moves the page, and scrolls on
+     its own when the screen is too short for it. */
+  .ss-header .ss-nav {
     display: none;
-    order: 3;
-    flex: 1 0 100%;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: calc(100vh - var(--ss-header-h));
+    max-height: calc(100dvh - var(--ss-header-h));
+    overflow-y: auto;
     flex-direction: column;
     align-items: stretch;
-    justify-content: flex-start;
     gap: 0;
-    padding: 6px 0 18px;
-    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 8px 26px 24px;
+    background: #FFFFFF;
+    border-top: 1px solid #E8E8E8;
+    border-bottom: 1px solid #E8E8E8;
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.08);
   }
-  .ss-nav.is-open { display: flex; }
-  .ss-link {
-    padding: 13px 2px;
-    font-size: 16px;
+  /* The homepage address strip sits above the header (up to 57px on phones),
+     so its panel starts lower and needs that much less height. */
+  .topbar + .ss-header .ss-nav {
+    max-height: calc(100vh - var(--ss-header-h) - 60px);
+    max-height: calc(100dvh - var(--ss-header-h) - 60px);
   }
-  .ss-nav [aria-current="page"]::after {
-    right: auto;
-    width: 34px;
-    bottom: 6px;
-  }
-  /* Programs list sits open inline rather than as a floating panel */
-  .ss-drop { position: static; }
-  .ss-drop-toggle { display: none; }
-  .ss-drop-menu::before { content: none; }
-  .ss-drop-menu,
-  .ss-drop:hover .ss-drop-menu,
-  .ss-drop[data-open="true"] .ss-drop-menu {
-    display: block;
+  .ss-header .ss-nav.is-open { display: flex; }
+  .ss-header .ss-link { padding: 12px 0; font-size: 16px; }
+
+  /* Programs sits open inline, under a plain label instead of the button. */
+  .ss-header .ss-drop { position: static; }
+  .ss-header .ss-drop-toggle { display: none; }
+  .ss-header .ss-drop-label { display: block; cursor: default; }
+  .ss-header .ss-drop-label:hover { color: #1A1A1A; }
+  .ss-header .ss-drop-toggle[aria-current="page"] + .ss-drop-label { color: #EA0404; }
+  .ss-header .ss-drop-menu::before { content: none; }
+  .ss-header .ss-drop-menu,
+  .ss-header .ss-drop:hover .ss-drop-menu,
+  .ss-header .ss-drop[data-open="true"] .ss-drop-menu {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
     transition: none;
     position: static;
-    transform: none;
     min-width: 0;
     padding: 0 0 6px 14px;
-    background: none;
     border: 0;
-    border-left: 2px solid rgba(234, 4, 4, 0.55);
+    border-left: 1px solid #E8E8E8;
     border-radius: 0;
     box-shadow: none;
   }
-  .ss-drop-menu a { padding: 10px 8px; font-size: 15px; border-left: 0; }
-  /* The CTA moves into the panel so it stays reachable */
-  .ss-nav .ss-cta-mobile {
-    display: inline-flex;
-    align-self: flex-start;
-    margin-top: 14px;
-  }
+  .ss-header .ss-drop-menu a { padding: 10px 0; }
+  .ss-header .ss-cta { align-self: flex-start; margin-top: 14px; }
 }
 
-/* ---------- Below 600px: drop the email, keep the phone ---------- */
-@media (max-width: 600px) {
-  /* One row, two sides. The strip used to be allowed to wrap, which at 320px
-     stacked the phone under the announcement and grew the bar from 33px to
-     42.5px. nowrap keeps it on one line; the left side carries min-width: 0
-     so it shrinks rather than pushing the document wider. */
-  .ss-announce .ss-announce-inner { padding: 0 16px; gap: 10px; flex-wrap: nowrap; }
-  /* Both sides take their type from ONE declaration. The phone is a separate
-     <a>, so it never inherited the left side's size and was rendering 12px
-     against the left's 10px (9px under 380px) -- the mismatch was structural,
-     not a stray override, so the fix is a shared rule rather than a patch on
-     the link. Anything added here must list both selectors. */
-  .ss-announce .ss-announce-left,
-  .ss-announce .ss-announce-link {
-    font-size: 11px;
-    font-weight: 700;
-    line-height: 1.5;
-    letter-spacing: 0.01em;
-    color: #1A1A1A;
-  }
-  .ss-announce .ss-announce-left { gap: 6px; }
-  /* Tightens the two bullet separators without touching the glyphs. */
-  .ss-announce .ss-announce-left span { word-spacing: -0.5px; }
-  .ss-announce .ss-announce-right { flex: 0 0 auto; }
-  .ss-announce .ss-announce-link { gap: 6px; white-space: nowrap; }
-  /* Icons scale with the smaller type instead of staying at their desktop
-     px attributes, which left the 14px phone icon taller than its own label. */
-  .ss-announce .ss-tri { width: 7px; height: 9px; }
-  .ss-announce .ss-ico { width: 11px; height: 11px; }
-  .ss-announce .ss-announce-email { display: none; }
-  .ss-announce .ss-announce-div { display: none; }
-  .ss-bar-inner { padding: 0 16px; }
-  .ss-bar::before,
-  .ss-bar::after { width: 64px; }
-  .ss-logo img { --ss-logo-h: 42px; max-width: 100%; }
-}
-/* Nothing in the header may establish a min-width wider than the screen. */
-.ss-bar-inner,
-.ss-nav,
-.ss-actions { min-width: 0; }
-.ss-announce .ss-announce-left span { overflow-wrap: anywhere; }
-/* The old rule here dropped the left side alone to 9px while the phone stayed
-   at 12px, which is what made the two sides look like different typefaces.
-   Both sides now scale together from the 600px block above, so there is
-   nothing left to shrink on its own.
-
-   Instead, the string itself gets shorter at the very bottom of the range.
-   At 11px the left side measures 209.6px and the phone 105.3px, so with the
-   10px gap the pair needs 324.9px of content box and fits down to a 357px
-   viewport. Below that the announcement wrapped onto a second line and the
-   bar grew from 33px to 42.5px. Dropping " * COPPELL" -- and nothing else --
-   keeps one row at 320px with the type identical on both sides. */
-@media (max-width: 359px) {
-  .ss-announce .ss-announce-city { display: none; }
+/* Same breakpoint at which the footer narrows its gutter. */
+@media (max-width: 640px) {
+  .ss-header .ss-bar,
+  .ss-header .ss-nav { padding-left: 16px; padding-right: 16px; }
 }
 
 /* ============================================================
@@ -3860,43 +3670,6 @@ p { margin: 0 0 1rem; }
   .card-grid .card-wide { grid-column: span 2; }
 }
 
-/* ---------- Header wedges below the hamburger breakpoint ----------
-   Dropped rather than shrunk. The bar grows to fit the open mobile menu, and
-   the wedges are top:0/bottom:0, so they stretch into tall red triangles
-   beside the links. At 7% they would also be only 26px wide at 375px while
-   the diagonal offset is 46px, which inverts the shape. */
-@media (max-width: 900px) {
-  .ss-bar::before,
-  .ss-bar::after { display: none; }
-}
-
-/* Keep a clear channel between the wordmark and "Home" once the container
-   stops growing and the centred nav starts drifting left. Measured without
-   this: 146px at 1150px and above, but 88px at 1024 and 36px at 920, which
-   is the crowding the design brief describes. */
-@media (max-width: 1150px) and (min-width: 1000px) {
-  .ss-nav { justify-content: flex-start; padding-left: 60px; }
-}
-/* 901-999px: the bar is already full here, and the wider 40px gaps push
-   "Contact" under the BOOK NOW button. Fall back to the tighter spacing
-   so nothing collides, keeping as much of the logo channel as fits. */
-@media (max-width: 999px) and (min-width: 901px) {
-  .ss-bar-inner { gap: 24px; }
-  .ss-nav { gap: 28px; justify-content: flex-start; padding-left: 24px; }
-}
-
-/* ---------- Announcement strip: drop the email a little earlier ----------
-   With the strip at 32px the wrap is visible, and between 610px and 669px
-   the left text plus phone plus email do not fit on one line, so the bar
-   grew back to 43px -- exactly what this change was meant to remove. The
-   email and its divider now go at 670px instead of 600px. Only those two
-   move: the rest of the 600px block (logo height, bar padding) still
-   applies at 600px, so the black bar is untouched. */
-@media (max-width: 670px) {
-  .ss-announce .ss-announce-email,
-  .ss-announce .ss-announce-div { display: none; }
-}
-
 /* ---------- Footer CTA below the wedge breakpoint ----------
    The wedge is already display:none under 1000px, so the CTA comes out of
    its absolute position and back into the grid as a full-width block. */
@@ -3930,14 +3703,6 @@ p { margin: 0 0 1rem; }
    .ss-fcol would otherwise reset padding-left. */
 .ss-footer .ss-fcol-brand { padding-left: 0; }
 
-/* The footer drops to a 16px gutter at 640px but the header holds 26px until
-   600px, so between 601 and 640 the two were 10px out of step. Match the
-   header gutter to the footer boundary. Padding only: the logo height still
-   steps at 600px as before. */
-@media (max-width: 640px) {
-  .ss-bar-inner { padding-left: 16px; padding-right: 16px; }
-}
-
 /* ---------- Footer grid: keep the columns clear of the CTA ----------
    The CTA is absolutely positioned against the VIEWPORT right edge, width
    max(200px, 14vw), while the grid is a centred 1320px container. At 1140px
@@ -3970,14 +3735,6 @@ p { margin: 0 0 1rem; }
    The header is position: sticky, so a jump to #enquiry-form would park the
    section heading underneath it. scroll-margin-top keeps the heading clear.
 
-   Measured header heights, not guessed: 123px above 900px (33px
-   announcement strip + 90px bar), 107px from 321 to 900 (33 + 74), and
-   117px at 320 and below, where the announcement strip wraps to 43px.
-   Plus 20px of breathing room at each. The variable is declared here
-   rather than inline so the three breakpoints stay together and match the
-   header's own. */
-:root { --ss-header-h: 123px; }
-@media (max-width: 900px) { :root { --ss-header-h: 107px; } }
-@media (max-width: 320px) { :root { --ss-header-h: 117px; } }
-
+   --ss-header-h is set with the header styles. The extra 20px is
+   breathing room. */
 #enquiry-form { scroll-margin-top: calc(var(--ss-header-h) + 20px); }

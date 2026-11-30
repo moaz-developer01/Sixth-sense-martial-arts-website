@@ -122,7 +122,7 @@
 })();
 
 /* ---------------------------------------------------------------
-   Site header (two-bar design, added 2026-11-21)
+   Site header
    Hamburger panel below 900px, Programs dropdown on click/keyboard,
    Escape closes. Hover opening is pure CSS; this layer exists so the
    trigger is a real button with a truthful aria-expanded.
@@ -130,6 +130,16 @@
    collide with them.
    --------------------------------------------------------------- */
 (function () {
+  /* Shadow once the page has scrolled. */
+  var header = document.querySelector(".ss-header");
+  function markScrolled() {
+    header.classList.toggle("is-scrolled", window.pageYOffset > 0);
+  }
+  if (header) {
+    window.addEventListener("scroll", markScrolled, { passive: true });
+    markScrolled();
+  }
+
   var burger = document.getElementById("ss-burger");
   var nav = document.getElementById("ss-nav");
   var drop = document.querySelector(".ss-drop");
@@ -151,15 +161,9 @@
       burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     });
 
-    /* Following a link closes the panel. This matters most for a same-page
-       anchor such as the Book Now CTA on contact.html: the open panel is
-       in normal flow, so it makes the sticky header 533px tall on a phone
-       and pushes the page down with it. Jumping to #enquiry-form while it is
-       open parks the form underneath the menu, and closing the menu
-       afterwards then shifts the page up by the panel's height, leaving the
-       form off screen entirely. Closing here runs before the browser
-       computes the jump, so the header is back to its normal height and the
-       target's scroll-margin-top lands correctly. */
+    /* Following a link closes the panel. Without this, a same-page link such
+       as Book Now on the contact page would leave the open panel covering
+       the form it jumps to. */
     nav.addEventListener("click", function (e) {
       var a = e.target.closest ? e.target.closest("a[href]") : null;
       if (a && nav.contains(a)) closeNav();

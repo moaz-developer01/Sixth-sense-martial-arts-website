@@ -333,6 +333,16 @@ which should print exactly one line.
 
 ## The site header is duplicated in every page and must be edited everywhere
 
+**Replaced 2026-11-30 with one white bar.** It is 76px tall including its
+border, with a text wordmark instead of the logo image. The footer still uses
+the logo. The announcement strip and red wedges are gone. The header is 1140px
+wide, like the article, listing and contact content. The footer is 1320px.
+`main.js` adds `.is-scrolled` for the shadow. Keep the `.ss-header` prefix on
+every header selector. `--ss-header-h` sets the bar height, the article contents
+offset and the enquiry form offset. `--ss-drop-gap` sets both the dropdown gap
+and its hover bridge. The homepage address strip (`.topbar`) is separate.
+Where the notes below differ, this paragraph is current.
+
 **Replaced 2026-11-21 with the two-bar design** (white announcement strip over a
 black nav bar with red clip-path wedges). The markup lives in **165 separate
 HTML files** and nothing generates it.
@@ -377,7 +387,8 @@ footer added.**
    `<page>.js`. **Any page carrying the header must load `main.js`.**
 3. **Bump `?v=` in the same commit** (see the section above). This pass went
    `v=53` to `v=54`.
-4. **The sticky header is 134px tall** (44 + 90). Anything positioned against
+4. **The sticky header was 134px tall** (44 + 90); it is now 76px, set by
+   `--ss-header-h`. Anything positioned against
    the top of the viewport has to clear it — `.article-page .ap-toc` was moved
    from `top: 120px` to `top: 150px` for exactly this reason. Check for others
    before changing the header's height.

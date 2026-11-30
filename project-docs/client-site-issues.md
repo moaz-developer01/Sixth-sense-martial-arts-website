@@ -19522,6 +19522,14 @@ placeholder.
 
 ### 66. Two WordPress placeholder pages, live and indexable, linked from a published article — SEO, CONTENT — **High**
 
+> **CORRECTION, 30 November 2026: do not delete `/landing-page/` because of this
+> entry.** It is not empty. The live page is a full free-trial sales page with a
+> video and LeadConnector form `dVlLp1wm2gMSBE7TytnS`. Eight live posts link to
+> it. `/dummy-page/` has the same form. Other entries in this file that call
+> `/landing-page/` empty are wrong too. Because of that mistake, most links to
+> it were turned into plain text in the rebuild. The client must confirm whether
+> ads or forms use either page. The findings below are the original record.
+
 `/top-ten-martial-arts-for-self-defense/` contains two internal links whose
 anchor text is the business's own name, **"Sixth Sense Martial Arts"**. They
 point at:

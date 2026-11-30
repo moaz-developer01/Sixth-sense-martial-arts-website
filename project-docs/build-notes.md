@@ -94,36 +94,19 @@ A second correction added structure that was missing from the original brief:
 
 **Unresolved conflict, flagged rather than silently resolved:** the brief asks for "Closing + Footer" to total 616px, but the closing section's own image is specified at 550x732, which alone is larger than that budget. By hand-calculation (not a live measurement): the sixteen sections with forced heights sum to approximately 7492px; adding a header at ~62px brings it to ~7554px. The closing section plus footer, sized naturally around their real content (the 732px-tall image dominates), comes to roughly 1090px rather than 616px. That puts the estimated total around **8580-8600px**, about 470-490px over the 8107px target, and that gap is attributable entirely to this one conflict. This is a hand calculation using the exact CSS values, not a rendered measurement; ask for `document.body.scrollHeight` in a real browser at 1432px width for the authoritative number.
 
-## Internal links are file-relative for local `file://` preview
+## Internal links use the live addresses (changed 2026-11-30)
 
-All internal `href` values in `dist/` point at `*.html` files relative to the
-page (`best-martial-arts.html`, `privacy-policy.html`, `terms-of-service.html`,
-`adult-bjj-classes.html`, …) rather than at clean URLs (`/best-martial-arts/`).
-Root-relative paths resolve against the drive root under `file:///D:/…`, which
-broke every internal link when previewing without a server.
+Links use the public address (`/adult-bjj-classes/`, `/blogs/page/2/`), and
+CSS, scripts and images use paths from the site root (`/styles.css`,
+`/images/logo.png`). Never put `blog/`, `services/` or `.html` in a link.
+`dist/.htaccess` loads the file from its folder without changing the address.
 
-**At deploy time**, switch these back to clean URLs to match the canonical tags
-and the live site's URL structure:
+The exception is `/coach.html`, left as it was until the client decides.
 
-| Local (now)                    | Deploy to                   |
-| ------------------------------ | --------------------------- |
-| `best-martial-arts.html`       | `/best-martial-arts/`       |
-| `blogs.html`                   | `/blogs/`                   |
-| `adult-bjj-classes.html`       | `/adult-bjj-classes/`       |
-| `adult-muay-thai-classes.html` | `/adult-muay-thai-classes/` |
-| `kids-bjj-classes.html`        | `/kids-bjj-classes/`        |
-| `teen-bjj-classes.html`        | `/teen-bjj-classes/`        |
-| `teen-muay-thai-classes.html`  | `/teen-muay-thai-classes/`  |
-| `privacy-policy.html`          | `/privacy-policy/`          |
-| `terms-of-service.html`        | `/terms-and-conditions/`    |
-
-The canonical tags already point at the live clean URLs and were left untouched.
-`dist/.htaccess` has the rewrite that serves `/best-martial-arts/` from
-`best-martial-arts.html`, so clean URLs work on the server either way.
-
-Note: the footer "Terms of Service" link targets `terms-of-service.html`, which
-is the file that exists in `dist/`. The live site uses `/terms-and-conditions/`.
-Either rename the file or map it in `.htaccess` before launch.
+Opening a file directly from disk no longer works. Preview with
+`php -S localhost:8000 router.php`. If an address rule changes in
+`dist/.htaccess`, change `router.php` to match. Tracking fires in local
+previews too, so block it when testing.
 
 ## The blog listing is generated - never edit dist/blogs.html by hand
 
@@ -159,14 +142,12 @@ later pages are `blogs-2.html` onward with `rel="prev"` / `rel="next"` and a
 canonical pointing at their own URL. Listing pages left over from a previous,
 longer run are deleted automatically.
 
-`dist/blogs-template.html` is the shell the script fills, via three markers:
+`dist/blog/blogs-template.html` is the shell the script fills, via three markers:
 `<!-- HEAD-LINKS -->`, `<!-- POSTS -->` and `<!-- PAGINATION -->`. Edit the
 template to change the listing's layout, then re-run the script.
 
-**Note:** the template lives in `dist/` as specified, which means it is
-publicly reachable at `/blogs-template.html` and would render as a broken page
-with visible markers. Before launch, either move it out of `dist/` (and update
-`TEMPLATE_FILE` in the script) or block it in `robots.txt` and `.htaccess`.
+**Note:** the template is in `dist/blog/`. `dist/.htaccess` sends direct
+requests for it to an address that returns the 404 page.
 
 ## Blog posts carry no tag section (standing rule)
 
@@ -240,41 +221,59 @@ Every page's header "Home" link and header logo point at `index.html`, as does
 the "Back to Home" button on the four stub pages. `build-blog.js` lists `/` at
 priority 1.0 - the single highest value in `sitemap.xml`.
 
-## Deployment: switching internal links to clean URLs
+## Tracking (added 2026-11-30)
 
-Locally, every internal link uses the `.html` form (`index.html`,
-`adult-bjj-classes.html`, `blogs-2.html`, ...) so the site works when files are
-opened straight from the filesystem.
+Every page except `coach.html` (on hold) carries:
 
-**At deploy time, rewrite internal links back to clean URLs:**
+- **Placed directly:** GTM-59STFLVB, plus GT-TWD6JX4D and AW-16650946865 through
+  one shared gtag.js load. GTM does not load either of those two IDs.
+- **Loaded by GTM:** Meta Pixel 2299756260388351. Do not also hardcode it, or
+  page views are counted twice.
 
-| local form | deployed form |
-|---|---|
-| `index.html` | `/` |
-| `adult-bjj-classes.html` | `/adult-bjj-classes/` |
-| `blogs.html` | `/blogs/` |
-| `blogs-2.html` | `/blogs/page/2/` |
-| `some-post.html` | `/some-post/` |
+New pages must copy both blocks: one in `<head>`, one just after `<body>`.
 
-`index.html` then serves at `/` automatically via `DirectoryIndex`, and the
-`.htaccess` clean-URL rule serves `/some-post/` from `some-post.html`.
+## Prepared for launch: on hold for the client (2026-11-30)
 
-**No canonical changes are needed.** Every canonical, `og:url`, JSON-LD `@id` /
-`url` / `item`, and every `<loc>` in `sitemap.xml` already uses the clean
-absolute form (`https://sixthsensemma.com/`, `https://sixthsensemma.com/blogs/`,
-...). None of them contain `.html`.
+**Nothing in this section has been applied.**
 
-Two things to handle in that same pass:
+**Category redirects.** Add to `dist/.htaccess` just after the `blogs/page/1` rule:
 
-- **Pagination URLs differ in shape, not just suffix.** `blogs-2.html` maps to
-  `/blogs/page/2/`, not `/blogs-2/`. The `.htaccess` rule as written would serve
-  `/blogs-2/` but not `/blogs/page/2/`, so either add a rewrite for
-  `^blogs/page/(\d+)/?$ -> /blogs-$1.html`, or the canonical/`rel` URLs on the
-  listing pages will point somewhere that 404s.
-- **Consider a 301 from `/index.html` to `/`** so the homepage isn't reachable
-  at two URLs. The canonical already names `/`, so this is tidiness rather than
-  an SEO risk. Match on `THE_REQUEST` rather than the rewritten path, otherwise
-  the redirect loops against `DirectoryIndex`.
+```apache
+RewriteRule ^category/(blog|martial-arts|uncategorized)(/.*)?$ /blogs/ [R=301,L]
+```
+
+**Landing, thank-you and dummy pages.** Rebuild or redirect each one once the
+client answers. Do not redirect `/thank-you/` before checking where the form
+sends people and whether an ad conversion uses that address.
+
+**LeadConnector embed**, exactly as on the live homepage, five programme pages,
+landing page and dummy page. Confirm the form is active before using it. It
+would replace the six `#trial-form` forms. The contact form needs its own
+decision, because this form may not suit general enquiries.
+
+```html
+<iframe
+  src="https://api.leadconnectorhq.com/widget/form/dVlLp1wm2gMSBE7TytnS"
+  style="width:100%;height:100%;border:none;border-radius:3px"
+  id="inline-dVlLp1wm2gMSBE7TytnS"
+  data-layout="{'id':'INLINE'}"
+  data-trigger-type="alwaysShow"
+  data-trigger-value=""
+  data-activation-type="alwaysActivated"
+  data-activation-value=""
+  data-deactivation-type="neverDeactivate"
+  data-deactivation-value=""
+  data-form-name="Sixthsense Landing Page Form"
+  data-height="885"
+  data-layout-iframe-id="inline-dVlLp1wm2gMSBE7TytnS"
+  data-form-id="dVlLp1wm2gMSBE7TytnS"
+  title="Sixthsense Landing Page Form"
+></iframe>
+<script src="https://link.msgsndr.com/js/form_embed.js"></script>
+```
+
+**Placeholders.** Nothing links to `dist/blog/blog.html` or
+`dist/terms-of-service.html`. Both can be deleted once approved.
 
 ## Bump `?v=` on every page whenever dist/styles.css changes (standing rule)
 
@@ -309,11 +308,11 @@ would have served a stale stylesheet indefinitely. All 168 files were put on
 ### Why this is a find-and-replace and not a build step
 
 `project-docs/build-blog.js` does **not** write the stylesheet link. It reads
-`dist/blogs-template.html` and substitutes content markers, so the link comes
+`dist/blog/blogs-template.html` and substitutes content markers, so the link comes
 from the template verbatim. That means:
 
 - The 16 generated listing pages inherit whatever version
-  `dist/blogs-template.html` carries, so bumping the template and re-running the
+  `dist/blog/blogs-template.html` carries, so bumping the template and re-running the
   build covers all of them in one edit.
 - Every other page — the 150 article and programme pages — holds its own copy
   of the string and has to be rewritten directly.
@@ -339,11 +338,11 @@ black nav bar with red clip-path wedges). The markup lives in **165 separate
 HTML files** and nothing generates it.
 
 **`project-docs/build-blog.js` does NOT write the header.** It reads
-`dist/blogs-template.html` and substitutes content markers, exactly as with the
+`dist/blog/blogs-template.html` and substitutes content markers, exactly as with the
 stylesheet link. So:
 
 - The **16 generated listing pages** inherit the header from
-  `dist/blogs-template.html`. Edit the template, re-run the build, done.
+  `dist/blog/blogs-template.html`. Edit the template, re-run the build, done.
 - The **149 other pages** each hold their own copy and must be rewritten
   directly.
 
@@ -396,7 +395,7 @@ expect zero hits.
 
 Replaced 2026-11-21 with the five-column design (`.ss-footer`). Same situation
 as the header: **`project-docs/build-blog.js` does not inject the footer.** It
-reads `dist/blogs-template.html` and substitutes `<!-- POSTS -->`,
+reads `dist/blog/blogs-template.html` and substitutes `<!-- POSTS -->`,
 `<!-- PAGINATION -->` and `<!-- HEAD-LINKS -->` only. The 16 listing pages
 therefore inherit the footer from the template — edit the template, then
 rebuild — and the other 149 pages each carry their own copy.

@@ -32,26 +32,17 @@ router.php       Optional PHP preview router
 
 ## Preview locally
 
-Internal links use the `.html` form, so the simplest preview is to open
-`dist/index.html` directly in a browser. Every page and link works from the
-filesystem.
-
-To preview over HTTP instead, serve the `dist/` folder with any static server:
-
 ```sh
-npx --yes http-server dist -p 8000
-# or
-python -m http.server 8000 --directory dist
+php -S localhost:8000 router.php
 ```
 
-Then open <http://localhost:8000>.
-
-(`php -S localhost:8000 router.php` also works for the homepage, but the router
-serves from the repo root, not from `dist/`.)
+Then open <http://localhost:8000>. Pages load at their live addresses, such as
+`/adult-bjj-classes/`. Opening the HTML files directly, or using a plain static
+server, will not work. Tracking fires in local previews too.
 
 ## Adding a blog post
 
-1. Add the post's `.html` file to `dist/`. Copy an existing post's structure so
+1. Add the post's `.html` file to `dist/blog/`. Link to pages by live address. Copy an existing post's structure so
    the header, footer and article layout stay identical.
 2. Add an entry to `project-docs/posts.json`:
    ```json
@@ -74,17 +65,12 @@ Never edit `blogs.html`, `blogs-2.html`, `blogs-3.html` or `sitemap.xml` by hand
 the script overwrites them. It adds more listing pages automatically as posts are
 added.
 
-## Deployment note: clean URLs
+## Deployment note: addresses
 
-Internal links currently use the `.html` form (`adult-bjj-classes.html`,
-`blogs-2.html`, …) so the site can be previewed straight from the filesystem.
-The live site uses clean URLs (`/adult-bjj-classes/`, `/blogs/page/2/`, …), and
-every page's canonical tag already points at the clean URL.
-
-**At deploy time, internal links need switching to clean URLs**, with server
-rewrites (or redirects) so each clean URL serves its `.html` file. The full
-mapping, including the listing pages and the `terms-of-service` /
-`terms-and-conditions` mismatch, is in
+Upload the contents of `dist/`, including the hidden `.htaccess` file, to the
+domain's web root. `.htaccess` keeps every live address the same while loading
+files from `blog/` and `services/`. Items waiting on the client are under
+"Prepared for launch" in
 [`project-docs/build-notes.md`](project-docs/build-notes.md).
 
 ## Problems found on the live site

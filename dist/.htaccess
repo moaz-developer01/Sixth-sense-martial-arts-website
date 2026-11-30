@@ -1,15 +1,54 @@
 Options -MultiViews
 DirectoryIndex index.html
+ErrorDocument 404 /404.html
 
 RewriteEngine On
+
+# www to bare domain, then http to https
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
 RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
-# Clean URLs: serve /best-martial-arts/ (and any other page) from its .html file
+# Public addresses never show blog/, services/ or .html. A direct request for
+# a file goes to its public address. THE_REQUEST is what the visitor asked
+# for, so the internal rewrites further down cannot loop through these.
+RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
+RewriteRule ^index\.html$ / [R=301,L]
+RewriteCond %{THE_REQUEST} \s/(contact|privacy-policy|terms-and-conditions)\.html[\s?]
+RewriteRule ^([a-z-]+)\.html$ /$1/ [R=301,L]
+RewriteCond %{THE_REQUEST} \s/blog/blogs\.html[\s?]
+RewriteRule ^blog/blogs\.html$ /blogs/ [R=301,L]
+RewriteCond %{THE_REQUEST} \s/blog/blogs-[0-9]+\.html[\s?]
+RewriteRule ^blog/blogs-([0-9]+)\.html$ /blogs/page/$1/ [R=301,L]
+RewriteCond %{THE_REQUEST} \s/(blog|services)/[a-z0-9-]+\.html[\s?]
+RewriteRule ^(?:blog|services)/([a-z0-9-]+)\.html$ /$1/ [R=301,L]
+
+# blog/ and services/ are storage folders, not pages. These match the live site.
+RewriteRule ^blog/?$ /blogs/ [R=301,L]
+RewriteRule ^services/?$ - [R=404,L]
+RewriteRule ^blogs/page/1/?$ /blogs/ [R=301,L]
+
+# Add the trailing slash, as the live site does
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteCond %{DOCUMENT_ROOT}/$1.html -f
-RewriteRule ^(.+?)/?$ /$1.html [L]
+RewriteRule ^([a-z0-9-]+|blogs/page/[0-9]+)$ /$1/ [R=301,L]
+
+# Blog listing and its numbered pages
+RewriteRule ^blogs/$ /blog/blogs.html [L]
+RewriteCond %{DOCUMENT_ROOT}/blog/blogs-$1.html -f
+RewriteRule ^blogs/page/([0-9]+)/$ /blog/blogs-$1.html [L]
+
+# Top-level pages, then programme pages, then blog posts. The address in the
+# browser does not change. "blogs-*" keeps the listing files and the template
+# from also answering at /blogs-2/ and so on.
+RewriteRule ^(contact|privacy-policy|terms-and-conditions)/$ /$1.html [L]
+RewriteCond %{DOCUMENT_ROOT}/services/$1.html -f
+RewriteRule ^([a-z0-9-]+)/$ /services/$1.html [L]
+RewriteCond $1 !^blogs(-|$)
+RewriteCond %{DOCUMENT_ROOT}/blog/$1.html -f
+RewriteRule ^([a-z0-9-]+)/$ /blog/$1.html [L]
 
 <IfModule mod_headers.c>
   Header set X-Content-Type-Options "nosniff"

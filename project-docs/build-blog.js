@@ -4,7 +4,7 @@
  *
  *   node project-docs/build-blog.js
  *
- * Reads  : project-docs/posts.json, dist/blogs-template.html
+ * Reads  : project-docs/posts.json, dist/blog/blogs-template.html
  * Writes : dist/blog/blogs.html, dist/blog/blogs-2.html, ... and dist/sitemap.xml
  *
  * Plain Node, no dependencies. Cards are written into the HTML at build time
@@ -40,14 +40,16 @@ const STATIC_PAGES = [
 const escapeHtml = s =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-/* Page 1 keeps the clean /blogs/ URL; later pages are blogs-2.html onward. */
+/* Files on disk: blogs.html, then blogs-2.html onward. */
 const pageFile = n => (n === 1 ? "blogs.html" : `blogs-${n}.html`);
-const pageUrl = n => (n === 1 ? `${SITE}/blogs/` : `${SITE}/blogs/page/${n}/`);
+/* The public address, as the live site has it. dist/.htaccess maps it to the file. */
+const pagePath = n => (n === 1 ? "/blogs/" : `/blogs/page/${n}/`);
+const pageUrl = n => SITE + pagePath(n);
 
 function cardHtml(post) {
   return `        <article class="bl-card">
-          <a class="bl-card-link" href="${escapeHtml(post.slug)}.html">
-            <img src="../${escapeHtml(post.image)}" alt="${escapeHtml(post.title)}" width="360" height="250" loading="lazy" decoding="async">
+          <a class="bl-card-link" href="/${escapeHtml(post.slug)}/">
+            <img src="/${escapeHtml(post.image)}" alt="${escapeHtml(post.title)}" width="360" height="250" loading="lazy" decoding="async">
             <div class="bl-card-body">
               <h2 class="bl-card-title">${escapeHtml(post.title)}</h2>
             </div>
@@ -60,17 +62,17 @@ function paginationHtml(current, total) {
   const items = [];
 
   if (current > 1) {
-    items.push(`          <a class="bl-page-arrow" href="${pageFile(current - 1)}" rel="prev" aria-label="Previous page">&larr;</a>`);
+    items.push(`          <a class="bl-page-arrow" href="${pagePath(current - 1)}" rel="prev" aria-label="Previous page">&larr;</a>`);
   }
   for (let n = 1; n <= total; n++) {
     items.push(
       n === current
         ? `          <span class="bl-page is-current" aria-current="page">${n}</span>`
-        : `          <a class="bl-page" href="${pageFile(n)}">${n}</a>`
+        : `          <a class="bl-page" href="${pagePath(n)}">${n}</a>`
     );
   }
   if (current < total) {
-    items.push(`          <a class="bl-page-arrow" href="${pageFile(current + 1)}" rel="next" aria-label="Next page">&rarr;</a>`);
+    items.push(`          <a class="bl-page-arrow" href="${pagePath(current + 1)}" rel="next" aria-label="Next page">&rarr;</a>`);
   }
 
   return `      <nav class="bl-pagination" aria-label="Blog pages">

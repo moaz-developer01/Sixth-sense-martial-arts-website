@@ -335,7 +335,8 @@ health or psychological claims, and this one names a specific diagnosis in its
 title and URL.**
 
 **Sentences claiming clinical outcomes have been HELD from the rebuild pending
-client instruction.**
+client instruction.** Update, 30 November 2026: sentence 5 below has been
+restored. Sentences 1 to 4 are still held.
 
 **Recommend the client have this page reviewed before it goes live, add a clear
 disclaimer advising parents to consult their child's doctor, and remove any
@@ -408,6 +409,16 @@ with that sentence gone it dangles. If the client removes only the
 "unlike medication" sentence, the first can safely return.
 
 **5. An uncited clinical-outcome claim inside FAQPage structured data**
+
+> **RESTORED on 30 November 2026, on instruction. Client evidence is still
+> needed.** The live answer is back word for word, in both the visible FAQ and
+> the FAQPage JSON-LD. Removing this sentence had left "Yes research supports
+> it" with nothing behind it. **The live claim cites no source**, as noted when
+> the page was built. The client must supply evidence for improved sustained
+> attention, working memory and impulse control, or have the claim removed,
+> including "Yes research supports it". The judo study under item 2 covers
+> working memory and should not be taken as evidence for all three outcomes.
+> The text below is the original record.
 
 > FAQ 1: "**Studies have shown improvements in sustained attention working
 > memory and impulse control among children with ADHD who train regularly.**"

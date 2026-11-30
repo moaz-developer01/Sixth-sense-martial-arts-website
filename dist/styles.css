@@ -2427,29 +2427,31 @@ p { margin: 0 0 1rem; }
 }
 
 /* ============================================================
-   Site header: one white bar
+   Site header: one matte dark bar, matching the footer
    Every selector carries .ss-header on purpose: page rules such as
    `.redesign-page p` would beat a single class. Keep the prefix,
    media-query overrides included.
    ============================================================ */
-:root { --ss-header-h: 76px; }   /* includes the 1px bottom border */
+:root {
+  --ss-header-h: 76px;
+  --ss-dark: #121212;   /* header and footer background */
+}
 
 .ss-header {
   position: sticky;
   top: 0;
   z-index: 101;   /* above the footer, so open menus cover it */
-  background: #FFFFFF;
-  border-bottom: 1px solid #E8E8E8;
+  background: var(--ss-dark);
   font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
   transition: box-shadow 0.2s ease;
 }
 /* main.js adds .is-scrolled once the page has moved. */
-.ss-header.is-scrolled { box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08); }
+.ss-header.is-scrolled { box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35); }
 
 /* Same width and gutters as the page content and footer. */
 .ss-header .ss-bar {
   max-width: var(--max-width);
-  height: calc(var(--ss-header-h) - 1px);
+  height: var(--ss-header-h);
   margin: 0 auto;
   padding: 0 26px;
   display: flex;
@@ -2458,54 +2460,20 @@ p { margin: 0 0 1rem; }
   gap: 32px;
 }
 
-/* ---------- Logo ---------- */
-.ss-header .ss-logo {
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  color: #000000;
-  text-align: left;
-  text-decoration: none;
-  white-space: nowrap;
-}
-/* logo-header.png is the 6th mark plus a white wordmark that vanishes on
-   white, so this shows only the mark. The mark is 195px tall and starts at
-   (24, 12) in the 768 x 219 file. Those numbers scale it to the size below. */
-.ss-header .ss-logo-mark {
-  --mark: 46px;
-  position: relative;
-  flex: 0 0 auto;
+/* ---------- Logo, the same file in the header and footer ----------
+   logo-header.png has 24 transparent pixels on the left of its 768 x 219, so
+   the margin pulls the mark onto the container edge. */
+.ss-header .ss-logo,
+.ss-footer .ss-flogo { flex: 0 0 auto; display: inline-block; }
+.ss-header .ss-logo { --logo-h: 58px; }
+.ss-footer .ss-flogo { --logo-h: 62px; }
+.ss-header .ss-logo img,
+.ss-footer .ss-flogo img {
   display: block;
-  width: var(--mark);
-  height: var(--mark);
-  overflow: hidden;
-}
-.ss-header .ss-logo-mark img {
-  position: absolute;
-  top: calc(var(--mark) * -12 / 195);
-  left: calc(var(--mark) * -24 / 195);
-  width: calc(var(--mark) * 768 / 195);
-  height: calc(var(--mark) * 219 / 195);
+  width: auto;
+  height: var(--logo-h);
   max-width: none;
-}
-.ss-header .ss-logo-text,
-.ss-header .ss-logo-name,
-.ss-header .ss-logo-sub { display: block; }
-.ss-header .ss-logo-name {
-  font-size: 19px;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: 0.02em;
-}
-.ss-header .ss-logo-sub {
-  margin-top: 3px;
-  font-size: 9px;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: #EA0404;
+  margin-left: calc(var(--logo-h) * -24 / 219);
 }
 
 /* ---------- Nav ---------- */
@@ -2524,18 +2492,18 @@ p { margin: 0 0 1rem; }
   font-size: 15px;
   font-weight: 500;
   line-height: 1.2;
-  color: #1A1A1A;
+  color: #B8B8B8;
   text-decoration: none;
   background: none;
   border: 0;
   cursor: pointer;
 }
-/* Red is kept for hover, so the current page is marked by weight. */
-.ss-header .ss-link[aria-current="page"] { font-weight: 700; }
-.ss-header .ss-link:hover { color: #EA0404; }
+.ss-header .ss-link:hover { color: #FFFFFF; }
+/* After the hover rule, so the current page stays red when hovered. */
+.ss-header .ss-link[aria-current="page"] { color: #EA0404; }
 .ss-header a:focus-visible,
 .ss-header button:focus-visible {
-  outline: 2px solid #121212;
+  outline: 2px solid #FFFFFF;
   outline-offset: 3px;
 }
 .ss-header .ss-chev { flex: 0 0 auto; transition: transform 0.15s ease; }
@@ -2546,7 +2514,7 @@ p { margin: 0 0 1rem; }
 
 /* ---------- Programs dropdown ---------- */
 .ss-header .ss-drop {
-  --ss-drop-gap: 28px;   /* drops the panel just below the header border */
+  --ss-drop-gap: 28px;   /* drops the panel just below the header */
   position: relative;
 }
 .ss-header .ss-drop-menu {
@@ -2564,10 +2532,10 @@ p { margin: 0 0 1rem; }
   z-index: 200;
   min-width: 248px;
   padding: 8px 0;
-  background: #FFFFFF;
-  border: 1px solid #E8E8E8;
+  background: var(--ss-dark);
+  border: 1px solid #2A2A2A;
   border-radius: 8px;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
 }
 /* Invisible bridge across the gap between the trigger and the panel. It is
    part of the panel, so the pointer stays inside .ss-drop the whole way down
@@ -2601,7 +2569,7 @@ p { margin: 0 0 1rem; }
   font-size: 15px;
   font-weight: 500;
   line-height: 1.5;
-  color: #1A1A1A;
+  color: #B8B8B8;
   text-decoration: none;
   white-space: nowrap;
 }
@@ -2609,22 +2577,29 @@ p { margin: 0 0 1rem; }
 .ss-header .ss-drop-menu a:focus-visible { color: #EA0404; }
 .ss-header .ss-drop-menu a:focus-visible { outline-offset: -2px; }
 
-/* ---------- Book Now ---------- */
-.ss-header .ss-cta {
-  display: inline-block;
-  padding: 12px 26px;
-  background: #121212;
+/* ---------- Book Now, identical in the header and footer ---------- */
+.ss-header .ss-cta,
+.ss-footer .ss-fcta {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 136px;
+  height: 48px;
+  padding: 0 24px;
+  background: #FFFFFF;
   border-radius: 50px;
   font-size: 14px;
   font-weight: 600;
   line-height: 1.5;
   letter-spacing: 0.02em;
   text-transform: uppercase;
-  color: #FFFFFF;
+  color: #000000;
   text-decoration: none;
   white-space: nowrap;
 }
-.ss-header .ss-cta:hover { background: #EA0404; color: #FFFFFF; }
+.ss-header .ss-cta:hover,
+.ss-footer .ss-fcta:hover { background: #EA0404; color: #FFFFFF; }
 
 /* ---------- Hamburger, hidden on desktop ---------- */
 .ss-header .ss-burger {
@@ -2641,7 +2616,7 @@ p { margin: 0 0 1rem; }
 .ss-header .ss-burger span {
   display: block;
   height: 2px;
-  background: #000000;
+  background: #FFFFFF;
   border-radius: 2px;
 }
 .ss-header .ss-burger span + span { margin-top: 6px; }
@@ -2665,10 +2640,10 @@ p { margin: 0 0 1rem; }
     align-items: stretch;
     gap: 0;
     padding: 8px 26px 24px;
-    background: #FFFFFF;
-    border-top: 1px solid #E8E8E8;
-    border-bottom: 1px solid #E8E8E8;
-    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.08);
+    background: var(--ss-dark);
+    border-top: 1px solid #2A2A2A;
+    border-bottom: 1px solid #2A2A2A;
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.35);
   }
   /* The homepage address strip sits above the header (up to 57px on phones),
      so its panel starts lower and needs that much less height. */
@@ -2683,8 +2658,8 @@ p { margin: 0 0 1rem; }
   .ss-header .ss-drop { position: static; }
   .ss-header .ss-drop-toggle { display: none; }
   .ss-header .ss-drop-label { display: block; cursor: default; }
-  .ss-header .ss-drop-label:hover { color: #1A1A1A; }
-  .ss-header .ss-drop-toggle[aria-current="page"] + .ss-drop-label { font-weight: 700; }
+  .ss-header .ss-drop-label:hover { color: #B8B8B8; }
+  .ss-header .ss-drop-toggle[aria-current="page"] + .ss-drop-label { color: #EA0404; }
   .ss-header .ss-drop-menu::before { content: none; }
   .ss-header .ss-drop-menu,
   .ss-header .ss-drop:hover .ss-drop-menu,
@@ -2697,7 +2672,7 @@ p { margin: 0 0 1rem; }
     min-width: 0;
     padding: 0 0 6px 14px;
     border: 0;
-    border-left: 1px solid #E8E8E8;
+    border-left: 1px solid #2A2A2A;
     border-radius: 0;
     box-shadow: none;
   }
@@ -2712,18 +2687,19 @@ p { margin: 0 0 1rem; }
 }
 
 /* ============================================================
-   Site footer: matte dark, paired with the white header
+   Site footer: matte dark, matching the header
    Every selector carries .ss-footer on purpose: styles for a page's
    own h2, p and summary (the programme pages' FAQ, for one) would
    beat a single class. Keep the prefix, overrides included.
-   Red is for the tagline's <em> words and hover states only.
+   In the footer, red is for the tagline's <em> words and Book Now's
+   hover state, apart from the red in the logo image.
    ============================================================ */
 .ss-footer {
   /* Above the programme pages' grain overlay (also 100, but earlier in the
-     page), so the colour is the same flat #121212 everywhere. */
+     page), so the colour stays flat everywhere. */
   position: relative;
   z-index: 100;
-  background: #121212;
+  background: var(--ss-dark);
   /* Separates it from the dark call-to-action band that ends each article. */
   border-top: 1px solid #2A2A2A;
   font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -2742,7 +2718,7 @@ p { margin: 0 0 1rem; }
 /* Brand, three link columns, then the button. No dividers. */
 .ss-footer .ss-footer-inner {
   display: grid;
-  grid-template-columns: 1.15fr 1.05fr 0.75fr 1.15fr 136px;
+  grid-template-columns: 1.15fr 1.05fr 0.75fr 1.15fr max-content;
   gap: 32px;
   padding-top: 60px;
   padding-bottom: 52px;
@@ -2755,17 +2731,6 @@ p { margin: 0 0 1rem; }
 }
 
 /* ---------- Brand ---------- */
-.ss-footer .ss-flogo { display: inline-block; }
-/* At 52px tall, the 6th mark is 46px, as in the header. The file has 24
-   transparent pixels on the left of its 219px height, so the margin pulls
-   the mark onto the container edge. */
-.ss-footer .ss-flogo img {
-  display: block;
-  width: auto;
-  height: 52px;
-  max-width: none;
-  margin-left: calc(52px * -24 / 219);
-}
 .ss-footer .ss-ftag {
   max-width: 290px;
   margin: 20px 0;
@@ -2855,33 +2820,15 @@ p { margin: 0 0 1rem; }
   border-left: 1px solid #2A2A2A;
 }
 
-/* ---------- Book Now: the inverse of the header's pill ---------- */
+/* ---------- Line above Book Now, which is styled with the header ---------- */
 .ss-footer .ss-fcta-line {
   margin: 0 0 18px;
   font-size: 20px;
   font-weight: 500;
   line-height: 1.35;
+  white-space: nowrap;
   color: #FFFFFF;
 }
-.ss-footer .ss-fcta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 136px;
-  height: 48px;
-  padding: 0 24px;
-  background: #FFFFFF;
-  border-radius: 50px;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: #000000;
-  text-decoration: none;
-  white-space: nowrap;
-}
-.ss-footer .ss-fcta:hover { background: #EA0404; color: #FFFFFF; }
-
 /* ---------- Bottom row ---------- */
 .ss-footer .ss-footer-bottom {
   display: flex;
@@ -2915,12 +2862,17 @@ p { margin: 0 0 1rem; }
 @media (min-width: 1000px) {
   .ss-footer .ss-fcol-contact li { max-width: 210px; }
 }
-/* Keeps the email address on one line while five columns still fit. */
+/* Five columns only just fit here, so each is as wide as its content needs:
+   the logo, the longest program, Our Programs and the email address. */
 @media (max-width: 1139px) {
-  .ss-footer .ss-footer-inner { gap: 24px; grid-template-columns: 1.1fr 1.05fr 0.75fr 1.2fr 136px; }
+  .ss-footer .ss-footer-inner {
+    grid-template-columns: 211px 164px 117px 188px max-content;
+    justify-content: space-between;
+    gap: 16px;
+  }
 }
 @media (max-width: 999px) {
-  .ss-footer .ss-footer-inner { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .ss-footer .ss-footer-inner { grid-template-columns: 1fr 1fr; gap: 40px; justify-content: normal; }
 }
 @media (max-width: 639px) {
   .ss-footer .ss-footer-inner {

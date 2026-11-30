@@ -333,12 +333,10 @@ which should print exactly one line.
 
 ## The site header is duplicated in every page and must be edited everywhere
 
-**Replaced 2026-11-30 with one white bar.** It is 76px tall including its
-border. The logo is the 6th mark plus a text wordmark. CSS shows only the mark
-from `logo-header.png`, because the wordmark in every real logo file is white.
-The footer is dark, so it uses the whole image. The current page is bold, not
-red, because red is only for MARTIAL ARTS, the footer tagline's emphasised
-words and hover states. The logo image has its own red too. The announcement
+**Replaced 2026-11-30 with one bar, made matte dark on 2026-12-01.** It is 76px
+tall with no border. `--ss-dark` (#121212) sets the header and footer colour. Both
+use the whole `logo-header.png`, at 58px in the header and 62px in the footer,
+and share the Book Now styles. The current page is red. The announcement
 strip and red wedges are gone. The header, page content and footer are all
 1320px wide, set by `--max-width`, with 26px side padding. Article text stays at
 68ch.
@@ -409,7 +407,7 @@ expect zero hits.
 
 ## The site footer is duplicated in every page and must be edited everywhere
 
-**Rebuilt 2026-11-30 in matte #121212 to sit with the white header.** It has a
+**Rebuilt 2026-11-30 in matte #121212, which the header now matches.** It has a
 brand column, three link columns and a white Book Now pill in the shared
 1320px container, with no dividers between columns. The wedge, the large "Try a Class
 for Free!" block, the "Schedule a Trial" wording and the red rules are gone. The

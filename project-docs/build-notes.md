@@ -339,8 +339,9 @@ from `logo-header.png`, because the wordmark in every real logo file is white.
 The footer is dark, so it uses the whole image. The current page is bold, not
 red, because red is only for MARTIAL ARTS, the footer tagline's emphasised
 words and hover states. The logo image has its own red too. The announcement
-strip and red wedges are gone. The header is 1140px wide, like the footer and
-the article, listing and contact content.
+strip and red wedges are gone. The header, page content and footer are all
+1320px wide, set by `--max-width`, with 26px side padding. Article text stays at
+68ch.
 `main.js` adds `.is-scrolled` for the shadow. Keep the `.ss-header` prefix on
 every header selector. `--ss-header-h` sets the bar height, the article contents
 offset and the enquiry form offset. `--ss-drop-gap` sets both the dropdown gap
@@ -409,8 +410,8 @@ expect zero hits.
 ## The site footer is duplicated in every page and must be edited everywhere
 
 **Rebuilt 2026-11-30 in matte #121212 to sit with the white header.** It has a
-brand column, three link columns and a white Book Now pill in a 1140px
-container, with no dividers between columns. The wedge, the large "Try a Class
+brand column, three link columns and a white Book Now pill in the shared
+1320px container, with no dividers between columns. The wedge, the large "Try a Class
 for Free!" block, the "Schedule a Trial" wording and the red rules are gone. The
 wide style reset is gone too, so each rule sets its own type and spacing. The
 footer sits above the programme pages' grain overlay, and the header sits above

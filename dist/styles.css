@@ -22,7 +22,9 @@
 
   --radius-card: 16px;
   --radius-pill: 999px;
-  --max-width: 1200px;
+  /* One width for the header, page content and footer. With 26px side padding,
+     they all share the same left edge. */
+  --max-width: 1320px;
 
   color-scheme: light;
 }
@@ -65,6 +67,9 @@ p { margin: 0 0 1rem; }
   max-width: var(--max-width);
   margin: 0 auto;
   padding: 0 1.25rem;
+}
+@media (min-width: 641px) {
+  .wrap { padding: 0 26px; }
 }
 
 .sr-only {
@@ -1070,7 +1075,7 @@ p { margin: 0 0 1rem; }
   color: var(--bone);
 }
 .redesign-page .wrap {
-  max-width: 1240px;
+  max-width: var(--max-width);
   margin: 0 auto;
   padding: 0 26px;
   position: relative;
@@ -1708,14 +1713,18 @@ p { margin: 0 0 1rem; }
   .blogs-page .bl-header-contact { max-width: none; }
 }
 
-/* ---------- Listing section: white, boxed 1140, padding 50px 15px ---------- */
+/* ---------- Listing section: white, boxed at the shared site width ---------- */
 .blogs-page .bl-listing {
   background-color: #ffffff;
-  padding: 50px 15px;
+  padding: 50px 0;
 }
 .blogs-page .bl-container {
-  max-width: 1140px;
+  max-width: var(--max-width);
   margin: 0 auto;
+  padding: 0 15px;
+}
+@media (min-width: 641px) {
+  .blogs-page .bl-container { padding: 0 26px; }
 }
 
 /* Page title — h2 defaults on the live page: 2rem / 500 / 1.2, #000, centered */
@@ -1896,7 +1905,7 @@ p { margin: 0 0 1rem; }
 
 /* ---------- Article top: back link, featured image, title block ---------- */
 .article-page .ap-backbar {
-  max-width: 1140px;
+  max-width: var(--max-width);
   margin: 0 auto;
   padding: 26px 26px 0;
 }
@@ -1970,7 +1979,7 @@ p { margin: 0 0 1rem; }
   display: grid;
   grid-template-columns: 260px 1fr;
   gap: 70px;
-  max-width: 1140px;
+  max-width: var(--max-width);
   margin: 0 auto;
   padding: 56px 26px 90px;
   align-items: start;
@@ -2437,10 +2446,9 @@ p { margin: 0 0 1rem; }
 /* main.js adds .is-scrolled once the page has moved. */
 .ss-header.is-scrolled { box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08); }
 
-/* 1140px, the same as the footer and the article, listing and contact
-   content. */
+/* Same width and gutters as the page content and footer. */
 .ss-header .ss-bar {
-  max-width: 1140px;
+  max-width: var(--max-width);
   height: calc(var(--ss-header-h) - 1px);
   margin: 0 auto;
   padding: 0 26px;
@@ -2727,7 +2735,7 @@ p { margin: 0 0 1rem; }
 }
 .ss-footer .ss-footer-inner,
 .ss-footer .ss-footer-bottom {
-  max-width: 1140px;
+  max-width: var(--max-width);
   margin: 0 auto;
   padding: 0 26px;
 }
@@ -2903,6 +2911,10 @@ p { margin: 0 0 1rem; }
 .ss-footer .ss-fbottom-links a { color: #888888; text-decoration: none; }
 .ss-footer .ss-fbottom-links a:hover { color: #FFFFFF; }
 
+/* Breaks the address before the city, so the ZIP code never sits alone. */
+@media (min-width: 1000px) {
+  .ss-footer .ss-fcol-contact li { max-width: 210px; }
+}
 /* Keeps the email address on one line while five columns still fit. */
 @media (max-width: 1139px) {
   .ss-footer .ss-footer-inner { gap: 24px; grid-template-columns: 1.1fr 1.05fr 0.75fr 1.2fr 136px; }
@@ -2933,7 +2945,7 @@ p { margin: 0 0 1rem; }
    layout the contact page adds is defined here.
    ============================================================ */
 .contact-page .ct-wrap {
-  max-width: 1140px;
+  max-width: var(--max-width);
   margin: 0 auto;
   padding: 0 26px;
   min-width: 0;
@@ -3321,7 +3333,7 @@ p { margin: 0 0 1rem; }
    The article typography without the blog furniture: no TOC column, so the
    body is simply centred at its own reading measure. */
 .policy-page .ap-doc {
-  max-width: 1320px;
+  max-width: var(--max-width);
   margin: 0 auto;
   padding: 34px 26px 96px;
 }

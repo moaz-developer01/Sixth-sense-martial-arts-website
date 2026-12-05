@@ -405,6 +405,21 @@ p { margin: 0 0 1rem; }
 .motivate-media img { border-radius: var(--radius-card); }
 /* Evens out the lines where it has to wrap, so "motivated?" is not left alone. */
 .motivate-content h2 { text-wrap: balance; }
+/* Supporting copy sits BELOW the ticked items in the hierarchy: a step
+   smaller, regular weight, mid grey, and tight to each other. All of this is
+   scoped to .motivate-content because .check-list and the homepage paragraph
+   rules are shared with the mission section, which keeps its own sizes. */
+.motivate-content p {
+  font-size: 16px;
+  font-weight: 400;
+  color: #444444;
+  margin-bottom: 10px;
+}
+/* No trailing margin under the column, which is vertically centred. */
+.motivate-content p:last-child { margin-bottom: 0; }
+/* Ticked items read one step above the supporting copy. They were the same
+   16px as the paragraphs, so the middle tier of the hierarchy was flat. */
+.motivate-content .check-list li { font-size: 17px; }
 .check-list { margin: 1.5rem 0; }
 .check-list li {
   display: flex;
@@ -870,8 +885,11 @@ p { margin: 0 0 1rem; }
   .hero-content { padding-bottom: 3rem; }
 
   .motivate-inner { flex-direction: row; align-items: center; }
-  .motivate-media { flex: 45 1 0; }
-  .motivate-content { flex: 55 1 0; }
+  /* 42/58 in favour of the text column. The wider text column is also what
+     keeps the H2 on a single line at 1440 and 1280 without shrinking the
+     condensed display face. */
+  .motivate-media { flex: 42 1 0; }
+  .motivate-content { flex: 58 1 0; }
 
   .card-grid { grid-template-columns: repeat(2, 1fr); }
   .card-red { grid-column: 1 / -1; }

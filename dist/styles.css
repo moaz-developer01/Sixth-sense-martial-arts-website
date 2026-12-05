@@ -294,12 +294,16 @@ p { margin: 0 0 1rem; }
   max-width: 42ch;
 }
 
+/* Closed box on all four sides. The line is the same one the top and left
+   edges already used (1px, rgba(255,255,255,0.3)); the right and bottom
+   simply had none. Kept square, because the original two edges had no radius
+   to match. Padding is the mobile value here and goes up to 32px at the
+   desktop breakpoint, where the form column is wide enough to afford it. */
 .hero-form {
   background: transparent;
   color: var(--white);
-  border-top: 1px solid rgba(255, 255, 255, 0.3);
-  border-left: 1px solid rgba(255, 255, 255, 0.3);
-  padding: 1.5rem 0 0 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 20px;
   margin-top: 1.5rem;
 }
 .hero-form .btn-block { border-radius: 8px; }
@@ -911,7 +915,7 @@ p { margin: 0 0 1rem; }
 
   .discipline-card { flex-basis: 31%; }
 
-  .hero-form { padding-top: 2rem; }
+  .hero-form { padding: 32px; }
 }
 
 /* ---------- Shared footer component ----------

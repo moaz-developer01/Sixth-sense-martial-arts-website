@@ -392,34 +392,94 @@ p { margin: 0 0 1rem; }
   max-width: 560px;
 }
 
-/* ---------- Motivate section ---------- */
+/* ---------- Motivate section ----------
+   Matched to the live site's version of this block (measured at 1440 on
+   sixthsensemma.com): white-to-light-grey gradient, square 1:1 photo, Bebas
+   heading over two lines, BLACK ticks, and large semibold body copy.
+
+   Every rule here is scoped to .motivate-section / .motivate-content on
+   purpose: .check-list, .icon-check and the homepage paragraph rules are
+   shared with the mission, programs and openmat blocks, which keep their own
+   sizes and the red tick.
+
+   Base = the under-768 stacked layout. The two-column layout and the desktop
+   type scale live in the motivate media queries further down, placed AFTER
+   the 1024 breakpoint so source order does not undo them. */
 .motivate-section {
-  background: var(--light-bg);
-  padding: 3.5rem 0;
+  /* The live page paints linear-gradient(194deg, #FFF, #EEE) over a 1514px
+     region spanning several blocks; this section covers only about 5%-42% of
+     it, so the slice that actually shows behind this content runs ~#FDFDFD to
+     ~#F7F7F7. Reproducing those endpoints over the section's own height
+     matches what the live page looks like here. Using the raw #FFF-#EEE stops
+     on a 640px box makes the wash far heavier than the original. */
+  background: linear-gradient(194deg, #FDFDFD 0%, #F7F7F7 100%);
+  padding: 38px 0;
 }
 .motivate-inner {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 30px;
+  align-items: stretch;
 }
-.motivate-media img { border-radius: var(--radius-card); }
-/* Evens out the lines where it has to wrap, so "motivated?" is not left alone. */
-.motivate-content h2 { text-wrap: balance; }
-/* Supporting copy sits BELOW the ticked items in the hierarchy: a step
-   smaller, regular weight, mid grey, and tight to each other. All of this is
-   scoped to .motivate-content because .check-list and the homepage paragraph
-   rules are shared with the mission section, which keeps its own sizes. */
+.motivate-media {
+  overflow: hidden;
+  border-radius: 24px;
+  line-height: 0;        /* kills the inline-image descender gap */
+}
+.motivate-media img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  object-fit: cover;
+  object-position: center 22%;   /* keeps the instructor's head in frame */
+  border-radius: 24px;
+  border: 0;
+  box-shadow: none;
+}
+.motivate-content h2 {
+  font-size: 31px;
+  line-height: 1.07;
+  text-transform: uppercase;
+  color: #080808;
+  letter-spacing: 0.01em;
+  margin: 0 0 20px;
+  /* No text-wrap: balance. The break after "AND" has to come from the
+     column width, and balance would even the two lines out instead. */
+  text-wrap: wrap;
+}
+.motivate-content .check-list { margin: 0 0 20px; }
+.motivate-content .check-list li {
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 22px;
+  color: #080808;
+  margin-bottom: 14px;
+}
+.motivate-content .check-list li:last-child { margin-bottom: 0; }
+/* Black here, not the site red: this section follows the live design. The
+   margin centres the tick on the FIRST line of its item, so a wrapped item
+   keeps the tick level with line one rather than the block's middle. */
+.motivate-content .icon-check {
+  width: 14px;
+  height: 14px;
+  color: #000000;
+  margin-top: 4px;
+}
+/* The shared .icon-check path strokes itself to thicken the red tick. The
+   live tick here is a light, thin check, so drop the extra stroke for this
+   section only. */
+.motivate-content .icon-check path { stroke-width: 0; }
 .motivate-content p {
-  font-size: 16px;
-  font-weight: 400;
-  color: #444444;
-  margin-bottom: 10px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #080808;
+  text-align: left;
+  margin-bottom: 20px;
 }
-/* No trailing margin under the column, which is vertically centred. */
 .motivate-content p:last-child { margin-bottom: 0; }
-/* Ticked items read one step above the supporting copy. They were the same
-   16px as the paragraphs, so the middle tier of the hierarchy was flat. */
-.motivate-content .check-list li { font-size: 17px; }
 .check-list { margin: 1.5rem 0; }
 .check-list li {
   display: flex;
@@ -884,12 +944,9 @@ p { margin: 0 0 1rem; }
   .hero-content, .hero-media { flex: 1 1 50%; }
   .hero-content { padding-bottom: 3rem; }
 
-  .motivate-inner { flex-direction: row; align-items: center; }
-  /* 42/58 in favour of the text column. The wider text column is also what
-     keeps the H2 on a single line at 1440 and 1280 without shrinking the
-     condensed display face. */
-  .motivate-media { flex: 42 1 0; }
-  .motivate-content { flex: 58 1 0; }
+  /* The motivate section's two-column layout is NOT here. It sits in its own
+     block after the 1024 breakpoint, so its desktop sizes are not re-set by
+     the later, equally specific rules in this file. */
 
   .card-grid { grid-template-columns: repeat(2, 1fr); }
   .card-red { grid-column: 1 / -1; }
@@ -934,6 +991,61 @@ p { margin: 0 0 1rem; }
   .discipline-card { flex-basis: 31%; }
 
   .hero-form { padding: 32px; }
+}
+
+/* ---------- Motivate section, two-column scale ----------
+   Deliberately after the 768 and 1024 breakpoints: these selectors have the
+   same specificity as the ones up there, so source order is what decides.
+   Bands follow the live layout, narrowing the photo and the type together
+   rather than letting the text column collapse. */
+@media (min-width: 768px) {
+  .motivate-section { padding: 48px 0; }
+  .motivate-inner {
+    flex-direction: row;
+    align-items: center;
+    gap: 36px;
+  }
+  /* flex-basis 0 on the text column, not auto: with auto it demands its
+     intrinsic width and squeezes the photo down to ~204px at 768. */
+  .motivate-media { flex: 0 0 38%; border-radius: 28px; }
+  .motivate-media img { border-radius: 28px; }
+  .motivate-content { flex: 1 1 0; min-width: 0; }
+  .motivate-content h2 { font-size: 34px; margin-bottom: 22px; }
+  .motivate-content .check-list li { font-size: 16px; line-height: 23px; }
+  .motivate-content .icon-check { width: 14px; height: 14px; margin-top: 4.5px; }
+  .motivate-content p { font-size: 20px; line-height: 26px; margin-bottom: 24px; }
+}
+
+@media (min-width: 1024px) {
+  .motivate-section { padding: 56px 0; }
+  .motivate-inner { gap: 60px; }
+  .motivate-media { flex: 0 0 400px; border-radius: 34px; }
+  .motivate-media img { border-radius: 34px; }
+  .motivate-content { flex: 1 1 0; max-width: 560px; }
+  .motivate-content h2 { font-size: 40px; line-height: 1.06; margin-bottom: 24px; }
+  .motivate-content .check-list li { font-size: 16px; line-height: 24px; margin-bottom: 15px; }
+  .motivate-content .icon-check { width: 15px; height: 15px; margin-top: 4.5px; }
+  .motivate-content p { font-size: 21px; line-height: 27px; margin-bottom: 26px; }
+}
+
+@media (min-width: 1200px) {
+  .motivate-section { padding: 63px 0; }
+  /* 514 + 120 + 590 = 1224 inside the 1268px content box, so the text column
+     stops short of the right edge instead of stretching, as on the live page. */
+  .motivate-inner { gap: 120px; }
+  .motivate-media { flex: 0 0 514px; border-radius: 38px; }
+  .motivate-media img { border-radius: 38px; }
+  /* 600, the top of the 580-600 range. The live column is 594.7px, but it
+     sets this copy in Montserrat; Poppins runs wider and needs 599px to keep
+     "self-assurance" whole instead of breaking it across the hyphen.
+     514 + 120 + 600 = 1234, inside the 1268px content box. */
+  .motivate-content { flex: 0 1 600px; max-width: 600px; }
+  /* 44px over a 590px column is what puts the break after "AND". */
+  .motivate-content h2 { font-size: 44px; line-height: 46px; margin-bottom: 25px; }
+  .motivate-content .check-list { margin-bottom: 22px; }
+  .motivate-content .check-list li { font-size: 17px; line-height: 24px; margin-bottom: 15px; }
+  .motivate-content .icon-check { width: 15px; height: 15px; margin-top: 4.5px; }
+  .motivate-content p { font-size: 24px; line-height: 30px; margin-bottom: 30px; }
 }
 
 /* ---------- Shared footer component ----------

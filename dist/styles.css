@@ -505,77 +505,132 @@ p { margin: 0 0 1rem; }
   stroke-linejoin: round;
 }
 
-/* ---------- Proof / benefits section ---------- */
-.proof-section { padding: 3.5rem 0; }
-.proof-intro { text-align: center; max-width: 60ch; margin: 0 auto 2.5rem; }
-/* Constrained so line one ends on "way", as the live page does, rather than
-   running on to "make". A max-width rather than a <br>, so it still reflows
-   on narrow screens. Measured at 36px Bebas Neue: line one is 494px and
-   adding "to" makes it 529px, so any value in [494, 529) gives the live
-   break. 510px sits in the middle of that window. */
-.proof-intro h2 { max-width: 510px; margin-left: auto; margin-right: auto; }
-.proof-sub {
-  margin: 28px auto 0;
-  font-size: var(--fs-label);
-  font-weight: 600;
-  line-height: 1.6;
-  color: #121212;
+/* ---------- Proof / "What if I told you" bento ----------
+   Rebuilt against the live section on sixthsensemma.com, measured in a
+   browser at 1440. Everything is scoped to .proof-section: bare .card is
+   also used by the five programme pages, so none of these rules may escape.
+
+   Base here is the under-768 single column; the bento geometry lives in the
+   .proof-section media queries placed after the 1024 breakpoint, so the
+   generic blocks earlier in this file cannot undo them.
+
+   Live uses 1240px. This build uses the project's 1320px container so the
+   section's left edge lines up with the header, footer and every other
+   section. Card widths are scaled to suit; see the 1280 block. */
+.proof-section {
+  /* Live paints linear-gradient(194deg,#FFF,#EEE) across a tall region; the
+     slice behind this block reads as a light grey, so the section reproduces
+     that range directly over its own height. */
+  background: linear-gradient(180deg, #F5F5F5 0%, #EFEFEF 100%);
+  padding: 48px 0;
 }
-.subline {
-  color: #000000;
-  font-size: 1.5rem;
+.proof-intro { text-align: center; margin: 0 auto 28px; max-width: none; }
+.proof-intro h2 {
+  max-width: 680px;
+  margin: 0 auto;
+  font-size: 30px;
+  line-height: 1.07;
+  text-transform: uppercase;
+  color: #080808;
+  letter-spacing: 0.01em;
+}
+.proof-sub {
+  margin: 22px auto 0;
+  font-size: 20px;
   font-weight: 600;
-  letter-spacing: -0.03em;
   line-height: 1.25;
+  letter-spacing: -0.4px;
+  color: #080808;
 }
 
-.card-grid {
+.proof-section .card-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.25rem;
+  gap: 16px;
 }
-.card {
-  border-radius: var(--radius-card);
-  padding: 2rem 1.5rem;
+.proof-section .card {
+  position: relative;
+  border-radius: 24px;
+  padding: 24px;
+  border: 0;
+  box-shadow: none;
+  overflow: hidden;
 }
-.card-red {
-  /* Subtle lighter diagonal streak, CSS only, no image. */
-  background: linear-gradient(120deg,
-    #EA0404 0%, #EA0404 36%, #F52A2A 45%, #F52A2A 52%, #EA0404 61%, #EA0404 100%);
+.proof-section .card p {
+  position: relative;   /* keeps copy above the silhouette layer */
+  z-index: 1;
+  margin: 0;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.4px;
+  color: #080808;
+}
+
+/* --- top left, red --- */
+.proof-section .card-red {
+  /* The original artwork from the live page: deep red with the darker
+     upper-left falloff, the pink highlight right of centre and the diagonal
+     gloss streaks. Colour underneath so the card never flashes white. */
+  background-color: #EB0000;
+  background-image: url("images/bento-red-bg.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   color: var(--white);
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;   /* text sits in the lower third, not centred */
+  justify-content: flex-end;   /* bottom-left, never vertically centred */
   align-items: flex-start;
-  padding: 36px;
-  min-height: 234px;
 }
-.card-red h3 {
+.proof-section .card-red h3 {
+  position: relative;
+  z-index: 1;
   margin: 0;
-  font-size: 2.1rem;
-  line-height: 1.02;
-  letter-spacing: -0.005em;
+  font-size: 34px;
+  line-height: 1.07;
+  letter-spacing: 0.01em;
   text-align: left;
   text-transform: uppercase;
   color: var(--white);
 }
-.card-black {
-  background: #121212;
-  color: var(--white);
+
+/* --- top right, community --- */
+.proof-section .card-white { background: var(--white); color: #080808; }
+.proof-section .card-black { background: #101010; }
+.proof-section .card-black p { color: var(--white); }
+.proof-section .card-icon-row {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 168px;
+  height: auto;
+  margin: 0 0 20px;
 }
-.card-black p { color: var(--white); }
-.card-white {
-  background: var(--white);
-  color: var(--body-text);
-  border: 1px solid #e5e5e5;
+
+/* --- the three decorative silhouettes ----------
+   Original PNGs from the live page, already semi-transparent: black at 10%
+   over white reads #E6E6E6, white at 20% over #101010 reads #404040. They
+   sit bottom-right, at natural size, cropped by the card's overflow, behind
+   the copy. Decorative only, so they are CSS backgrounds with no DOM node
+   and nothing for a screen reader to announce. */
+.proof-section .card-focus::before,
+.proof-section .card-kick::before,
+.proof-section .card-rise::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-position: 100% 100%;
+  pointer-events: none;
 }
-.card-icon-row {
-  width: auto;
-  max-width: 100%;
-  margin-bottom: 1rem;
-}
-.card p { margin: 0; font-weight: 600; font-size: 1.05rem; }
-.card-grid .card p { font-size: var(--fs-label); }
+/* The one hard break in the copy reproduces the live desktop wrap. Narrow
+   screens re-wrap on their own, so it is switched off below 768. */
+.proof-section .card-br { display: none; }
+.proof-section .card-focus::before { background-image: url("images/bento-icon-focus.png"); }
+.proof-section .card-kick::before  { background-image: url("images/bento-icon-kick.png"); }
+/* Live halves this one so it sits lighter than the left card's mark. */
+.proof-section .card-rise::before  { background-image: url("images/bento-icon-rise.png"); opacity: 0.5; }
 
 /* ---------- Safety band ---------- */
 .safety-band {
@@ -948,9 +1003,6 @@ p { margin: 0 0 1rem; }
      block after the 1024 breakpoint, so its desktop sizes are not re-set by
      the later, equally specific rules in this file. */
 
-  .card-grid { grid-template-columns: repeat(2, 1fr); }
-  .card-red { grid-column: 1 / -1; }
-
   .safety-inner { flex-direction: row; align-items: stretch; }
   .safety-content, .safety-media { flex: 1 1 50%; }
   .safety-media { display: flex; }
@@ -983,10 +1035,6 @@ p { margin: 0 0 1rem; }
 /* ---------- Desktop breakpoint ---------- */
 @media (min-width: 1024px) {
   h1 { font-size: 56px; }
-
-  .card-grid { grid-template-columns: repeat(3, 1fr); }
-  .card-red { grid-column: span 1; }
-  .card-wide { grid-column: span 2; }
 
   .discipline-card { flex-basis: 31%; }
 
@@ -1026,6 +1074,81 @@ p { margin: 0 0 1rem; }
   .motivate-content .check-list li { font-size: 16px; line-height: 24px; margin-bottom: 15px; }
   .motivate-content .icon-check { width: 15px; height: 15px; margin-top: 4.5px; }
   .motivate-content p { font-size: 21px; line-height: 27px; margin-bottom: 26px; }
+}
+
+/* ---------- "What if I told you" bento, two-row grid ----------
+   Placed after the 768/1024 blocks on purpose: same specificity, so source
+   order decides. One 15-column track serves both rows: 6+9 gives the 40/60
+   top row and 5+5+5 gives exact thirds below, with a single uniform 20px
+   gutter throughout and both rows ending on the same right edge. */
+@media (min-width: 768px) {
+  .proof-section { padding: 56px 0; }
+  .proof-section .card-grid {
+    grid-template-columns: repeat(15, 1fr);
+    gap: 20px;
+  }
+  .proof-section .card { border-radius: 30px; padding: 26px; }
+  .proof-section .card-red  { grid-column: span 15; min-height: 200px; }
+  .proof-section .card-wide { grid-column: span 15; }
+  /* Bottom three go two-up with the third spanning the full row. */
+  .proof-section .card-focus { grid-column: span 8; }
+  .proof-section .card-kick  { grid-column: span 7; }
+  .proof-section .card-rise  { grid-column: span 15; }
+  .proof-section .card-focus,
+  .proof-section .card-kick,
+  .proof-section .card-rise { min-height: 260px; }
+  .proof-intro h2 { font-size: 36px; }
+  .proof-sub { font-size: 22px; }
+  .proof-section .card p { font-size: 21px; line-height: 1.45; }
+  .proof-section .card-red h3 { font-size: 38px; }
+  .proof-section .card-icon-row { width: 180px; }
+  .proof-section .card-br { display: inline; }
+}
+
+@media (min-width: 1024px) {
+  .proof-section { padding: 60px 0; }
+  .proof-section .card { padding: 26px; }
+  /* Full bento from here: 40/60 on top, thirds underneath. */
+  .proof-section .card-red   { grid-column: span 6; min-height: 234px; }
+  .proof-section .card-wide  { grid-column: span 9; }
+  .proof-section .card-focus,
+  .proof-section .card-kick,
+  .proof-section .card-rise  { grid-column: span 5; min-height: 300px; }
+  .proof-intro h2 { font-size: 40px; line-height: 1.06; }
+  .proof-sub { font-size: 22px; }
+  .proof-section .card p { font-size: 21px; line-height: 32px; }
+  .proof-section .card-red h3 { font-size: 40px; line-height: 1.06; }
+  .proof-section .card-icon-row { width: 190px; }
+}
+
+@media (min-width: 1280px) {
+  .proof-section { padding: 64px 0; }
+  /* At the 1320 container: content box 1268, so the top row is 495.2 / 752.8
+     (39.7/60.3) and each bottom card is exactly 409.33. Live runs 487/733
+     and 400 in a 1240 container; these are the same proportions scaled up. */
+  .proof-section .card { padding: 30px; border-radius: 30px; }
+  .proof-section .card-red { min-height: 234px; }
+  .proof-section .card-red h3 { font-size: 44px; line-height: 47px; }
+  /* 34px, not the 30px padding, to land in the 33-36px the design calls for
+     between the baseline block and the card edge. */
+  .proof-section .card-red { padding-bottom: 34px; }
+  .proof-section .card-focus,
+  .proof-section .card-kick,
+  .proof-section .card-rise { min-height: 300px; }
+  .proof-intro { margin-bottom: 35px; }
+  /* 600, not the ~680 in the brief. Measured at 44px Bebas: line one is 586px
+     up to "way" and 628px once "to" joins it, so the break lands after
+     "proven way" only for a max-width inside [586, 628). Line two is 568px,
+     so it still fits. No <br>. */
+  .proof-intro h2 { font-size: 44px; line-height: 47px; max-width: 600px; }
+  .proof-sub { margin-top: 24px; font-size: 24px; line-height: 30px; }
+  /* 23px is the only size that reproduces the live wrapping in a 349px
+     column: at 22px "To" still fits on line three of the black card (4 lines
+     instead of 5), and at 24px the community card's first line overruns by
+     1px and loses the break after "Transform". */
+  .proof-section .card p { font-size: 23px; line-height: 35px; }
+  .proof-section .card-wide p { line-height: 30px; }
+  .proof-section .card-icon-row { width: 202px; margin-bottom: 24px; }
 }
 
 @media (min-width: 1200px) {
@@ -3564,20 +3687,8 @@ p { margin: 0 0 1rem; }
   }
 }
 
-/* ---------- "What if I told you" grid breakpoints ----------
-   Appended last so these beat the generic 768px / 1024px blocks earlier in
-   the file, which put the three-column layout at 1024 rather than 1000. */
-@media (min-width: 640px) and (max-width: 999.98px) {
-  .card-grid { grid-template-columns: repeat(2, 1fr); }
-  /* Red and icon cards each take the full row, stacked. */
-  .card-grid .card-red,
-  .card-grid .card-wide { grid-column: 1 / -1; }
-}
-@media (min-width: 1000px) {
-  .card-grid { grid-template-columns: repeat(3, 1fr); }
-  .card-grid .card-red { grid-column: span 1; }
-  .card-grid .card-wide { grid-column: span 2; }
-}
+/* (The "What if I told you" breakpoints that used to sit here were replaced
+   by the .proof-section bento blocks after the 1024 breakpoint.) */
 
 /* ---------- Legal document pages (privacy policy) ----------
    The article typography without the blog furniture: no TOC column, so the

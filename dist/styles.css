@@ -883,48 +883,112 @@ p { margin: 0 0 1rem; }
   height: 10px;
 }
 
-/* ---------- Open mat ---------- */
+/* ---------- Open mat ----------
+   Rebuilt against the live section. Measured there at 1440: the section is
+   581px tall over the SAME purple-and-photo background it already had, and
+   everything sits inside a translucent panel 1240 wide and 531 tall that
+   starts 50px down and runs flush to the section's bottom edge, rounded
+   60px on its top two corners only.
+
+   The panel is the section's existing .wrap div, restyled -- no markup was
+   added for it. Live paints the fill with a ::before at white / opacity 0.17;
+   since .wrap has no background of its own, rgba(255,255,255,0.17) straight
+   on the element is the same result with one less box. No backdrop-filter:
+   live has none, and the background photo is already blurred.
+
+   Section height is bought with padding and the spacing below, never a fixed
+   height, so the panel grows with its content instead of clipping.
+
+   Base rules are the under-768 layout: the panel runs full width there. */
 .openmat-section {
   background: #5E0043 url("images/openmat-bg.webp") center / cover no-repeat;
   color: var(--white);
-  padding: 3.5rem 0;
+  padding: 26px 16px 0;
   text-align: center;
+  overflow: hidden;
 }
-.openmat-section h2 { color: var(--white); max-width: 42ch; margin-left: auto; margin-right: auto; }
+/* The glass panel. .wrap's own 1320 max-width and 26px gutters are replaced
+   here only; every other .wrap on the site is untouched. */
+.openmat-section .wrap {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.17);
+  border: 0;
+  box-shadow: none;
+  border-radius: 28px 28px 0 0;
+  padding: 32px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+/* max-width was 42ch, which is what pushed "FAMILY" onto a second line. The
+   heading needs no cap until 1100px, where it still fits on one line at
+   1440 (the line measures 788px). */
+.openmat-section h2 {
+  color: var(--white);
+  max-width: none;
+  margin: 0;
+  font-size: 31px;
+  line-height: 34px;
+  letter-spacing: normal;
+  text-transform: uppercase;
+}
+/* .section-intro is shared, so the 62ch cap and the colour are lifted here
+   only, not on the shared rule. */
 .openmat-section .section-intro {
-  color: rgba(255, 255, 255, 0.9);
-  max-width: 42ch;
-  margin-bottom: 0.5rem;
+  color: var(--white);
+  max-width: none;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 26px;
+  letter-spacing: -0.4px;
+  margin: 14px 0 0;
 }
-.openmat-section .section-intro:last-of-type { margin-bottom: 2rem; }
+.openmat-section .section-intro:first-of-type { margin-top: 20px; }
 .openmat-subtitle {
   /* This is an <h3>, so it needs the body face stated explicitly to beat the
      h1,h2,h3 display rule above. Not redundant with the root: remove it and
-     "What do you get?" reverts to the condensed Bebas face. */
+     "What do you get ?" reverts to the condensed Bebas face. */
   font-family: var(--font-body);
-  font-weight: 700;
-  font-size: var(--fs-h3);
-  line-height: 1.3;
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 30px;
   letter-spacing: normal;
   color: var(--white);
   text-decoration: underline;
-  margin-top: 0;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  margin: 30px 0 0;
 }
 .openmat-list {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 0.75rem;
-  margin: 1rem auto 0;
+  align-items: stretch;
+  gap: 0;
+  width: 100%;
+  margin: 24px auto 0;
 }
+/* Each row centres on its own rather than sharing a left column, so the
+   check travels with its text. */
 .openmat-list li {
   display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-  font-size: var(--fs-label);
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
   font-weight: 600;
+  line-height: 26px;
+  margin-bottom: 14px;
 }
-.openmat-list .icon-check { color: var(--white); flex-shrink: 0; }
+.openmat-list li:last-child { margin-bottom: 0; }
+/* 18px in the markup's width/height attributes; live renders a 12px tick. */
+.openmat-list .icon-check {
+  color: var(--white);
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+}
 
 /* ---------- Disciplines ---------- */
 .disciplines-section { padding: 3.5rem 0; text-align: center; }
@@ -1346,6 +1410,43 @@ p { margin: 0 0 1rem; }
   .motivate-content .check-list li { font-size: 17px; line-height: 24px; margin-bottom: 15px; }
   .motivate-content .icon-check { width: 15px; height: 15px; margin-top: 4.5px; }
   .motivate-content p { font-size: 24px; line-height: 30px; margin-bottom: 30px; }
+}
+
+/* ---------- Open mat, responsive ----------
+   Placed after the 1200 breakpoint above so these equally specific rules are
+   not re-set by it. The panel stays on at every width; only its inset, radius
+   and type scale change, and the heading is allowed to wrap below 1280. */
+@media (min-width: 768px) {
+  .openmat-section { padding: 30px 27px 0; }
+  .openmat-section .wrap { border-radius: 36px 36px 0 0; padding: 40px 24px; }
+  .openmat-section h2 { font-size: 35px; line-height: 38px; }
+  .openmat-section .section-intro { font-size: 17px; line-height: 28px; }
+  .openmat-subtitle { font-size: 23px; margin-top: 34px; }
+  .openmat-list { margin-top: 28px; }
+  .openmat-list li { font-size: 17px; line-height: 27px; margin-bottom: 15px; }
+}
+@media (min-width: 1024px) {
+  .openmat-section { padding: 40px 35px 0; }
+  .openmat-section .wrap { border-radius: 48px 48px 0 0; padding: 48px 32px; }
+  .openmat-section h2 { font-size: 40px; line-height: 42px; }
+  .openmat-section .section-intro { font-size: 18px; line-height: 30px; }
+  .openmat-subtitle { font-size: 24px; margin-top: 40px; }
+  .openmat-list { margin-top: 32px; }
+  .openmat-list li { font-size: 18px; line-height: 27px; margin-bottom: 16px; }
+}
+@media (min-width: 1280px) {
+  .openmat-section { padding: 50px 0 0; }
+  .openmat-section .wrap {
+    min-height: 531px;
+    border-radius: 60px 60px 0 0;
+    /* 65px rather than 60 at the top: live adds 15px above the heading inside
+       its own 50px panel padding, so the heading lands 65px down. */
+    padding: 65px 40px 60px;
+  }
+  .openmat-section h2 { font-size: 47px; line-height: 47px; max-width: 1100px; }
+  .openmat-section .section-intro { letter-spacing: -1px; }
+  .openmat-subtitle { margin-top: 44px; }
+  .openmat-list { margin-top: 34px; }
 }
 
 /* ---------- Programs, responsive ----------

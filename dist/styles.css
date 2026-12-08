@@ -732,57 +732,156 @@ p { margin: 0 0 1rem; }
   box-shadow: none;
 }
 
-/* ---------- Programs ---------- */
-.programs-section { padding: 3.5rem 0; text-align: center; }
-.programs-section h2 { max-width: 34ch; margin-left: auto; margin-right: auto; }
+/* ---------- Programs ----------
+   Rebuilt against the live section. Measured there at 1440: a 1160px grid
+   centred in the viewport, two 550px cards 60px apart, each a 1px #F2F2F2 box
+   on a 30px radius with 35px of padding, holding a 478x280 photo, a red 27px
+   Poppins title and the programme text. The card wrappers already existed in
+   the markup (.program-column) but carried no border, background or padding,
+   so the photos and text sat loose on the page; this block gives them the box.
+
+   Centring 1160px inside .wrap (1320 max, 26px gutters) puts the grid's left
+   edge at x=140 at 1440, exactly where live has it, which is 54px in from the
+   header logo at x=86. The narrower grid is the live design, not a container
+   accident.
+
+   Equal heights come from the grid stretching both cards. The Kids card is the
+   taller one, so the Teen card carries white space under its list -- that is
+   how live reads and it is deliberate, so nothing here centres or spreads the
+   adult content. Below 768 the single column gives each card its own height.
+
+   Base rules are the under-768 single column. */
 .section-intro { max-width: 62ch; margin: 0 auto 2.5rem; }
+.programs-section { padding: 42px 0 56px; text-align: center; }
+.programs-section h2 {
+  font-size: 31px;
+  line-height: 31px;
+  letter-spacing: normal;
+  text-transform: uppercase;
+  color: #0E0E0E;
+  /* Two lines breaking after "FOR". As with the banner heading, the break only
+     holds inside a narrow window -- at 47px it is about [556, 613), which is
+     why live sits on 610 and why the brief's 700 would pull "ALL" up onto line
+     one. Each band uses 610 scaled to its own size. */
+  max-width: 402px;
+  margin: 0 auto 16px;
+}
+/* .section-intro is shared with the open-mat and disciplines sections, so the
+   cap that was forcing this one onto two lines is lifted here only, not on the
+   shared rule. */
+.programs-section .section-intro {
+  max-width: none;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 26px;
+  letter-spacing: -0.4px;
+  color: #000000;
+  margin: 0 auto 32px;
+}
 .programs-columns {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2rem;
+  gap: 24px;
+  max-width: 1160px;
+  margin: 0 auto;
   text-align: left;
+  align-items: stretch;
 }
 .program-column {
-  background: transparent;
-  padding: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--white);
+  border: 1px solid #F2F2F2;
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: none;
 }
+/* Live bakes the rounded corners into the photo file itself; ours are square
+   assets, so the same look comes from the radius here. aspect-ratio keeps both
+   photos identical whatever the card width. */
 .program-photo {
   width: 100%;
-  border-radius: var(--radius-card);
-  margin-bottom: 1.25rem;
+  aspect-ratio: 478 / 280;
+  height: auto;
+  object-fit: cover;
+  border-radius: 16px;
+  margin: 0 0 20px;
 }
 .program-column h3 {
   font-family: var(--font-body);
   font-weight: 700;
-  font-size: var(--fs-h3);
-  line-height: 1.3;
+  font-size: 22px;
+  line-height: 28px;
   letter-spacing: normal;
-  color: var(--cta-red);
-  margin-bottom: 1rem;
+  text-transform: none;
+  color: #DD0000;
+  margin: 0 0 20px;
 }
+/* 22px rather than the 24 the brief suggests: at 24px "Teen and Adult
+   Programs" is ~303px against a 293px content box at 375, so it wrapped to a
+   second red line. 22px keeps both titles on one line down to 320. */
+/* "Unlimited 60 Minute Classes" is the Teen card's equivalent of the Kids
+   card's first subheading, so it carries the same size and weight and lands on
+   the same baseline. */
 .program-column-note {
-  font-size: var(--fs-label);
-  font-weight: 600;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 27px;
   color: #000000;
-  margin-bottom: 1rem;
+  margin: 0 0 4px;
 }
+.program-list { margin: 0; }
+/* Kids card: a bold subheading then three plain lines 4px under it, 20px
+   between groups. Nothing is merged into a paragraph, only the subheading is
+   bold, and there are no bullets, buttons or icons. */
 .program-list li {
-  padding: 0.75rem 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
+  gap: 4px;
+  margin-bottom: 20px;
 }
-.program-list strong { font-size: var(--fs-label); font-weight: 600; }
-.program-list li span { color: #333333; font-size: var(--fs-small); }
+.program-list li:last-child { margin-bottom: 0; }
+.program-list strong {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 27px;
+  color: #000000;
+}
+.program-list li span {
+  color: #000000;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 24px;
+}
+/* Teen and Adult card: 12px between items on a 24px line, so item starts are
+   36px apart as on live. The tick is centred on its single line of text. */
 .program-list-simple li {
   flex-direction: row;
-  align-items: flex-start;
-  gap: 0.75rem;
-  font-size: var(--fs-label);
-  font-weight: 600;
+  align-items: center;
+  /* Live measures 2.5px here, but its tick is a FontAwesome glyph with side
+     bearing inside its box; ours fills its viewBox edge to edge, so the same
+     2.5px reads as the tick touching the word. 6px matches live optically. */
+  gap: 6px;
+  margin-bottom: 12px;
+  font-size: 15px;
+  font-weight: 500;
 }
-.program-list-simple li span { color: #000000; font-size: inherit; }
-.program-list-simple .icon-check { color: #000000; flex-shrink: 0; }
+.program-list-simple li:last-child { margin-bottom: 0; }
+.program-list-simple li span {
+  color: #000000;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: 24px;
+}
+/* 18px in the markup's width/height attributes; live renders a 10px tick. */
+.program-list-simple .icon-check {
+  color: #000000;
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+}
 
 /* ---------- Open mat ---------- */
 .openmat-section {
@@ -1091,7 +1190,8 @@ p { margin: 0 0 1rem; }
      the motivate section. It sits in its own block after the 1200
      breakpoint. */
 
-  .programs-columns { grid-template-columns: repeat(2, 1fr); }
+  /* The programs grid is NOT here -- it has its own block after the 1200
+     breakpoint, with the rest of its responsive sizes. */
 
   .discipline-card { flex-basis: 45%; }
 
@@ -1246,6 +1346,40 @@ p { margin: 0 0 1rem; }
   .motivate-content .check-list li { font-size: 17px; line-height: 24px; margin-bottom: 15px; }
   .motivate-content .icon-check { width: 15px; height: 15px; margin-top: 4.5px; }
   .motivate-content p { font-size: 24px; line-height: 30px; margin-bottom: 30px; }
+}
+
+/* ---------- Programs, responsive ----------
+   Placed after the 1200 breakpoint above so these equally specific rules are
+   not re-set by it. 768 brings the two columns in, 1024 opens the gaps and
+   grows the type, 1280 is the full desktop design measured off live. */
+@media (min-width: 768px) {
+  .programs-columns { grid-template-columns: repeat(2, 1fr); gap: 22px; }
+  .programs-section h2 { font-size: 35px; line-height: 35px; max-width: 454px; }
+  .program-column h3 { font-size: 23px; line-height: 29px; }
+}
+@media (min-width: 1024px) {
+  .programs-columns { gap: 36px; }
+  .program-column { padding: 28px; }
+  .programs-section h2 { font-size: 40px; line-height: 40px; max-width: 519px; margin-bottom: 18px; }
+  .programs-section .section-intro { font-size: 17px; line-height: 28px; margin-bottom: 48px; }
+  .program-column h3 { font-size: 25px; line-height: 31px; }
+  .program-list strong { font-size: 18px; }
+  .program-list li span { font-size: 16px; }
+  .program-list-simple li { font-size: 16px; }
+}
+@media (min-width: 1280px) {
+  .programs-section { padding: 60px 0 90px; }
+  .programs-columns { gap: 60px; }
+  .program-column { padding: 35px; border-radius: 30px; }
+  .program-photo { border-radius: 20px; }
+  .programs-section h2 { font-size: 47px; line-height: 47px; max-width: 610px; margin-bottom: 20px; }
+  .programs-section .section-intro {
+    font-size: 18px;
+    line-height: 30px;
+    letter-spacing: -1px;
+    margin-bottom: 64px;
+  }
+  .program-column h3 { font-size: 27px; line-height: 27px; }
 }
 
 /* ---------- Safety band, responsive ----------

@@ -1125,35 +1125,130 @@ p { margin: 0 0 1rem; }
   color: #000000;
 }
 
-/* ---------- Mission ---------- */
+/* ---------- Mission ----------
+   Rebuilt against the live section. Measured there at 1440: a 90deg
+   near-white to light-grey wash, the instructor photo 475x429 on the left and
+   a 735px text column on the right, everything left aligned.
+
+   Four separate rules were making the "Our Mission" label wrong -- .eyebrow
+   set colour: var(--cta-red), font-weight: 700, letter-spacing: 0.08em and
+   text-transform: uppercase, and --fs-small made it 14px. All five are
+   overridden here, scoped, so the other eyebrows on the site keep theirs.
+
+   The heading's own cap, .mission-content h2 { max-width: 30ch }, was what
+   dropped "LIFE" to a second line; it is removed in favour of the full column
+   width, which the one-line heading (585px) fits inside comfortably.
+
+   The CTA overrides are scoped to .mission-content .btn so the global .btn
+   rule (uppercase, 700, 8px radius) is untouched, exactly as on the Greatest
+   Gift banner.
+
+   Base rules are the under-768 stack: photo above, content below. */
 .mission-section {
-  padding: 3.5rem 0;
-  text-align: center;
-  background: var(--light-bg);
+  padding: 38px 0 52px;
+  text-align: left;
+  background: linear-gradient(90deg, #FFFFFF 0%, #EEEEEE 100%);
 }
 .mission-inner {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
-  align-items: center;
+  gap: 28px;
+  align-items: flex-start;
 }
-.mission-content { text-align: center; }
-.mission-content h2 { max-width: 30ch; margin-left: auto; margin-right: auto; }
+.mission-content {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+/* No cap: the column width is the measure. */
+.mission-content h2 {
+  max-width: none;
+  margin: 0 0 22px;
+  font-size: 31px;
+  line-height: 1.1;
+  letter-spacing: normal;
+  text-transform: uppercase;
+  color: #0E0E0E;
+}
+/* Plain black title case, not the small red uppercase .eyebrow. */
+.mission-content .eyebrow {
+  color: #000000;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 26px;
+  letter-spacing: normal;
+  text-transform: none;
+  margin: 0 0 11px;
+}
 .mission-lead {
-  color: var(--cta-red);
-  font-size: var(--fs-label);
+  color: #DD0000;
+  font-size: 16px;
   font-weight: 600;
+  line-height: 26px;
+  letter-spacing: normal;
+  margin: 0 0 30px;
 }
 .mission-content .check-list {
-  display: inline-flex;
+  display: flex;
   flex-direction: column;
   align-items: flex-start;
   text-align: left;
+  margin: 0 0 22px;
 }
+.mission-content .check-list li {
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  color: #080808;
+}
+.mission-content .check-list li:last-child { margin-bottom: 0; }
+/* Black and 12px, not the red 18px tick the shared .icon-check gives. */
+.mission-content .icon-check {
+  width: 12px;
+  height: 12px;
+  margin-top: 0;
+  color: #000000;
+}
+.mission-content .icon-check path { stroke-width: 0; }
+.mission-content > p:last-of-type {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 26px;
+  color: #080808;
+  margin: 0 0 30px;
+}
+/* Live renders this in title case, underlined, weight 500, on a 30px radius.
+   The red gradient and glow already come from .btn-primary and are left be. */
+.mission-content .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 30px;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: normal;
+  text-transform: none;
+  text-decoration: underline;
+  color: var(--white);
+}
+/* Radius plus overflow on the image itself clips any white corner baked into
+   the asset -- no wrapper element needed, since an img is a replaced element
+   and its own border-radius clips what it paints. */
 .mission-image {
-  border-radius: var(--radius-card);
-  max-width: 420px;
+  border-radius: 36px;
+  overflow: hidden;
   width: 100%;
+  max-width: 475px;
+  aspect-ratio: 475 / 429;
+  height: auto;
+  object-fit: cover;
+  object-position: center;
 }
 
 /* ---------- Coaching ---------- */
@@ -1304,13 +1399,12 @@ p { margin: 0 0 1rem; }
   .coaching-inner { flex-direction: row; align-items: center; text-align: left; }
   .coaching-content { text-align: left; }
 
-  .mission-inner { flex-direction: row; align-items: center; }
+  /* The mission row is NOT here -- it has its own block after the 1200
+     breakpoint, with the rest of its responsive sizes. */
   /* 40% on tablets, up to the 420px cap. At a fixed 420px, a 768px screen
      left the text only 264px. */
-  .mission-image, .coaching-image { flex: 0 0 40%; min-width: 0; }
-  .mission-content, .coaching-content { flex: 1 1 0; }
-  .mission-content { text-align: left; }
-  .mission-content h2 { margin-left: 0; margin-right: 0; }
+  .coaching-image { flex: 0 0 40%; min-width: 0; }
+  .coaching-content { flex: 1 1 0; }
 
   .testimonial-grid { grid-template-columns: repeat(3, 1fr); }
 }
@@ -1452,6 +1546,54 @@ p { margin: 0 0 1rem; }
   .motivate-content .check-list li { font-size: 17px; line-height: 24px; margin-bottom: 15px; }
   .motivate-content .icon-check { width: 15px; height: 15px; margin-top: 4.5px; }
   .motivate-content p { font-size: 24px; line-height: 30px; margin-bottom: 30px; }
+}
+
+/* ---------- Mission, responsive ----------
+   Placed after the 1200 breakpoint above so these equally specific rules are
+   not re-set by it. align-items: flex-start throughout, so the photo's top
+   edge lines up with the "Our Mission" label rather than floating below it. */
+/* Under 480 the heading cannot fit on one line (386px of text in a 350px
+   column), and natural wrapping leaves "LIFE" alone on 39px. A 215px measure
+   balances it to 192/189 at every width from 320 to 414; the usable window is
+   200-230px, so 215 sits in the middle of it. From 480 up the heading fits on
+   one line unaided, so the cap stops there. */
+@media (max-width: 479px) {
+  .mission-content h2 { max-width: 215px; }
+}
+/* Still stacked at 768. A 38% photo column here is only 272px, and the 420px
+   of text left over broke the heading into a 42px "LIFE" orphan -- the same
+   trade-off as the Greatest Gift banner, resolved the same way: the two-column
+   switch waits for 1024 and the photo sits above the text until then. */
+@media (min-width: 768px) {
+  .mission-content h2 { font-size: 34px; line-height: 36px; }
+}
+@media (min-width: 1024px) {
+  .mission-section { padding: 38px 0 52px; }
+  .mission-inner { flex-direction: row; align-items: flex-start; gap: 30px; }
+  .mission-image { flex: 0 0 39%; min-width: 0; max-width: none; }
+  .mission-content { flex: 1 1 0; min-width: 0; }
+  .mission-content h2 { font-size: 38px; line-height: 40px; }
+  .mission-content .eyebrow,
+  .mission-lead,
+  .mission-content > p:last-of-type { font-size: 17px; line-height: 28px; }
+}
+@media (min-width: 1280px) {
+  .mission-inner { gap: 30px; }
+  /* 486px is the live 475/735 split scaled to this project's 1320 container:
+     (1268 - 30) x 475/1210. The photo's left edge stays on x=86 with the
+     header logo. */
+  .mission-image { flex: 0 0 486px; }
+  .mission-content h2 { font-size: 47px; line-height: 47px; }
+  .mission-content .eyebrow { font-size: 18px; line-height: 30px; }
+  .mission-lead { font-size: 18px; line-height: 30px; letter-spacing: -1px; margin-bottom: 35px; }
+  .mission-content .check-list { margin-bottom: 22px; }
+  .mission-content .check-list li { margin-bottom: 16px; }
+  .mission-content > p:last-of-type {
+    font-size: 18px;
+    line-height: 30px;
+    letter-spacing: -1px;
+    margin-bottom: 35px;
+  }
 }
 
 /* ---------- Disciplines, responsive ----------

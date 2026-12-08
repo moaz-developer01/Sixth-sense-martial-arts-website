@@ -632,21 +632,105 @@ p { margin: 0 0 1rem; }
 /* Live halves this one so it sits lighter than the left card's mark. */
 .proof-section .card-rise::before  { background-image: url("images/bento-icon-rise.png"); opacity: 0.5; }
 
-/* ---------- Safety band ---------- */
+/* ---------- Safety band ----------
+   Rebuilt against the live banner. Measured there at 1440: section 489.8px
+   tall, background photo at left top over a #54595F fill, text column left
+   with the heading on three lines in the condensed face at 47px/47px, two
+   white 18px/30px lines, and a pill CTA; the instructor is a separate
+   transparent WebP whose top sits 50px below the section top and whose bottom
+   is flush with it.
+
+   How the 50/flush geometry is produced: .safety-inner carries 50px of
+   padding top AND bottom, and .safety-media pulls its own bottom margin back
+   by the same 50px. So the row's content height is (image height - 50), the
+   text column is centred in that shorter box exactly as the live one is, and
+   the image's border box -- aligned to the row's bottom -- overhangs the
+   bottom padding and lands on the section edge. Section height therefore
+   equals 50px plus the image's natural height at its column width, with no
+   fixed height anywhere.
+
+   Everything is scoped under .safety-band / .safety-* so the global .btn rule
+   (uppercase, 700, 8px radius) is overridden for this one button only.
+
+   Base rules are the under-768 stack: text first, then the photo full width
+   and flush with the bottom edge. */
 .safety-band {
-  background: var(--near-black) url("images/safety-bg.webp") center / cover no-repeat;
+  background: #54595F url("images/safety-bg.webp") left top / cover no-repeat;
   color: var(--white);
 }
 .safety-inner {
   display: flex;
-  flex-direction: column-reverse;
-  gap: 2rem;
+  flex-direction: column;
+  gap: 28px;
+  padding-top: 42px;
 }
 .safety-content {
-  padding: 3.5rem 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
-.safety-content h2 { color: var(--white); }
-.safety-media img { border-radius: var(--radius-card); }
+/* max-width is what fixes WHERE the heading breaks, at every size. The live
+   break (after "GIVE", then after "YOU'RE") only holds for widths between the
+   second line's own width and the point where "YOURSELF" would still fit on
+   line one -- at 47px that window is about [595, 602), seven pixels wide,
+   which is why the live site sits on exactly 600. Each band below therefore
+   uses 600px scaled by its own font size (31px -> 396, 38px -> 485) rather
+   than a round number, because a round number lands outside the window and
+   the heading rebreaks with a two-word last line. There is no <br>. */
+.safety-content h2 {
+  color: var(--white);
+  font-size: 31px;
+  line-height: 31px;
+  letter-spacing: normal;
+  text-transform: uppercase;
+  margin: 0 0 16px;
+  max-width: 396px;
+}
+.safety-content p {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 26px;
+  letter-spacing: -0.4px;
+  color: var(--white);
+  margin: 0 0 22px;
+}
+/* The second line runs straight into the CTA, so it owns that gap. */
+.safety-content p:last-of-type { margin-bottom: 26px; }
+/* Live renders this one in title case, underlined, weight 500, on a 30px
+   radius -- none of which the global .btn rule gives it. The red gradient and
+   the red glow do come from .btn-pill and are left alone. */
+.safety-content .btn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 30px;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: normal;
+  text-transform: none;
+  text-decoration: underline;
+  color: var(--white);
+}
+/* While stacked, full width would make the photo 716x525 at 768 and push the
+   band past 900px tall, so it is capped and pushed right -- keeping the
+   instructor on the right of the band as the desktop row has it. Below about
+   460px the cap is wider than the column, so phones still get it full width
+   and margin-left: auto has nothing to take up. The 1024 row resets both. */
+.safety-media {
+  line-height: 0;
+  max-width: 420px;
+  margin-left: auto;
+}
+.safety-media img {
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+}
 
 /* ---------- Programs ---------- */
 .programs-section { padding: 3.5rem 0; text-align: center; }
@@ -1003,16 +1087,9 @@ p { margin: 0 0 1rem; }
      block after the 1024 breakpoint, so its desktop sizes are not re-set by
      the later, equally specific rules in this file. */
 
-  .safety-inner { flex-direction: row; align-items: stretch; }
-  .safety-content, .safety-media { flex: 1 1 50%; }
-  .safety-media { display: flex; }
-  .safety-media img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top;
-    border-radius: 0;
-  }
+  /* The safety band's two-column layout is NOT here either -- same reason as
+     the motivate section. It sits in its own block after the 1200
+     breakpoint. */
 
   .programs-columns { grid-template-columns: repeat(2, 1fr); }
 
@@ -1169,6 +1246,65 @@ p { margin: 0 0 1rem; }
   .motivate-content .check-list li { font-size: 17px; line-height: 24px; margin-bottom: 15px; }
   .motivate-content .icon-check { width: 15px; height: 15px; margin-top: 4.5px; }
   .motivate-content p { font-size: 24px; line-height: 30px; margin-bottom: 30px; }
+}
+
+/* ---------- Safety band, responsive ----------
+   Placed after the 1200 breakpoint above so these equally specific rules are
+   not re-set by it. Read in order: 768 brings the two columns in, 1024 grows
+   the type, 1280 is the full desktop design measured off the live banner. */
+@media (min-width: 768px) {
+  /* Still the stacked layout here. Two columns need the photo to stay at least
+     300px wide; at 768 a 38% column is only ~272px, which also squeezes the
+     text column until the first line wraps to a 42px orphan. So the row starts
+     at 1024 instead and this band only grows the type. */
+  .safety-inner { gap: 32px; padding-top: 46px; }
+  .safety-content h2 { font-size: 38px; line-height: 38px; max-width: 485px; margin-bottom: 18px; }
+  .safety-content p { font-size: 17px; line-height: 28px; margin-bottom: 26px; }
+  .safety-content p:last-of-type { margin-bottom: 30px; }
+}
+@media (min-width: 1024px) {
+  /* padding-top/bottom as longhands on purpose: .wrap sets `padding: 0 26px`
+     and a shorthand would wipe those side gutters, pulling the text to x=60
+     instead of the x=86 every other section starts at. The negative bottom
+     margin on the media equals this padding -- see the note on .safety-band. */
+  .safety-inner {
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+    padding-top: 46px;
+    padding-bottom: 46px;
+  }
+  .safety-content { flex: 1 1 0; min-width: 0; }
+  .safety-media {
+    flex: 0 0 46%;
+    align-self: flex-end;
+    margin-bottom: -46px;
+    max-width: none;
+    margin-left: 0;
+  }
+  /* max-width stays at the 485px set for 38px in the 768 block. */
+  .safety-content h2 { line-height: 39px; }
+  .safety-content p { font-size: 17px; line-height: 28px; margin-bottom: 28px; }
+  .safety-content p:last-of-type { margin-bottom: 32px; }
+}
+@media (min-width: 1280px) {
+  .safety-inner { padding-top: 50px; padding-bottom: 50px; }
+  .safety-media { flex: 0 0 47%; margin-bottom: -50px; }
+  /* 47px over a 600px box is what breaks the heading after "GIVE" and after
+     "YOU'RE" on the live site, in the same Bebas Neue at the same size. */
+  .safety-content h2 {
+    font-size: 47px;
+    line-height: 47px;
+    margin-bottom: 20px;
+    max-width: 600px;
+  }
+  .safety-content p {
+    font-size: 18px;
+    line-height: 30px;
+    letter-spacing: -1px;
+    margin-bottom: 30px;
+  }
+  .safety-content p:last-of-type { margin-bottom: 34px; }
 }
 
 /* ---------- Shared footer component ----------

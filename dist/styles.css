@@ -990,9 +990,51 @@ p { margin: 0 0 1rem; }
   height: 12px;
 }
 
-/* ---------- Disciplines ---------- */
-.disciplines-section { padding: 3.5rem 0; text-align: center; }
-.disciplines-section h2 { max-width: 32ch; margin-left: auto; margin-right: auto; }
+/* ---------- Disciplines ----------
+   Rebuilt against the live section. Two things were actually wrong: both
+   sentences were a single <p>, which wrapped to three lines, and the <strong>
+   on "meet you" and "take you" was missing. Both are fixed in the markup; the
+   rest here is sizing and spacing.
+
+   The three-line wrap came from the SHARED rule .section-intro { max-width:
+   62ch } (around 662px at this font size), which capped the paragraphs at
+   roughly the same width as the heading. The heading and the paragraphs need
+   different measures -- 650px and 1100px -- so the wider cap is set here,
+   scoped, and the shared rule is left alone for the other sections that use
+   it.
+
+   Base rules are the under-768 layout. */
+.disciplines-section {
+  background: #FDFDFD;
+  padding: 48px 0 36px;
+  text-align: center;
+}
+/* 650px at 47px is what breaks this heading after "IS" rather than after
+   "THIS". Each band below scales that cap to its own font size so the break
+   survives; there is no <br>. */
+.disciplines-section h2 {
+  max-width: 429px;
+  margin: 0 auto;
+  font-size: 31px;
+  line-height: 1.1;
+  letter-spacing: normal;
+  text-transform: uppercase;
+  color: #0E0E0E;
+}
+/* The paragraphs get their own, much wider measure. Nothing here forces the
+   single lines -- no white-space: nowrap -- so they wrap freely once the
+   viewport is narrower than the text. */
+.disciplines-section .section-intro {
+  max-width: 1100px;
+  margin: 20px auto 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: normal;
+  color: #000000;
+}
+.disciplines-section .section-intro + .section-intro { margin-top: 16px; }
+.disciplines-section .section-intro strong { font-weight: 700; }
 .discipline-carousel { margin-top: 2.5rem; }
 .discipline-grid {
   display: flex;
@@ -1410,6 +1452,42 @@ p { margin: 0 0 1rem; }
   .motivate-content .check-list li { font-size: 17px; line-height: 24px; margin-bottom: 15px; }
   .motivate-content .icon-check { width: 15px; height: 15px; margin-top: 4.5px; }
   .motivate-content p { font-size: 24px; line-height: 30px; margin-bottom: 30px; }
+}
+
+/* ---------- Disciplines, responsive ----------
+   Placed after the 1200 breakpoint above so these equally specific rules are
+   not re-set by it. */
+@media (min-width: 768px) {
+  .disciplines-section { padding-top: 65px; }
+  .disciplines-section h2 { max-width: 484px; font-size: 35px; }
+  /* -0.2px tracking buys ~17px over the first sentence's 84 characters, which
+     is just enough to keep it on one line in the 716px column at 768 instead
+     of dropping "be." onto a line of its own. */
+  .disciplines-section .section-intro {
+    font-size: 16px;
+    line-height: 25px;
+    letter-spacing: -0.2px;
+    margin-top: 18px;
+  }
+  .disciplines-section .section-intro + .section-intro { margin-top: 14px; }
+}
+@media (min-width: 1024px) {
+  .disciplines-section { padding-top: 85px; }
+  .disciplines-section h2 { max-width: 553px; font-size: 40px; }
+  /* 17px rather than 18: at 18px the second sentence needs ~1000px against a
+     972px column at 1024 and dropped "goals." onto a line of its own. */
+  .disciplines-section .section-intro { font-size: 17px; line-height: 27px; }
+}
+@media (min-width: 1280px) {
+  .disciplines-section { padding-top: 110px; }
+  .disciplines-section h2 { max-width: 650px; font-size: 47px; line-height: 47px; }
+  .disciplines-section .section-intro {
+    font-size: 18px;
+    line-height: 30px;
+    letter-spacing: -1px;
+    margin-top: 20px;
+  }
+  .disciplines-section .section-intro + .section-intro { margin-top: 14px; }
 }
 
 /* ---------- Open mat, responsive ----------

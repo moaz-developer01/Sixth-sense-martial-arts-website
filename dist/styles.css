@@ -1144,10 +1144,15 @@ p { margin: 0 0 1rem; }
    Gift banner.
 
    Base rules are the under-768 stack: photo above, content below. */
+/* One declaration, shared by the two mirrored sections: Our Mission (image
+   left) and Small Group (image right). Change it here and both follow. */
+.mission-section,
+.coaching-section {
+  background: linear-gradient(90deg, #FFFFFF 0%, #EEEEEE 100%);
+}
 .mission-section {
   padding: 38px 0 52px;
   text-align: left;
-  background: linear-gradient(90deg, #FFFFFF 0%, #EEEEEE 100%);
 }
 .mission-inner {
   display: flex;
@@ -1251,21 +1256,91 @@ p { margin: 0 0 1rem; }
   object-position: center;
 }
 
-/* ---------- Coaching ---------- */
-.coaching-section { padding: 3.5rem 0; background: var(--light-bg); }
+/* ---------- Coaching / Small Group ----------
+   The mirror of Our Mission: same container, same image box, same type scale,
+   content left and image right instead of the other way round. Background
+   comes from the shared gradient declaration above.
+
+   column-reverse, not column: the markup keeps the content first so the
+   reading order stays content-then-image, while under 1024 the photo paints
+   above the text as the live layout does.
+
+   Base rules are the stacked layout; the two-column row starts at 1024. */
+.coaching-section { padding: 38px 0 52px; text-align: left; }
 .coaching-inner {
   display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-start;
+  gap: 28px;
+  align-items: flex-start;
+}
+.coaching-content {
+  text-align: left;
+  display: flex;
   flex-direction: column;
-  gap: 2rem;
+  align-items: flex-start;
+}
+.coaching-content h2 {
+  max-width: none;
+  margin: 0 0 24px;
+  font-size: 31px;
+  line-height: 1.1;
+  letter-spacing: normal;
+  text-transform: uppercase;
+  color: #0E0E0E;
+}
+/* Covers both body paragraphs. The kicker is also a <p>, so its own rule
+   below has to out-specify this one -- hence .coaching-content .coaching-kicker
+   rather than a bare .coaching-kicker, which would lose at 0-1-0 to the
+   0-1-1 here. */
+.coaching-content p {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 26px;
+  letter-spacing: -0.4px;
+  color: #080808;
+  margin: 0 0 15px;
+}
+.coaching-content h2 + p { max-width: 700px; }
+.coaching-content p:last-of-type { max-width: 690px; margin-bottom: 34px; }
+.coaching-content .coaching-kicker {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 26px;
+  letter-spacing: -0.4px;
+  color: #080808;
+  max-width: none;
+  margin: 0 0 11px;
+}
+.coaching-content .coaching-kicker strong { font-weight: 700; }
+/* Title case, underlined, 30px radius -- scoped, so the global .btn rule
+   (uppercase, 700, 8px radius) stays untouched, as on Our Mission and the
+   Greatest Gift banner. The red gradient and glow come from .btn-primary. */
+.coaching-content .btn {
+  display: inline-flex;
   align-items: center;
+  justify-content: center;
+  padding: 20px 30px;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: normal;
+  text-transform: none;
+  text-decoration: underline;
+  color: var(--white);
 }
 .coaching-image {
-  border-radius: var(--radius-card);
-  max-width: 420px;
+  border-radius: 24px;
+  overflow: hidden;
   width: 100%;
+  max-width: 476px;
+  aspect-ratio: 475 / 429;
+  height: auto;
+  object-fit: cover;
+  object-position: center;
 }
-.coaching-content { text-align: center; }
-.coaching-kicker { font-weight: 400; }
 .eyebrow {
   color: var(--cta-red);
   font-weight: 700;
@@ -1396,15 +1471,9 @@ p { margin: 0 0 1rem; }
 
   .discipline-card { flex-basis: 45%; }
 
-  .coaching-inner { flex-direction: row; align-items: center; text-align: left; }
-  .coaching-content { text-align: left; }
-
-  /* The mission row is NOT here -- it has its own block after the 1200
-     breakpoint, with the rest of its responsive sizes. */
-  /* 40% on tablets, up to the 420px cap. At a fixed 420px, a 768px screen
-     left the text only 264px. */
-  .coaching-image { flex: 0 0 40%; min-width: 0; }
-  .coaching-content { flex: 1 1 0; }
+  /* Neither the mission row nor the coaching row is here -- each has its own
+     block after the 1200 breakpoint, with the rest of its responsive sizes.
+     Both stay stacked until 1024, where their columns are wide enough. */
 
   .testimonial-grid { grid-template-columns: repeat(3, 1fr); }
 }
@@ -1594,6 +1663,66 @@ p { margin: 0 0 1rem; }
     letter-spacing: -1px;
     margin-bottom: 35px;
   }
+}
+
+/* ---------- Coaching / Small Group, responsive ----------
+   Sits after the 1200 breakpoint for the same reason the mission block does:
+   these rules are equally specific, so they have to come later to win.
+   Column widths and the image box are deliberately the same numbers as Our
+   Mission, since the two sections are mirror images of each other. */
+/* Under 480 the heading runs to three lines whatever happens; left to wrap
+   naturally it strands "GOALS" alone on 59px. A 260px measure gives three
+   balanced lines at every width from 320 to 479 (the usable window is
+   255-270px). */
+@media (max-width: 479px) {
+  .coaching-content h2 { max-width: 260px; }
+}
+@media (min-width: 768px) {
+  /* 540 holds live's break after "NEED" at this size too; the window is
+     530-555, above which "TO" joins line one. */
+  .coaching-content h2 { font-size: 34px; line-height: 36px; max-width: 540px; }
+  .coaching-content p,
+  .coaching-content .coaching-kicker { font-size: 17px; line-height: 28px; }
+}
+@media (min-width: 1024px) {
+  .coaching-inner { flex-direction: row; align-items: center; gap: 30px; }
+  .coaching-content { flex: 1 1 0; min-width: 0; padding-left: 10px; }
+  .coaching-image { flex: 0 0 39%; min-width: 0; max-width: none; border-radius: 36px; }
+  /* 553px of measure is too narrow for live's break after "NEED" (that needs
+     585 at this size), so the heading wraps naturally here, as the brief
+     allows. */
+  .coaching-content h2 { font-size: 38px; line-height: 40px; max-width: none; }
+  /* Without a cap this paragraph strands "potential." alone on 77px. */
+  .coaching-content h2 + p { max-width: 470px; }
+}
+@media (min-width: 1280px) {
+  /* 486px, the same figure Our Mission uses: live's 475/735 split scaled to
+     this project's 1320 container. The content column lands on x=86 with the
+     header logo and the photo's right edge on x=1354. */
+  .coaching-image { flex: 0 0 486px; }
+  .coaching-content h2 {
+    font-size: 47px;
+    line-height: 47px;
+    /* Live breaks after "NEED" off a 724.8px measure, with line one at 723px.
+       740 keeps that break with slack at both ends: 723 still fits, and
+       pulling "TO" up would need about 772. */
+    max-width: 740px;
+  }
+  .coaching-content .coaching-kicker { font-size: 18px; line-height: 26px; }
+  .coaching-content p { font-size: 18px; line-height: 30px; }
+  .coaching-content h2 + p { max-width: 700px; }
+  /* 690 (the spec figure) leaves line one one word short, so "and" drops down
+     and shares line two with "empowerment.". 710 pulls it back up and leaves
+     "empowerment." alone, which is how the live page reads. */
+  .coaching-content p:last-of-type { max-width: 710px; }
+}
+/* Between 1280 and 1319 the 1320 container has not reached full width yet
+   (the viewport is still narrower than 1320 + gutters), so the text column
+   falls to 702px and the heading breaks after "SUPPORT" instead of "NEED".
+   Giving the photo 450px here restores a 738px measure and the live break.
+   From 1320 up the container is full and the photo returns to 486px. */
+@media (min-width: 1280px) and (max-width: 1319px) {
+  .coaching-image { flex: 0 0 450px; }
 }
 
 /* ---------- Disciplines, responsive ----------

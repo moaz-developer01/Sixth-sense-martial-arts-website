@@ -28396,3 +28396,22 @@ Measured heading overlap is low: **4.5% against muay-thai-fitness-workout**
 **The angle is distinct**: this is the only one of the five with a structured
 weekly programme rather than general tips, so it should not compete with them
 in search.
+
+## Homepage copy: stray space in "self- discovery"
+
+**Where:** homepage, "We Offer Small Group Personable Training" section, second
+paragraph.
+
+**Found on the live site, 8 December 2026**, reproduced verbatim in
+`dist/index.html` per the rebuild brief rather than silently corrected:
+
+> They're not just teachers but your partners in your journey to self-
+> discovery and empowerment.
+
+The character after the hyphen is a plain ASCII space (0x20), confirmed by
+byte inspection of the live HTML — not a soft hyphen, non-breaking space or
+line-wrap artifact. It renders as a visible gap mid-word: "self- discovery".
+
+**This is a typo.** It should read "self-discovery". The fix belongs on the
+live WordPress site first so the two stay in step; once the client corrects it
+there, remove the space here too.

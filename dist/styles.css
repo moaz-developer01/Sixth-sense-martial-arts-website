@@ -4984,11 +4984,14 @@ p { margin: 0 0 1rem; }
 }
 
 /* ---------- BAND 5: FAQ ---------- */
-/* Cancel the article panel look (wash fill, inset padding, 16px radius):
+/* Cancel the article panel look (wash fill, 40px inset, 16px radius):
    here .ap-faq IS the band, and .ct-band-grey above supplies its colour.
-   No background declaration, or it would beat that band rule. */
+   No background declaration, or it would beat that band rule.
+   Vertical padding matches .ct-band rather than zeroing out: the FAQ is
+   now the last section before the footer, and at 0 the final question sat
+   flush against it. The 900px and 600px blocks below still step it down. */
 .contact-page .ap-faq {
-  padding: 0;
+  padding: 80px 0;
   margin-top: 0;
   border: 0;
   border-radius: 0;
@@ -5005,33 +5008,6 @@ p { margin: 0 0 1rem; }
 .contact-page .ap-faq .bl-faq-trigger:hover::after,
 .contact-page .ap-faq .bl-faq-trigger:focus-visible::after { color: var(--red); }
 
-/* ---------- BAND 6: closing CTA ---------- */
-.contact-page .ct-closing {
-  display: flex;
-  align-items: center;
-  min-height: 120px;
-  padding: 16px 0;
-  text-align: center;
-}
-.contact-page .ct-closing .ct-wrap { width: 100%; }
-.contact-page .ct-closing-line {
-  margin: 0;
-  font-size: 26px;
-  line-height: 1.3;
-  font-weight: 500;
-  color: #FFFFFF;
-}
-.contact-page .ct-closing-phone { margin: 10px 0 0; }
-.contact-page .ct-closing-phone a {
-  font-family: var(--font-display);
-  font-size: 40px;
-  line-height: 1.1;
-  letter-spacing: 0.02em;
-  color: #FFFFFF;
-  text-decoration: none;
-}
-.contact-page .ct-closing-phone a:hover { color: var(--red); }
-
 /* ---------- Responsive ----------
    Below 900 the two columns stack, form first (it is already first in
    the source, so no order juggling). Below 600 the bands lose about a
@@ -5043,12 +5019,6 @@ p { margin: 0 0 1rem; }
   .contact-page .ct-hero { padding: 30px 0 34px; }
   .contact-page .ct-band h2 { font-size: 30px; }
   .contact-page .ct-hero h1 { font-size: 38px; }
-  /* The closing line is one long sentence; at this width it would run to
-     three lines and double the band's height. */
-  .contact-page .ct-closing-line { font-size: 22px; }
-  .contact-page .ct-closing-phone a { font-size: 36px; }
-  /* restate: the .ct-band padding above this would otherwise win on order */
-  .contact-page .ct-closing { padding: 30px 0; }
 }
 @media (max-width: 600px) {
   .contact-page .ct-wrap { padding: 0 20px; }
@@ -5058,9 +5028,6 @@ p { margin: 0 0 1rem; }
   .contact-page .ct-lead { font-size: 16px; }
   .contact-page .ct-band h2 { font-size: 26px; }
   .contact-page .ct-contact-card:first-child p { font-size: 22px; }
-  .contact-page .ct-closing { min-height: 0; padding: 40px 0; }
-  .contact-page .ct-closing-line { font-size: 21px; }
-  .contact-page .ct-closing-phone a { font-size: 33px; }
   .contact-page .ct-map { height: 240px; }
 }
 

@@ -28,7 +28,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=111">
+<link rel="stylesheet" href="/styles.css?v=112">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sixth Sense Martial Arts">
@@ -229,64 +229,67 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     </header>
 
     <!-- =================================================================
-         ENQUIRY FORM - HELD, NOT DELETED.
+         THIS FORM IS NOT WIRED. IT SUBMITS NOWHERE.
 
-         Taken off the page on 2026-12-09: it had no backend and was
-         showing visitors a "This form is not available yet" notice.
-         Restore it once the LeadConnector form dVlLp1wm2gMSBE7TytnS is
-         wired in - delete this comment's opening and closing markers and
-         wrap the block in a band, and give it back the id="enquiry-form"
-         that now sits on the contact details band below.
+         The "not available yet" notice was removed on 2026-12-09 and the
+         fields re-enabled, so to a visitor the form now looks live. It is
+         not: there is no action and no backend, so a submission is lost.
 
-         The markup is exactly as it was, less its own inner comment,
-         because HTML comments cannot nest.
+         Before launch, replace it with the LeadConnector form
+         dVlLp1wm2gMSBE7TytnS.
 
-          <section class="ct-duo-main" id="enquiry-form" aria-labelledby="send-a-message">
-        <h2 id="send-a-message">Send Us a Message</h2>
-        <p class="ct-section-intro" id="form-intro"><strong>This form is not available yet.</strong> Please call <a href="tel:+14699727800">(469) 972-7800</a> or email <a href="mailto:info@sixthsensemma.com">info@sixthsensemma.com</a> instead.</p>
-          <p class="ct-form-note">Tell us which programme you are interested in and, if it is for a child, their age.</p>
-        <form class="ct-form" aria-describedby="form-intro">
-          <div class="ct-field">
-            <label for="ct-name">Full Name <span class="ct-req" aria-hidden="true">*</span></label>
-            <input disabled type="text" id="ct-name" name="name" autocomplete="name" required>
-          </div>
-          <div class="ct-field">
-            <label for="ct-email">Email <span class="ct-req" aria-hidden="true">*</span></label>
-            <input disabled type="email" id="ct-email" name="email" autocomplete="email" required>
-          </div>
-          <div class="ct-field">
-            <label for="ct-phone">Phone</label>
-            <input disabled type="tel" id="ct-phone" name="phone" autocomplete="tel" aria-describedby="ct-phone-hint">
-            <p class="ct-hint" id="ct-phone-hint">Optional. Add it if you would rather we call you back.</p>
-          </div>
-          <div class="ct-field">
-            <label for="ct-program">Which programme are you interested in?</label>
-            <select disabled id="ct-program" name="program" aria-describedby="ct-program-hint">
-              <option value="not-sure" selected>Not sure yet</option>
-              <option value="adult-bjj">Adult BJJ</option>
-              <option value="adult-muay-thai">Adult Muay Thai</option>
-              <option value="kids-bjj">Kids BJJ</option>
-              <option value="teen-bjj">Teen BJJ</option>
-              <option value="teen-muay-thai">Teen Muay Thai</option>
-            </select>
-            <p class="ct-hint" id="ct-program-hint">Pick &ldquo;Not sure yet&rdquo; and we will help you work it out.</p>
-          </div>
-          <div class="ct-field">
-            <label for="ct-message">Message <span class="ct-req" aria-hidden="true">*</span></label>
-            <textarea disabled id="ct-message" name="message" rows="5" required aria-describedby="ct-message-hint"></textarea>
-            <p class="ct-hint" id="ct-message-hint">If the class is for a child, please include their age.</p>
-          </div>
-          <button disabled class="ct-submit" type="submit">Form Not Available Yet</button>
-        </form>
-          </section>
+         Note also: with no action, the browser submits to this same URL by
+         GET, which puts the visitor's name, email, phone and message into
+         the address bar, their history and the server logs. Wiring the
+         LeadConnector form fixes that too.
          ================================================================= -->
 
-    <!-- BAND 2 - contact details, dark, running on from the hero. This is the
-         main content now the form is gone. Carries id="enquiry-form" because
-         340 "Book Now" links across 170 pages point at /contact/#enquiry-form;
-         they now land on the contact details instead of nowhere. -->
-    <section class="ct-band ct-band-dark ct-details" id="enquiry-form" aria-labelledby="get-in-touch">
+    <!-- BAND 2 - form and details, dark, running on from the hero.
+         Form left at 56%, contact details and map right at 44%. -->
+    <div class="ct-band ct-band-dark ct-duoband">
       <div class="ct-wrap">
+        <div class="ct-duo">
+
+          <section class="ct-duo-main" id="enquiry-form" aria-labelledby="send-a-message">
+          <h2 id="send-a-message">Send Us a Message</h2>
+            <p class="ct-form-note">Tell us which programme you are interested in and, if it is for a child, their age.</p>
+          <form class="ct-form">
+            <div class="ct-field">
+              <label for="ct-name">Full Name <span class="ct-req" aria-hidden="true">*</span></label>
+              <input type="text" id="ct-name" name="name" autocomplete="name" required>
+            </div>
+            <div class="ct-field">
+              <label for="ct-email">Email <span class="ct-req" aria-hidden="true">*</span></label>
+              <input type="email" id="ct-email" name="email" autocomplete="email" required>
+            </div>
+            <div class="ct-field">
+              <label for="ct-phone">Phone</label>
+              <input type="tel" id="ct-phone" name="phone" autocomplete="tel" aria-describedby="ct-phone-hint">
+              <p class="ct-hint" id="ct-phone-hint">Optional. Add it if you would rather we call you back.</p>
+            </div>
+            <div class="ct-field">
+              <label for="ct-program">Which programme are you interested in?</label>
+              <select id="ct-program" name="program" aria-describedby="ct-program-hint">
+                <option value="not-sure" selected>Not sure yet</option>
+                <option value="adult-bjj">Adult BJJ</option>
+                <option value="adult-muay-thai">Adult Muay Thai</option>
+                <option value="kids-bjj">Kids BJJ</option>
+                <option value="teen-bjj">Teen BJJ</option>
+                <option value="teen-muay-thai">Teen Muay Thai</option>
+              </select>
+              <p class="ct-hint" id="ct-program-hint">Pick &ldquo;Not sure yet&rdquo; and we will help you work it out.</p>
+            </div>
+            <div class="ct-field">
+              <label for="ct-message">Message <span class="ct-req" aria-hidden="true">*</span></label>
+              <textarea id="ct-message" name="message" rows="5" required aria-describedby="ct-message-hint"></textarea>
+              <p class="ct-hint" id="ct-message-hint">If the class is for a child, please include their age.</p>
+            </div>
+            <button class="ct-submit" type="submit">Send Message</button>
+          </form>
+          </section>
+
+          <div class="ct-duo-side">
+            <section aria-labelledby="get-in-touch">
         <h2 id="get-in-touch">Get in Touch</h2>
         <ul class="ct-contact-grid">
           <li class="ct-contact-card">
@@ -318,13 +321,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             <p><a href="https://www.facebook.com/sixthsensemartialarts/" target="_blank" rel="noopener">Sixth Sense Martial Arts</a></p>
           </li>
         </ul>
-      </div>
-    </section>
-
-    <!-- BAND 3 - map, dark surround. Inset in the container behind a hairline
-         border so the bright embed reads as a panel, not a hole. -->
-    <section class="ct-band ct-band-dark ct-mapband" aria-labelledby="visit-us">
-      <div class="ct-wrap">
+            </section>
+            <section aria-labelledby="visit-us">
         <h2 id="visit-us">Visit Us in Coppell, TX</h2>
         <p class="ct-address-line">
           <svg class="ct-inline-ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 14.5 9 2.5 2.5 0 0 1 12 11.5z"/></svg>
@@ -338,10 +336,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             referrerpolicy="no-referrer-when-downgrade"
             allowfullscreen></iframe>
         </div>
-      </div>
-    </section>
+            </section>
+          </div>
 
-    <!-- BAND 4 - programmes, dark -->
+        </div>
+      </div>
+    </div>
+
+    <!-- BAND 2b - programmes, dark -->
     <section class="ct-band ct-band-dark" aria-labelledby="our-programs">
       <div class="ct-wrap">
         <h2 id="our-programs">Our Programs</h2>
@@ -372,7 +374,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </div>
     </section>
 
-    <!-- BAND 5 - what to expect, dark -->
+    <!-- BAND 2c - what to expect, dark -->
     <section class="ct-band ct-band-dark" aria-labelledby="what-to-expect">
       <div class="ct-wrap">
         <h2 id="what-to-expect">What to Expect</h2>
@@ -397,7 +399,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </div>
     </section>
 
-    <!-- BAND 6 - FAQ, the one light band: long-form reading -->
+    <!-- BAND 3 - FAQ, the one light band: long-form reading -->
     <section class="ct-band ct-band-grey ap-faq" aria-labelledby="faq-heading">
       <div class="ct-wrap">
         <h2 id="faq-heading">Frequently Asked Questions</h2>
@@ -473,7 +475,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </div>
     </section>
 
-    <!-- BAND 7 - closing CTA, matte near-black, merges with the dark footer below.
+    <!-- BAND 4 - closing CTA, matte near-black, merges with the dark footer below.
          Both lines are the page's own copy: the closing sentence of the original
          hero lead, and the phone number already used throughout. -->
     <section class="ct-band ct-band-dark ct-closing">

@@ -11,7 +11,7 @@
 
   /* The condensed display face. Deliberate, matches the Sixth Sense wordmark,
      and is held back from the Poppins standardisation on purpose. Used by the
-     h1/h2/h3 rule below and .testimonial-mark. Bebas Neue ships ONE weight (400); any font-weight above
+     h1/h2/h3 rule below. Bebas Neue ships ONE weight (400); any font-weight above
      that on these selectors is synthesised by the browser, not real. */
   --font-display: "Bebas Neue", Arial, sans-serif;
   /* Single source of truth for body typography across the whole site. Every
@@ -1094,35 +1094,83 @@ p { margin: 0 0 1rem; }
 }
 .carousel-dot.is-active { background: var(--cta-red); }
 
-/* ---------- Testimonials ---------- */
-.testimonials-section { padding: 3.5rem 0; text-align: center; }
-.testimonials-section h2 { max-width: 30ch; margin-left: auto; margin-right: auto; }
+/* ---------- Testimonials ----------
+   Rebuilt against the live section. Measured there at 1440: a 1160px grid of
+   three 346.7px cards on a 60px gap, each 330.8px tall with a 1px #F2F2F2
+   border and a 30px radius, and a large outlined double-quote above the text.
+
+   The old build had the quote as a Bebas "&ldquo;" character in a <p>. It is
+   now live's own SVG -- four stroked paths, no fill. Nothing global was
+   injecting quotation marks; that one element was the only source, and the
+   real quote characters live in the text itself, as they do on the live page.
+
+   The heading was wrapping because of .testimonials-section h2's max-width:
+   30ch. Replaced with the 1000px cap, which it clears on one line.
+
+   Card heights are equal because the grid stretches them, NOT because the
+   authors are pushed down -- no space-between, no margin-top:auto. Each name
+   sits directly under its own quote, so Ali's rides 30px higher.
+
+   Base rules are the under-768 single column. */
+.testimonials-section {
+  padding: 48px 0;
+  text-align: center;
+  background: #FDFDFD;
+}
+.testimonials-section h2 {
+  max-width: 1000px;
+  margin: 0 auto;
+  font-size: 31px;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: #101010;
+}
 .testimonial-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.25rem;
+  gap: 22px;
+  max-width: 1160px;
+  margin: 50px auto 0;
   text-align: left;
-  margin-top: 2.5rem;
+  align-items: start;
+  justify-items: center;
 }
 .testimonial-card {
-  background: var(--light-bg);
-  border-radius: var(--radius-card);
-  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 440px;
   margin: 0;
+  padding: 26px;
+  background: #FFFFFF;
+  border: 1px solid #F2F2F2;
+  border-radius: 24px;
+  box-shadow: none;
 }
 .testimonial-mark {
-  font-family: var(--font-display);
-  color: var(--cta-red);
-  font-size: 2.5rem;
-  line-height: 1;
-  margin: 0 0 0.5rem;
+  display: block;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin: 0 0 22px;
+  color: #FF3D3D;
 }
-.testimonial-text { margin: 0 0 1rem; }
+.testimonial-text {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 26px;
+  letter-spacing: -0.4px;
+  color: #54595F;
+}
 .testimonial-author {
   font-style: normal;
-  font-size: var(--fs-label);
-  font-weight: 600;
-  color: #000000;
+  margin-top: 13px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  color: #54595F;
 }
 
 /* ---------- Mission ----------
@@ -1475,7 +1523,8 @@ p { margin: 0 0 1rem; }
      block after the 1200 breakpoint, with the rest of its responsive sizes.
      Both stay stacked until 1024, where their columns are wide enough. */
 
-  .testimonial-grid { grid-template-columns: repeat(3, 1fr); }
+  /* The testimonial grid is NOT here -- it has its own block after the 1200
+     breakpoint, with the rest of its responsive sizes. */
 }
 
 /* ---------- Desktop breakpoint ---------- */
@@ -1723,6 +1772,49 @@ p { margin: 0 0 1rem; }
    From 1320 up the container is full and the photo returns to 486px. */
 @media (min-width: 1280px) and (max-width: 1319px) {
   .coaching-image { flex: 0 0 450px; }
+}
+
+/* ---------- Testimonials, responsive ----------
+   After the 1200 breakpoint so these equally specific rules are not re-set by
+   it. The 1160px grid is the same figure the programs section uses. */
+@media (min-width: 768px) {
+  .testimonials-section h2 { font-size: 35px; line-height: 37px; }
+  .testimonial-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; justify-items: stretch; align-items: stretch; }
+  .testimonial-card { max-width: none; }
+  /* Two up, with the third the same width as the others and centred beneath
+     them rather than stretched across the full row. */
+  .testimonial-card:nth-child(3) {
+    grid-column: 1 / -1;
+    width: calc(50% - 12px);
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .testimonial-text { font-size: 16px; line-height: 27px; }
+  .testimonial-author { font-size: 16px; }
+}
+@media (min-width: 1024px) {
+  .testimonial-grid { grid-template-columns: repeat(3, 1fr); gap: 30px; align-items: stretch; }
+  .testimonial-card { padding: 26px; border-radius: 28px; }
+  .testimonial-card:nth-child(3) { grid-column: auto; width: auto; margin-left: 0; margin-right: 0; }
+  .testimonials-section h2 { font-size: 40px; line-height: 42px; }
+  .testimonial-text { font-size: 17px; line-height: 28px; }
+  .testimonial-author { font-size: 17px; }
+}
+@media (min-width: 1280px) {
+  .testimonials-section { padding: 108px 0 132px; }
+  .testimonials-section h2 { font-size: 47px; line-height: 47px; }
+  .testimonial-grid { gap: 60px; }
+  .testimonial-card { padding: 35px; border-radius: 30px; min-height: 331px; }
+  /* 50px box, as live renders it. The glyph is inset inside the viewBox, so
+     this already gives the ~8px breathing space above it; the 26px below is
+     what makes live's 34px gap down to the text. */
+  .testimonial-mark { width: 50px; height: 50px; margin-bottom: 26px; }
+  /* Poppins sets wider than the Montserrat live uses, so -0.4px was
+     leaving each quote a line long (6/5/6). -0.9px brings them back to
+     live's 5/4/5 with 5px of slack in the 275px measure; the working
+     window is -0.8px to -1.1px. */
+  .testimonial-text { font-size: 18px; line-height: 30px; letter-spacing: -0.9px; }
+  .testimonial-author { font-size: 18px; margin-top: 15px; }
 }
 
 /* ---------- Disciplines, responsive ----------

@@ -4968,8 +4968,6 @@ p { margin: 0 0 1rem; }
   line-height: 1.45;
   color: var(--ink);
 }
-/* The phone is the primary detail. */
-.contact-page .ct-contact-card:first-child p { font-size: 26px; font-weight: 600; line-height: 1.2; }
 .contact-page .ct-contact-card a { color: var(--ink); }
 .contact-page .ct-contact-card a:hover { color: var(--red); }
 
@@ -5027,7 +5025,6 @@ p { margin: 0 0 1rem; }
   .contact-page .ct-hero h1 { font-size: 30px; }
   .contact-page .ct-lead { font-size: 16px; }
   .contact-page .ct-band h2 { font-size: 26px; }
-  .contact-page .ct-contact-card:first-child p { font-size: 22px; }
   .contact-page .ct-map { height: 240px; }
 }
 
@@ -5084,7 +5081,6 @@ p { margin: 0 0 1rem; }
 }
 /* #777 is 4.18:1 on #121212, under the 4.5:1 a 13px label needs. */
 .contact-page .ct-band-dark .ct-contact-card h3 { color: #8A8A8A; }
-.contact-page .ct-details .ct-contact-card:first-child p { font-size: 30px; }
 
 /* ---------- BAND 3: the map as a panel ---------- */
 .contact-page .ct-mapband { padding: 0 0 80px; }
@@ -5104,13 +5100,11 @@ p { margin: 0 0 1rem; }
   .contact-page .ct-details { padding: 56px 0; }
   .contact-page .ct-mapband { padding: 0 0 56px; }
   .contact-page .ct-mapband .ct-map { height: 300px; }
-  .contact-page .ct-details .ct-contact-card:first-child p { font-size: 26px; }
 }
 @media (max-width: 600px) {
   .contact-page .ct-details { padding: 44px 0; }
   .contact-page .ct-mapband { padding: 0 0 44px; }
   .contact-page .ct-mapband .ct-map { height: 260px; }
-  .contact-page .ct-details .ct-contact-card:first-child p { font-size: 24px; }
 }
 
 /* ============================================================
@@ -5244,7 +5238,6 @@ p { margin: 0 0 1rem; }
   margin-top: 24px;
 }
 .contact-page .ct-band-dark .ct-contact-card h3 { color: #888888; }
-.contact-page .ct-duo-side .ct-contact-card:first-child p { font-size: 30px; }
 .contact-page .ct-duo-side .ct-map {
   height: 300px;
   border: 1px solid #2A2A2A;
@@ -5261,6 +5254,5 @@ p { margin: 0 0 1rem; }
 }
 @media (max-width: 600px) {
   .contact-page .ct-duoband { padding: 46px 0; }
-  .contact-page .ct-duo-side .ct-contact-card:first-child p { font-size: 25px; }
   .contact-page .ct-duo-side .ct-map { height: 260px; }
 }

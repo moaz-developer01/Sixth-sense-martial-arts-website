@@ -1464,21 +1464,91 @@ p { margin: 0 0 1rem; }
   color: var(--white);
 }
 
-/* ---------- Final CTA ---------- */
+/* ---------- Final CTA ----------
+   Rebuilt against the live section: 644.6px tall at 1440, everything centred,
+   and both supporting sentences on a single line each.
+
+   THE cap that was wrapping them was .final-cta p { max-width: 56ch }. At
+   18px Poppins 56ch is only ~600px, and the two sentences need 626 and 733.
+   The paragraphs now cap at 1000px; the heading keeps its own, separate cap
+   of 680px so it still breaks after "FEELING".
+
+   The underlined statement is plain text, not a link -- live underlines it
+   with an inner <span style="text-decoration: underline">. Applying the rule
+   to the <p> gives the same result without the extra markup, so the markup is
+   left alone.
+
+   .final-cta p also matches the kicker and the statement, so both of those
+   need a two-class selector to out-specify it at 0-2-0.
+
+   The CTA override is scoped to .final-cta .btn; the global .btn rule
+   (uppercase, 700, 8px radius) is untouched, as on the four CTAs before it.
+
+   Base rules are the under-768 layout. */
 .final-cta {
-  background: var(--white);
+  background: #FDFDFD;
   color: var(--body-text);
-  padding: 3.5rem 0;
+  padding: 50px 0 55px;
   text-align: center;
+  border: none;
+  box-shadow: none;
 }
-.final-cta-kicker {
-  max-width: 56ch;
-  margin: 0 auto 1rem;
+.final-cta h2 {
+  max-width: 680px;
+  margin: 0 auto;
+  font-size: 31px;
+  line-height: 1.1;
+  letter-spacing: normal;
+  text-transform: uppercase;
+  color: #0E0E0E;
 }
-.final-cta h2 { color: #000000; max-width: 34ch; margin-left: auto; margin-right: auto; }
-.final-cta p { max-width: 56ch; margin-left: auto; margin-right: auto; }
-.final-cta-lead { font-size: var(--fs-label); font-weight: 600; text-decoration: underline; color: #000000; }
-.final-cta .btn { margin-top: 1.5rem; }
+.final-cta p {
+  max-width: 1000px;
+  margin: 12px auto 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 26px;
+  letter-spacing: normal;
+  color: #080808;
+}
+.final-cta h2 + p { margin-top: 16px; }
+.final-cta .final-cta-kicker {
+  max-width: none;
+  margin: 0 auto 20px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 26px;
+  color: #080808;
+}
+.final-cta .final-cta-kicker strong { font-weight: 700; }
+.final-cta .final-cta-lead {
+  margin-top: 26px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 26px;
+  color: #080808;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 1px;
+}
+.final-cta .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 32px;
+  padding: 20px 30px;
+  max-width: 295px;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: normal;
+  text-transform: none;
+  text-decoration: underline;
+  white-space: normal;
+  color: var(--white);
+}
 
 /* ---------- Footer ---------- */
 /* ---------- Stub pages ---------- */
@@ -1907,6 +1977,45 @@ p { margin: 0 0 1rem; }
     line-height: 30px;
   }
   .newsletter-inner .btn { margin-top: 35px; }
+}
+
+/* ---------- Final CTA, responsive ----------
+   After the 1200 breakpoint so these equally specific rules are not re-set by
+   it. The gaps at 1280 are live's own measurements; together with 110/130
+   padding they are what add up to the 645px section height. */
+@media (min-width: 768px) {
+  .final-cta { padding: 70px 0 75px; }
+  /* 510px keeps live's break after "FEELING" at this size; the window is
+     470-560, above which "VULNERABLE" climbs onto line one. */
+  .final-cta h2 { font-size: 36px; line-height: 1.1; max-width: 510px; }
+  /* 16px, not 17px: the second sentence needs 722px at 17px but the column is
+     only 716px at a 768 viewport, so it wrapped. At 16px it measures 677 and
+     stays on the one line the design depends on. */
+  .final-cta p,
+  .final-cta .final-cta-kicker,
+  .final-cta .final-cta-lead { font-size: 16px; line-height: 27px; letter-spacing: -0.4px; }
+  .final-cta .final-cta-lead { margin-top: 30px; }
+  .final-cta .btn { margin-top: 38px; max-width: none; }
+}
+@media (min-width: 1024px) {
+  .final-cta { padding: 90px 0 100px; }
+  /* Same trick one size up: the window here is 520-600. */
+  .final-cta h2 { font-size: 40px; line-height: 1.1; max-width: 560px; }
+  .final-cta p,
+  .final-cta .final-cta-kicker,
+  .final-cta .final-cta-lead { font-size: 17px; line-height: 28px; }
+}
+@media (min-width: 1280px) {
+  .final-cta { min-height: 645px; padding: 110px 0 130px; }
+  .final-cta h2 { font-size: 47px; line-height: 47px; max-width: 680px; }
+  .final-cta p,
+  .final-cta .final-cta-kicker,
+  .final-cta .final-cta-lead { font-size: 18px; line-height: 30px; }
+  .final-cta .final-cta-kicker { margin-bottom: 11px; }
+  .final-cta h2 + p { margin-top: 20px; }
+  .final-cta h2 + p + p { margin-top: 14px; }
+  .final-cta .final-cta-lead { margin-top: 34px; }
+  .final-cta .btn { margin-top: 54px; }
 }
 
 /* ---------- Disciplines, responsive ----------

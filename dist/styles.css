@@ -4723,3 +4723,135 @@ p { margin: 0 0 1rem; }
    --ss-header-h is set with the header styles. The extra 20px is
    breathing room. */
 #enquiry-form { scroll-margin-top: calc(var(--ss-header-h) + 20px); }
+
+/* ============================================================
+   Contact page - dark theme, added 2026-12-09.
+   The page keeps .article-page, so Poppins, the layout and the
+   shared .ap-faq accordion all still come from the rules above.
+   This block only re-points that layer's colour tokens at the
+   matte near-black the header and footer already use
+   (--ss-dark, #121212) and recolours the handful of places the
+   contact rules hardcoded white.
+
+   Placed at the END of the file on purpose: these selectors are
+   the same specificity as the .article-page / .contact-page
+   rules they override, so source order is what makes them win.
+   Every selector carries .contact-page, so no other page can
+   see any of it.
+   ============================================================ */
+.contact-page {
+  --paper: var(--ss-dark);     /* the header and footer background */
+  --ink: #FFFFFF;
+  --ink-soft: #B8B8B8;         /* the footer's link colour */
+  --rule: #2A2A2A;
+  --wash: var(--ss-dark);      /* one background colour for the page: */
+  --wash-soft: var(--ss-dark); /* the alternating washes flatten away */
+
+  --ct-field: #1C1C1C;         /* just lighter than the page, so inputs read as inputs */
+  --ct-field-bd: #333333;
+  --ct-muted: #8A8A8A;         /* the brief's #777777 fails 4.5:1 both here and
+                                  on the page; this is the nearest grey that passes */
+  color-scheme: dark;          /* dark native select popup, scrollbars and autofill */
+}
+
+/* ---------- Panels: outlined, not filled ----------
+   Keeping one page background means the cards and the FAQ cannot
+   carry a second dark shade, so they read as panels by their rule
+   instead. Same move as the map below. */
+.contact-page .ct-contact-card,
+.contact-page .ct-prog-card { background: transparent; }
+/* On the blog posts .ap-faq is an inner panel; on this page the same class
+   sits on the full-width <section>, so an all-round border would draw
+   hairlines down the viewport edges. A top rule instead, matching the
+   hero's separator. The background comes from .ct-section-wash below. */
+.contact-page .ap-faq { border-top: 1px solid var(--rule); }
+
+/* The hero and the "wash" sections flatten to the page colour; the
+   hero keeps its hairline, which --rule has already darkened. */
+.contact-page .ct-hero,
+.contact-page .ct-section-wash { background: var(--ss-dark); }
+
+/* ---------- Breadcrumb ----------
+   The "/" separator used --rule, which is now a divider colour and
+   far too dark to read as punctuation. */
+.contact-page .ct-crumb li + li::before { color: #555555; }
+
+/* ---------- Links in prose ----------
+   #EA0404 on #121212 is 4.03:1, under the 4.5:1 floor for body text,
+   so prose links take the white/red-on-hover treatment the contact
+   details already use rather than sitting red. */
+.contact-page .ct-lead a,
+.contact-page .ct-section-intro a {
+  color: #FFFFFF;
+  font-weight: 600;
+  text-decoration: underline;
+}
+.contact-page .ct-lead a:hover,
+.contact-page .ct-section-intro a:hover { color: var(--red); }
+
+/* ---------- Programme cards ----------
+   All the visible text sits inside the link, which is white, but the h3
+   itself still inherits the global h1,h2,h3 { color: #000000 }. Nothing
+   paints it today; named here so a future plain-text heading cannot turn
+   invisible on the dark page. */
+.contact-page .ct-prog-card h3 { color: var(--ink); }
+
+/* ---------- Contact detail cards ---------- */
+.contact-page .ct-contact-card h3 { color: var(--ct-muted); }
+.contact-page .ct-contact-ico { background: rgba(234, 4, 4, 0.16); }
+
+/* ---------- Form ----------
+   Labels drop to the body grey; the fields take the lighter fill. */
+.contact-page .ct-field label { color: var(--ink-soft); }
+.contact-page .ct-field input,
+.contact-page .ct-field select,
+.contact-page .ct-field textarea {
+  color: #FFFFFF;
+  background-color: var(--ct-field);
+  border-color: var(--ct-field-bd);
+}
+/* opacity: 1 because Firefox dims placeholders by default, which would
+   quietly undo the contrast measured for this colour. */
+.contact-page .ct-field input::placeholder,
+.contact-page .ct-field textarea::placeholder {
+  color: var(--ct-muted);
+  opacity: 1;
+}
+.contact-page .ct-field input:focus-visible,
+.contact-page .ct-field select:focus-visible,
+.contact-page .ct-field textarea:focus-visible { border-color: var(--red); }
+
+/* The form is disabled until the LeadConnector form is confirmed (see the
+   comment in contact.html). Styled to look inert, still disabled. */
+.contact-page .ct-field input:disabled,
+.contact-page .ct-field select:disabled,
+.contact-page .ct-field textarea:disabled {
+  color: var(--ct-muted);
+  -webkit-text-fill-color: var(--ct-muted);
+  opacity: 1;              /* WebKit dims disabled controls; keep the fill exact */
+  cursor: not-allowed;
+}
+
+/* The native arrow follows the dark colour-scheme, but it is drawn from the
+   UA's own palette and stays murky, so the select gets a drawn one. The
+   background-color longhand above survives because this sets only the image. */
+.contact-page .ct-field select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%23B8B8B8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M1 1.5 6 6.5 11 1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 12px 8px;
+}
+
+/* ---------- FAQ accordion ----------
+   Questions, answers and dividers all follow the tokens. Only the +/-
+   marker needs saying: it was red, and the brief wants it grey until
+   hovered. */
+.contact-page .ap-faq .bl-faq-trigger::after {
+  color: #B8B8B8;
+  transition: color 0.18s ease;
+}
+.contact-page .ap-faq .bl-faq-trigger:hover::after,
+.contact-page .ap-faq .bl-faq-trigger:focus-visible::after { color: var(--red); }

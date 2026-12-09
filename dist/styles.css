@@ -4725,133 +4725,341 @@ p { margin: 0 0 1rem; }
 #enquiry-form { scroll-margin-top: calc(var(--ss-header-h) + 20px); }
 
 /* ============================================================
-   Contact page - dark theme, added 2026-12-09.
-   The page keeps .article-page, so Poppins, the layout and the
-   shared .ap-faq accordion all still come from the rules above.
-   This block only re-points that layer's colour tokens at the
-   matte near-black the header and footer already use
-   (--ss-dark, #121212) and recolours the handful of places the
-   contact rules hardcoded white.
+   Contact page - alternating dark and light bands, 2026-12-09.
+   Replaces the all-dark treatment of earlier the same day.
 
-   Placed at the END of the file on purpose: these selectors are
-   the same specificity as the .article-page / .contact-page
-   rules they override, so source order is what makes them win.
-   Every selector carries .contact-page, so no other page can
-   see any of it.
+   Six bands run top to bottom, alternating so the page reads in
+   blocks rather than as one flat sheet:
+     1 hero            matte near-black  (merges with the header)
+     2 form + details  #FFFFFF
+     3 programmes      #F7F7F7
+     4 what to expect  #FFFFFF
+     5 FAQ             #F7F7F7
+     6 closing CTA     matte near-black  (merges with the footer)
+   Bands 3 and 4 are not in the spec; they hold page content that
+   had to keep its wording, so they take the alternation too.
+
+   The page still carries .article-page, so Poppins, the accordion
+   and the layout rules above all still apply. The markup moved
+   from .ct-section to .ct-band, so the h2 and spacing rules those
+   selectors used are re-declared here.
+
+   At the END of the file on purpose: equal specificity with the
+   .article-page / .contact-page rules above, so source order is
+   what makes these win. Every selector carries .contact-page.
    ============================================================ */
 .contact-page {
-  --paper: var(--ss-dark);     /* the header and footer background */
-  --ink: #FFFFFF;
-  --ink-soft: #B8B8B8;         /* the footer's link colour */
-  --rule: #2A2A2A;
-  --wash: var(--ss-dark);      /* one background colour for the page: */
-  --wash-soft: var(--ss-dark); /* the alternating washes flatten away */
-
-  --ct-field: #1C1C1C;         /* just lighter than the page, so inputs read as inputs */
-  --ct-field-bd: #333333;
-  --ct-muted: #8A8A8A;         /* the brief's #777777 fails 4.5:1 both here and
-                                  on the page; this is the nearest grey that passes */
-  color-scheme: dark;          /* dark native select popup, scrollbars and autofill */
+  --ct-dark: var(--ss-dark);   /* #121212, the header and footer background */
+  --ct-grey: #F7F7F7;
+  --ct-label: #767676;         /* #777 is 4.478:1 on white, just under 4.5 */
+  --ct-answer: #555555;
+  --ct-field-bd: #DDD8D2;
+  --ct-map-bd: #EEEEEE;
 }
 
-/* ---------- Panels: outlined, not filled ----------
-   Keeping one page background means the cards and the FAQ cannot
-   carry a second dark shade, so they read as panels by their rule
-   instead. Same move as the map below. */
-.contact-page .ct-contact-card,
-.contact-page .ct-prog-card { background: transparent; }
-/* On the blog posts .ap-faq is an inner panel; on this page the same class
-   sits on the full-width <section>, so an all-round border would draw
-   hairlines down the viewport edges. A top rule instead, matching the
-   hero's separator. The background comes from .ct-section-wash below. */
-.contact-page .ap-faq { border-top: 1px solid var(--rule); }
+/* ---------- The bands ---------- */
+.contact-page .ct-band { padding: 80px 0; }
+.contact-page .ct-band-white { background: #FFFFFF; }
+.contact-page .ct-band-grey  { background: var(--ct-grey); }
+.contact-page .ct-band-dark  { background: var(--ct-dark); }
 
-/* The hero and the "wash" sections flatten to the page colour; the
-   hero keeps its hairline, which --rule has already darkened. */
-.contact-page .ct-hero,
-.contact-page .ct-section-wash { background: var(--ss-dark); }
+/* Headings take the condensed display face. Bebas Neue is caps-only and
+   sits tight, so it needs its own tracking and a taller line box. The
+   card h3s and FAQ questions stay in Poppins: they are UI labels and
+   long questions, not display type. */
+.contact-page .ct-band h2 {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+.contact-page .ct-band h2 + .ct-contact-grid,
+.contact-page .ct-band h2 + .ct-prog-grid,
+.contact-page .ct-band h2 + .ct-steps,
+.contact-page .ct-band h2 + .bl-faq { margin-top: 26px; }
+.contact-page .ct-band .ct-section-intro + .ct-prog-grid { margin-top: 22px; }
 
-/* ---------- Breadcrumb ----------
-   The "/" separator used --rule, which is now a divider colour and
-   far too dark to read as punctuation. */
+/* ---------- BAND 1: hero ---------- */
+.contact-page .ct-hero {
+  display: flex;
+  align-items: center;      /* content vertically centred */
+  min-height: 200px;
+  padding: 18px 0 22px;
+  border-bottom: 0;
+  background: var(--ct-dark);
+}
+.contact-page .ct-hero .ct-wrap { width: 100%; }
+.contact-page .ct-crumb { margin: 0 0 14px; }
+.contact-page .ct-crumb ol { color: #8A8A8A; }
+.contact-page .ct-crumb a { color: #B8B8B8; }
+.contact-page .ct-crumb a:hover { color: var(--red); }
 .contact-page .ct-crumb li + li::before { color: #555555; }
-
-/* ---------- Links in prose ----------
-   #EA0404 on #121212 is 4.03:1, under the 4.5:1 floor for body text,
-   so prose links take the white/red-on-hover treatment the contact
-   details already use rather than sitting red. */
-.contact-page .ct-lead a,
-.contact-page .ct-section-intro a {
+.contact-page .ct-hero h1 {
+  margin: 0;
+  max-width: none;
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: 0.02em;
   color: #FFFFFF;
-  font-weight: 600;
-  text-decoration: underline;
 }
-.contact-page .ct-lead a:hover,
-.contact-page .ct-section-intro a:hover { color: var(--red); }
+/* The red rule under the H1, as the footer column headings used to carry. */
+.contact-page .ct-hero h1::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  margin: 16px 0 0;
+  background: var(--red);
+}
+.contact-page .ct-lead {
+  margin: 16px 0 0;
+  max-width: none;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #B8B8B8;
+}
+.contact-page .ct-lead a { color: #FFFFFF; font-weight: 600; text-decoration: underline; }
+.contact-page .ct-lead a:hover { color: var(--red); }
 
-/* ---------- Programme cards ----------
-   All the visible text sits inside the link, which is white, but the h3
-   itself still inherits the global h1,h2,h3 { color: #000000 }. Nothing
-   paints it today; named here so a future plain-text heading cannot turn
-   invisible on the dark page. */
-.contact-page .ct-prog-card h3 { color: var(--ink); }
+/* ---------- BAND 2: form left, details right ---------- */
+.contact-page .ct-duo {
+  display: grid;
+  grid-template-columns: minmax(0, 56fr) minmax(0, 44fr);
+  gap: 64px;
+  align-items: start;
+}
+.contact-page .ct-duo-main,
+.contact-page .ct-duo-side { min-width: 0; }
+.contact-page .ct-duo-side > section + section { margin-top: 40px; }
 
-/* ---------- Contact detail cards ---------- */
-.contact-page .ct-contact-card h3 { color: var(--ct-muted); }
-.contact-page .ct-contact-ico { background: rgba(234, 4, 4, 0.16); }
+/* The "not available yet" notice, then the page's own instruction line. */
+.contact-page .ct-duo-main .ct-section-intro { margin-bottom: 6px; }
+.contact-page .ct-form-note {
+  margin: 0 0 24px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
 
-/* ---------- Form ----------
-   Labels drop to the body grey; the fields take the lighter fill. */
-.contact-page .ct-field label { color: var(--ink-soft); }
+/* Form on white */
+.contact-page .ct-field { margin: 0 0 20px; }
+.contact-page .ct-field label {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333333;
+}
 .contact-page .ct-field input,
 .contact-page .ct-field select,
 .contact-page .ct-field textarea {
-  color: #FFFFFF;
-  background-color: var(--ct-field);
-  border-color: var(--ct-field-bd);
+  padding: 0 16px;
+  font-size: 15px;
+  color: var(--ink);
+  background-color: #FFFFFF;
+  border: 1px solid var(--ct-field-bd);
+  border-radius: 8px;
 }
-/* opacity: 1 because Firefox dims placeholders by default, which would
-   quietly undo the contrast measured for this colour. */
-.contact-page .ct-field input::placeholder,
-.contact-page .ct-field textarea::placeholder {
-  color: var(--ct-muted);
-  opacity: 1;
+.contact-page .ct-field input,
+.contact-page .ct-field select { height: 52px; }
+.contact-page .ct-field textarea {
+  min-height: 150px;
+  padding: 14px 16px;
+  line-height: 1.6;
+}
+/* Focus: the border turns red. No glow - no box-shadow anywhere. The
+   outline is kept for keyboard users only; red on white is 4.65:1, well
+   past the 3:1 a focus indicator needs. */
+.contact-page .ct-field input:focus,
+.contact-page .ct-field select:focus,
+.contact-page .ct-field textarea:focus {
+  border-color: var(--red);
+  box-shadow: none;
+  outline: none;
 }
 .contact-page .ct-field input:focus-visible,
 .contact-page .ct-field select:focus-visible,
-.contact-page .ct-field textarea:focus-visible { border-color: var(--red); }
+.contact-page .ct-field textarea:focus-visible {
+  border-color: var(--red);
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+.contact-page .ct-field input::placeholder,
+.contact-page .ct-field textarea::placeholder { color: var(--ct-label); opacity: 1; }
 
-/* The form is disabled until the LeadConnector form is confirmed (see the
-   comment in contact.html). Styled to look inert, still disabled. */
+/* Disabled until the LeadConnector form is confirmed - see contact.html. */
 .contact-page .ct-field input:disabled,
 .contact-page .ct-field select:disabled,
 .contact-page .ct-field textarea:disabled {
-  color: var(--ct-muted);
-  -webkit-text-fill-color: var(--ct-muted);
-  opacity: 1;              /* WebKit dims disabled controls; keep the fill exact */
+  color: var(--ct-label);
+  -webkit-text-fill-color: var(--ct-label);
+  background-color: #FCFBFA;
+  opacity: 1;
   cursor: not-allowed;
 }
-
-/* The native arrow follows the dark colour-scheme, but it is drawn from the
-   UA's own palette and stays murky, so the select gets a drawn one. The
-   background-color longhand above survives because this sets only the image. */
 .contact-page .ct-field select {
   -webkit-appearance: none;
   appearance: none;
-  padding-right: 40px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%23B8B8B8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M1 1.5 6 6.5 11 1.5'/%3E%3C/svg%3E");
+  padding-right: 42px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%23767676' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M1 1.5 6 6.5 11 1.5'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: right 14px center;
+  background-position: right 16px center;
   background-size: 12px 8px;
 }
+.contact-page .ct-hint { color: var(--ink-soft); }
 
-/* ---------- FAQ accordion ----------
-   Questions, answers and dividers all follow the tokens. Only the +/-
-   marker needs saying: it was red, and the brief wants it grey until
-   hovered. */
+.contact-page .ct-submit {
+  display: block;
+  width: 100%;
+  height: 52px;
+  margin-top: 4px;
+  padding: 0 24px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #FFFFFF;
+  background: var(--red);
+  border: 0;
+  border-radius: 8px;
+}
+.contact-page .ct-submit:disabled { cursor: not-allowed; }
+
+/* Details column: a stacked list, not cards. */
+.contact-page .ct-contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+  margin-top: 24px;
+}
+.contact-page .ct-contact-card {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  column-gap: 14px;
+  align-items: start;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+/* Red glyphs, no tinted disc. */
+.contact-page .ct-contact-ico {
+  grid-row: span 2;
+  width: 26px;
+  height: 26px;
+  margin: 2px 0 0;
+  background: none;
+  border-radius: 0;
+  color: var(--red);
+}
+.contact-page .ct-contact-card h3 {
+  margin: 0 0 2px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ct-label);
+}
+.contact-page .ct-contact-card p {
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+/* The phone is the primary detail. */
+.contact-page .ct-contact-card:first-child p { font-size: 26px; font-weight: 600; line-height: 1.2; }
+.contact-page .ct-contact-card a { color: var(--ink); }
+.contact-page .ct-contact-card a:hover { color: var(--red); }
+
+.contact-page .ct-address-line { font-size: 15px; color: var(--ink-soft); margin-bottom: 16px; }
+.contact-page .ct-inline-ico { color: var(--red); }
+.contact-page .ct-map {
+  aspect-ratio: auto;
+  height: 260px;
+  border: 1px solid var(--ct-map-bd);
+  border-radius: 8px;
+  background: var(--ct-grey);
+}
+
+/* ---------- BAND 5: FAQ ---------- */
+/* Cancel the article panel look (wash fill, inset padding, 16px radius):
+   here .ap-faq IS the band, and .ct-band-grey above supplies its colour.
+   No background declaration, or it would beat that band rule. */
+.contact-page .ap-faq {
+  padding: 0;
+  margin-top: 0;
+  border: 0;
+  border-radius: 0;
+}
+.contact-page .ap-faq h2 { text-align: center; }
+.contact-page .ap-faq .bl-faq { margin-top: 26px; }
+.contact-page .ap-faq .bl-faq-item { border-bottom: 1px solid var(--rule); }
+.contact-page .ap-faq .bl-faq-trigger { color: var(--ink); }
+.contact-page .ap-faq .bl-faq-panel p { color: var(--ct-answer); }
 .contact-page .ap-faq .bl-faq-trigger::after {
-  color: #B8B8B8;
+  color: var(--ct-label);
   transition: color 0.18s ease;
 }
 .contact-page .ap-faq .bl-faq-trigger:hover::after,
 .contact-page .ap-faq .bl-faq-trigger:focus-visible::after { color: var(--red); }
+
+/* ---------- BAND 6: closing CTA ---------- */
+.contact-page .ct-closing {
+  display: flex;
+  align-items: center;
+  min-height: 120px;
+  padding: 16px 0;
+  text-align: center;
+}
+.contact-page .ct-closing .ct-wrap { width: 100%; }
+.contact-page .ct-closing-line {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.3;
+  font-weight: 500;
+  color: #FFFFFF;
+}
+.contact-page .ct-closing-phone { margin: 10px 0 0; }
+.contact-page .ct-closing-phone a {
+  font-family: var(--font-display);
+  font-size: 40px;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  color: #FFFFFF;
+  text-decoration: none;
+}
+.contact-page .ct-closing-phone a:hover { color: var(--red); }
+
+/* ---------- Responsive ----------
+   Below 900 the two columns stack, form first (it is already first in
+   the source, so no order juggling). Below 600 the bands lose about a
+   third of their vertical padding and the H1 steps down. */
+@media (max-width: 900px) {
+  .contact-page .ct-duo { grid-template-columns: 1fr; gap: 48px; }
+  .contact-page .ct-map { height: 300px; }
+  .contact-page .ct-band { padding: 60px 0; }
+  .contact-page .ct-hero { padding: 30px 0 34px; }
+  .contact-page .ct-band h2 { font-size: 30px; }
+  .contact-page .ct-hero h1 { font-size: 38px; }
+  /* The closing line is one long sentence; at this width it would run to
+     three lines and double the band's height. */
+  .contact-page .ct-closing-line { font-size: 22px; }
+  .contact-page .ct-closing-phone a { font-size: 36px; }
+  /* restate: the .ct-band padding above this would otherwise win on order */
+  .contact-page .ct-closing { padding: 30px 0; }
+}
+@media (max-width: 600px) {
+  .contact-page .ct-wrap { padding: 0 20px; }
+  .contact-page .ct-band { padding: 52px 0; }
+  .contact-page .ct-hero { min-height: 0; padding: 26px 0 30px; }
+  .contact-page .ct-hero h1 { font-size: 30px; }
+  .contact-page .ct-lead { font-size: 16px; }
+  .contact-page .ct-band h2 { font-size: 26px; }
+  .contact-page .ct-contact-card:first-child p { font-size: 22px; }
+  .contact-page .ct-closing { min-height: 0; padding: 40px 0; }
+  .contact-page .ct-closing-line { font-size: 21px; }
+  .contact-page .ct-closing-phone a { font-size: 33px; }
+  .contact-page .ct-map { height: 240px; }
+}

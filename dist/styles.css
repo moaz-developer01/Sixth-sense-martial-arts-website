@@ -5063,3 +5063,85 @@ p { margin: 0 0 1rem; }
   .contact-page .ct-closing-phone a { font-size: 33px; }
   .contact-page .ct-map { height: 240px; }
 }
+
+/* ============================================================
+   Contact page rebalanced toward dark, 2026-12-09 (later).
+
+   The enquiry form came off the page (held in a comment in
+   contact.html until the LeadConnector form is wired in), so the
+   two-column band 2 is gone and the contact details are the main
+   content. Six bands remain, five of them dark:
+     1 hero             #121212
+     2 contact details  #121212   2x2 grid
+     3 map              #121212   panel inset behind a hairline
+     4 programmes       #121212
+     5 what to expect   #121212
+     6 FAQ              #F7F7F7   the one light band, long-form
+     7 closing CTA      #121212
+   Bands 4 and 5 are not in the spec; they hold page content that
+   was not asked to be removed, so they follow the dark treatment
+   rather than becoming extra light bands.
+
+   Appended last, so it beats the band rules above on source order.
+   ============================================================ */
+
+/* ---------- Everything a dark band contains ---------- */
+.contact-page .ct-band-dark h2 { color: #FFFFFF; }
+.contact-page .ct-band-dark .ct-section-intro,
+.contact-page .ct-band-dark .ct-address-line,
+.contact-page .ct-band-dark .ct-steps p,
+.contact-page .ct-band-dark .ct-prog-meta { color: #B8B8B8; }
+.contact-page .ct-band-dark .ct-steps h3,
+.contact-page .ct-band-dark .ct-prog-card h3,
+.contact-page .ct-band-dark .ct-prog-card h3 a,
+.contact-page .ct-band-dark .ct-contact-card p,
+.contact-page .ct-band-dark .ct-contact-card a { color: #FFFFFF; }
+.contact-page .ct-band-dark .ct-prog-card h3 a:hover,
+.contact-page .ct-band-dark .ct-contact-card a:hover { color: var(--red); }
+/* Programme cards: outlined on the dark, keeping the red edge. */
+.contact-page .ct-band-dark .ct-prog-card {
+  background: transparent;
+  border-color: #2A2A2A;
+  border-left-color: var(--red);
+}
+
+/* ---------- BAND 1: hero, shorter now the line is one sentence ---------- */
+.contact-page .ct-hero { min-height: 0; padding: 18px 0 24px; }
+
+/* ---------- BAND 2: contact details, 2x2 ---------- */
+.contact-page .ct-details { padding: 80px 0; }
+.contact-page .ct-details .ct-contact-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 48px;
+  margin-top: 30px;
+}
+/* #777 is 4.18:1 on #121212, under the 4.5:1 a 13px label needs. */
+.contact-page .ct-band-dark .ct-contact-card h3 { color: #8A8A8A; }
+.contact-page .ct-details .ct-contact-card:first-child p { font-size: 30px; }
+
+/* ---------- BAND 3: the map as a panel ---------- */
+.contact-page .ct-mapband { padding: 0 0 80px; }
+.contact-page .ct-mapband .ct-map {
+  height: 360px;
+  border: 1px solid #2A2A2A;
+  border-radius: 8px;
+  background: #1C1C1C;
+}
+
+/* ---------- BAND 6: the FAQ stays light ---------- */
+.contact-page .ap-faq h2 { color: var(--ink); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .contact-page .ct-details .ct-contact-grid { grid-template-columns: 1fr; gap: 26px; }
+  .contact-page .ct-details { padding: 56px 0; }
+  .contact-page .ct-mapband { padding: 0 0 56px; }
+  .contact-page .ct-mapband .ct-map { height: 300px; }
+  .contact-page .ct-details .ct-contact-card:first-child p { font-size: 26px; }
+}
+@media (max-width: 600px) {
+  .contact-page .ct-details { padding: 44px 0; }
+  .contact-page .ct-mapband { padding: 0 0 44px; }
+  .contact-page .ct-mapband .ct-map { height: 260px; }
+  .contact-page .ct-details .ct-contact-card:first-child p { font-size: 24px; }
+}

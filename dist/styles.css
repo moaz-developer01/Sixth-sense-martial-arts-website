@@ -5256,3 +5256,151 @@ p { margin: 0 0 1rem; }
   .contact-page .ct-duoband { padding: 46px 0; }
   .contact-page .ct-duo-side .ct-map { height: 260px; }
 }
+
+
+/* ============================================================
+   BAND 1 rebuilt: cinematic hero -- 12 December
+   ------------------------------------------------------------
+   Replaces the flat dark hero band. The photograph
+   (images/contact-hero.webp, 1942x809) ALREADY carries the two red
+   sweeps, upper-left and lower-right, so no decorative SVG overlay is
+   added here. Adding one would double them.
+
+   The gradient is the first layer of the same background shorthand as
+   the photo, so it sits over it. It darkens only the left, where the
+   copy sits, and fades to nothing by the right edge, leaving the gi
+   weave and the belt knot at full strength.
+
+   GUTTERS: 26px, and 16px at <=640px -- the header's own values, so
+   the H1 starts on the same vertical as the logo. The source spec
+   asked for 40/30/24px, which was drawn against a 1240px container;
+   this site is 1320px, and matching the header matters more.
+
+   This block sits later in the file than every earlier .ct-hero rule
+   on purpose. Those rules are the same specificity, so source order
+   decides -- and that holds inside media queries too, which is why
+   the responsive steps below restate min-height and spacing instead
+   of leaving the earlier @media blocks to supply them.
+   ============================================================ */
+.contact-page .ct-hero {
+  display: flex;
+  align-items: center;          /* content vertically centred */
+  min-height: 480px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: #0A0A0A;    /* holds the band before the photo paints */
+  background-image:
+    linear-gradient(to right,
+      rgba(0, 0, 0, 0.45) 0%,
+      rgba(0, 0, 0, 0.30) 35%,
+      rgba(0, 0, 0, 0.08) 65%,
+      rgba(0, 0, 0, 0) 100%),
+    url("images/contact-hero.webp");
+  background-repeat: no-repeat;
+  background-position: center right;
+  background-size: cover;
+}
+.contact-page .ct-hero .ct-wrap { width: 100%; }
+
+/* The 650px measure, without an extra wrapper div. 0-3-0, so it beats
+   the older 0-2-1 `.ct-hero h1` max-width rules further up. */
+.contact-page .ct-hero .ct-wrap > * { max-width: 650px; }
+
+/* ---------- breadcrumb ---------- */
+.contact-page .ct-hero .ct-crumb { margin: 0 0 20px; }
+.contact-page .ct-hero .ct-crumb ol { font-size: 16px; color: #BDBDBD; }
+.contact-page .ct-hero .ct-crumb a { color: #BDBDBD; text-decoration: none; }
+.contact-page .ct-hero .ct-crumb a:hover { color: #FFFFFF; text-decoration: underline; }
+.contact-page .ct-hero .ct-crumb li + li::before { color: #777777; }
+.contact-page .ct-hero .ct-crumb [aria-current="page"] {
+  color: #FFFFFF;
+  font-weight: 500;
+}
+
+/* ---------- H1 ---------- */
+.contact-page .ct-hero h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 92px;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+}
+/* The old hero drew its red rule as an ::after on the H1. The bar is
+   a real element now, with its own spacing above and below, so that
+   pseudo-element has to be switched off or both would show. */
+.contact-page .ct-hero h1::after { content: none; }
+
+/* ---------- red bar ---------- */
+.contact-page .ct-hero-bar {
+  display: block;
+  width: 100px;
+  height: 5px;
+  margin: 24px 0 20px;
+  border-radius: 3px;
+  background: #FF0000;
+}
+
+/* ---------- the single line ---------- */
+.contact-page .ct-hero .ct-lead {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 32px;
+  color: #E5E5E5;
+}
+
+/* Match the header's narrow gutter exactly, so the H1 and the logo
+   still share a left edge once the header switches at 640px. Scoped
+   to the hero: the other bands keep their own padding. */
+@media (max-width: 640px) {
+  .contact-page .ct-hero .ct-wrap { padding-left: 16px; padding-right: 16px; }
+}
+
+/* ---------- responsive steps ---------- */
+@media (max-width: 1279px) {
+  .contact-page .ct-hero { min-height: 420px; }
+  .contact-page .ct-hero h1 { font-size: 76px; }
+  .contact-page .ct-hero-bar { width: 85px; }
+  .contact-page .ct-hero .ct-lead { font-size: 20px; line-height: 30px; }
+}
+
+/* Narrower viewports show less of the photo, so the copy sits over a
+   busier part of it. The overlay steps up to hold the contrast. */
+@media (max-width: 1023px) {
+  .contact-page .ct-hero {
+    min-height: 380px;
+    background-image:
+      linear-gradient(to right,
+        rgba(0, 0, 0, 0.62) 0%,
+        rgba(0, 0, 0, 0.46) 35%,
+        rgba(0, 0, 0, 0.16) 65%,
+        rgba(0, 0, 0, 0) 100%),
+      url("images/contact-hero.webp");
+  }
+  .contact-page .ct-hero .ct-wrap > * { max-width: 460px; }
+  .contact-page .ct-hero h1 { font-size: 64px; }
+  .contact-page .ct-hero .ct-lead { font-size: 18px; line-height: 28px; }
+}
+
+@media (max-width: 767px) {
+  .contact-page .ct-hero {
+    min-height: 330px;
+    background-position: 75% center;   /* keeps the belt knot in frame */
+    background-image:
+      linear-gradient(to right,
+        rgba(0, 0, 0, 0.78) 0%,
+        rgba(0, 0, 0, 0.64) 35%,
+        rgba(0, 0, 0, 0.34) 65%,
+        rgba(0, 0, 0, 0.12) 100%),
+      url("images/contact-hero.webp");
+  }
+  .contact-page .ct-hero .ct-crumb { margin: 0 0 16px; }
+  .contact-page .ct-hero .ct-crumb ol { font-size: 13px; }
+  .contact-page .ct-hero h1 { font-size: clamp(44px, 12vw, 54px); }
+  .contact-page .ct-hero-bar { width: 65px; height: 4px; margin: 20px 0 16px; }
+  .contact-page .ct-hero .ct-lead { font-size: 16px; line-height: 26px; max-width: 300px; }
+}

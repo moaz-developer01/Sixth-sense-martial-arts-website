@@ -5404,3 +5404,37 @@ p { margin: 0 0 1rem; }
   .contact-page .ct-hero-bar { width: 65px; height: 4px; margin: 20px 0 16px; }
   .contact-page .ct-hero .ct-lead { font-size: 16px; line-height: 26px; max-width: 300px; }
 }
+
+
+/* ============================================================
+   Contact hero behind the header -- 12 December
+   ------------------------------------------------------------
+   The transparent-header system already existed (1 December): a
+   .hero-dark / .hero-light body class flips the bar to transparent
+   until main.js adds .is-scrolled past 80px. Contact was the one page
+   carrying neither, which is why its bar sat as a solid strip with a
+   seam above the photo. Adding .hero-dark to the body IS the whole
+   behaviour change -- everything below is only the room it needs.
+
+   .hero-dark pulls the page up by the header's height with a negative
+   margin, so the hero now starts at the top of the viewport. Handing
+   that height straight back as top padding keeps the copy where it was
+   relative to the visible band, and adding it to min-height too keeps
+   that band as deep as it was: 480px of photo below the bar, not 404.
+
+   0-3-0, so it beats the 0-2-0 .contact-page .ct-hero rules above at
+   every width, whatever the source order.
+   ============================================================ */
+.hero-dark.contact-page .ct-hero {
+  padding-top: var(--ss-header-h);
+  min-height: calc(480px + var(--ss-header-h));
+}
+@media (max-width: 1279px) {
+  .hero-dark.contact-page .ct-hero { min-height: calc(420px + var(--ss-header-h)); }
+}
+@media (max-width: 1023px) {
+  .hero-dark.contact-page .ct-hero { min-height: calc(380px + var(--ss-header-h)); }
+}
+@media (max-width: 767px) {
+  .hero-dark.contact-page .ct-hero { min-height: calc(330px + var(--ss-header-h)); }
+}

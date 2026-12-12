@@ -5091,9 +5091,6 @@ p { margin: 0 0 1rem; }
   background: #1C1C1C;
 }
 
-/* ---------- BAND 6: the FAQ stays light ---------- */
-.contact-page .ap-faq h2 { color: var(--ink); }
-
 /* ---------- Responsive ---------- */
 @media (max-width: 768px) {
   .contact-page .ct-details .ct-contact-grid { grid-template-columns: 1fr; gap: 26px; }
@@ -5437,4 +5434,40 @@ p { margin: 0 0 1rem; }
 }
 @media (max-width: 767px) {
   .hero-dark.contact-page .ct-hero { min-height: calc(330px + var(--ss-header-h)); }
+}
+
+
+/* ============================================================
+   CONTACT PAGE  FAQ BAND ON DARK
+   Scoped to .contact-page so the 143 blog articles that share
+   .ap-faq / .bl-faq keep their light treatment.
+   ============================================================ */
+
+/* 1px rule so the FAQ reads as its own band against the
+   identically dark details band directly above it. */
+.contact-page .ap-faq {
+  border-top: 1px solid #2A2A2A;
+}
+
+.contact-page .ap-faq .bl-faq-item {
+  border-bottom: 1px solid #2A2A2A;
+}
+
+.contact-page .ap-faq .bl-faq-trigger {
+  color: #FFFFFF;
+}
+
+.contact-page .ap-faq .bl-faq-panel p {
+  color: #B8B8B8;
+  line-height: 1.75;
+}
+
+.contact-page .ap-faq .bl-faq-trigger::after {
+  color: #888888;
+}
+
+.contact-page .ap-faq .bl-faq-trigger:hover::after,
+.contact-page .ap-faq .bl-faq-trigger:focus-visible::after,
+.contact-page .ap-faq .bl-faq-trigger[aria-expanded="true"]::after {
+  color: var(--red);
 }

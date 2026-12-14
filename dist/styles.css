@@ -4975,7 +4975,7 @@ p { margin: 0 0 1rem; }
   border: 0;
   border-radius: 0;
 }
-.contact-page .ap-faq h2 { text-align: center; }
+.contact-page .ap-faq h2 { text-align: left; }
 .contact-page .ap-faq .bl-faq { margin-top: 26px; }
 .contact-page .ap-faq .bl-faq-item { border-bottom: 1px solid var(--rule); }
 .contact-page .ap-faq .bl-faq-trigger { color: var(--ink); }
@@ -5406,42 +5406,6 @@ p { margin: 0 0 1rem; }
 
 
 /* ============================================================
-   CONTACT PAGE  FAQ BAND ON DARK
-   Scoped to .contact-page so the 143 blog articles that share
-   .ap-faq / .bl-faq keep their light treatment.
-   ============================================================ */
-
-/* 1px rule so the FAQ reads as its own band against the
-   identically dark details band directly above it. */
-.contact-page .ap-faq {
-  border-top: 1px solid #2A2A2A;
-}
-
-.contact-page .ap-faq .bl-faq-item {
-  border-bottom: 1px solid #2A2A2A;
-}
-
-.contact-page .ap-faq .bl-faq-trigger {
-  color: #FFFFFF;
-}
-
-.contact-page .ap-faq .bl-faq-panel p {
-  color: #B8B8B8;
-  line-height: 1.75;
-}
-
-.contact-page .ap-faq .bl-faq-trigger::after {
-  color: #888888;
-}
-
-.contact-page .ap-faq .bl-faq-trigger:hover::after,
-.contact-page .ap-faq .bl-faq-trigger:focus-visible::after,
-.contact-page .ap-faq .bl-faq-trigger[aria-expanded="true"]::after {
-  color: var(--red);
-}
-
-
-/* ============================================================
    CONTACT PAGE  DUO BAND ON WHITE
    The form + details band only. Scoped to .ct-duoband so the two
    dark bands below it and the dark FAQ are untouched. The "form on
@@ -5502,3 +5466,52 @@ p { margin: 0 0 1rem; }
    ============================================================ */
 
 .contact-page .ct-stepsband .ct-steps p { color: #555555; }
+
+
+/* ============================================================
+   CONTACT PAGE - PROGRAMMES, STEPS AND FAQ RECOLOURED
+   The programmes and FAQ sections dropped .ct-band-dark in the
+   markup, so the dark treatment no longer reaches them. All of
+   this is colour only: no geometry, type, spacing or hover
+   behaviour is touched.
+   Scoped to .contact-page because .ap-faq and .bl-faq are shared
+   with the 143 blog articles, which keep their light-on-cream
+   treatment. .ct-progband, .ct-stepsband and .ct-faqband exist
+   on contact.html alone.
+   ============================================================ */
+
+/* ---------- OUR PROGRAMS: light grey band, cards stay black ---------- */
+.contact-page .ct-progband { background: #E9E9E9; }
+.contact-page .ct-progband h2 { color: #101010; }
+.contact-page .ct-progband .ct-section-intro { color: #333333; }
+.contact-page .ct-progband .ct-prog-card {
+  background: #141414;
+  border: 1px solid #292929;
+  border-left: 3px solid var(--red);
+}
+.contact-page .ct-progband .ct-prog-card h3 a { color: #FFFFFF; }
+.contact-page .ct-progband .ct-prog-card h3 a:hover { color: var(--red); }
+.contact-page .ct-progband .ct-prog-meta { color: #D0D0D0; }
+/* var(--red) is 3.96:1 on #141414, under the 4.5:1 this 13px line needs,
+   so the Kids BJJ note takes the lighter red the brief named. */
+.contact-page .ct-progband .ct-prog-note { color: #FF4040; }
+
+/* ---------- WHAT TO EXPECT: headings pinned to the palette black ---------- */
+.contact-page .ct-stepsband h2,
+.contact-page .ct-stepsband .ct-steps h3 { color: #101010; }
+
+/* ---------- FAQ: reversed back to a light band ----------
+   line-height is restated at 1.75 so reversing the band does not
+   also move the type back to the 1.7 it had before 13 December. */
+.contact-page .ct-faqband { background: #F2F2F2; }
+.contact-page .ct-faqband h2 { color: #101010; }
+.contact-page .ct-faqband .bl-faq-item { border-bottom: 1px solid #CCCCCC; }
+.contact-page .ct-faqband .bl-faq-trigger { color: #101010; }
+.contact-page .ct-faqband .bl-faq-panel p { color: #555555; line-height: 1.75; }
+.contact-page .ct-faqband .bl-faq-trigger::after { color: #101010; }
+/* Hover and keyboard focus keep the red they had before the band was
+   darkened. The open state does NOT: the brief asks for the minus in
+   #101010, and the red-when-open rule was itself part of the dark
+   conversion, so reversing the band removes it. */
+.contact-page .ct-faqband .bl-faq-trigger:hover::after,
+.contact-page .ct-faqband .bl-faq-trigger:focus-visible::after { color: var(--red); }

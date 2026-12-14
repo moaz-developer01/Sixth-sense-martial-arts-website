@@ -5491,3 +5491,14 @@ p { margin: 0 0 1rem; }
   border: 1px solid #E4E0DA;
   background: var(--ct-grey);
 }
+
+
+/* ============================================================
+   CONTACT PAGE  STEPS BAND ON WHITE
+   Removing .ct-band-dark already restores the base near-black
+   heading and h2. Only the body copy is pinned, to #555 exactly
+   rather than the warmer --ink-soft the base rule uses.
+   The numbered circles keep var(--red) and white numerals.
+   ============================================================ */
+
+.contact-page .ct-stepsband .ct-steps p { color: #555555; }

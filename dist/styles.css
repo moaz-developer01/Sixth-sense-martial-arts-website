@@ -5439,3 +5439,55 @@ p { margin: 0 0 1rem; }
 .contact-page .ap-faq .bl-faq-trigger[aria-expanded="true"]::after {
   color: var(--red);
 }
+
+
+/* ============================================================
+   CONTACT PAGE  DUO BAND ON WHITE
+   The form + details band only. Scoped to .ct-duoband so the two
+   dark bands below it and the dark FAQ are untouched. The "form on
+   dark" rules above are unscoped, so each is overridden here.
+   ============================================================ */
+
+.contact-page .ct-duoband .ct-form-note { color: #555555; }
+
+.contact-page .ct-duoband .ct-field label { color: #333333; }
+
+.contact-page .ct-duoband .ct-field input,
+.contact-page .ct-duoband .ct-field select,
+.contact-page .ct-duoband .ct-field textarea {
+  color: var(--ink);
+  background-color: #FFFFFF;
+  border-color: var(--ct-field-bd);     /* #DDD8D2 */
+}
+
+/* opacity: 1 because Firefox dims placeholders, which would quietly
+   undo the contrast measured for this colour. */
+.contact-page .ct-duoband .ct-field input::placeholder,
+.contact-page .ct-duoband .ct-field textarea::placeholder {
+  color: #999999;
+  opacity: 1;
+}
+
+/* The arrow was lightened for the dark field. Back to dark, and
+   color-scheme back to light so the UA paints the open list light. */
+.contact-page .ct-duoband .ct-field select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%23333333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M1 1.5 6 6.5 11 1.5'/%3E%3C/svg%3E");
+  color-scheme: light;
+}
+
+.contact-page .ct-duoband .ct-hint { color: var(--ct-label); }
+
+/* The submit keeps its red and white type. Only the focus ring moves:
+   a white ring was invisible against the white band. */
+.contact-page .ct-duoband .ct-submit:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.contact-page .ct-duoband .ct-address-line { color: var(--ink); }
+
+/* The map's dark rule was for the dark band. Radius unchanged. */
+.contact-page .ct-duoband .ct-duo-side .ct-map {
+  border: 1px solid #E4E0DA;
+  background: var(--ct-grey);
+}
